@@ -11,6 +11,7 @@ _HALO_VERSION = "1.3.0"
 _VOLUME_ROOT = "/mnt/halo"
 _RECIPE = "examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml"
 _EVAL_SCRIPT = "scripts/inference/eval_ot_lite.py"
+_PROBE_SCRIPT = "scripts/inference/probe_reasoning_length.py"
 # Runs while the image builds, so a wrong version fails before any GPU is billed.
 _VERSION_CHECK = (
     "from importlib.metadata import version; found = (version('halo'), version('whitehalo')); "
@@ -77,6 +78,18 @@ def run_sft(steps: int) -> None:
 @app.function(image=image, gpu="H200", cpu=8, memory=96 * 1024, volumes={_VOLUME_ROOT: volume}, timeout=4 * 3600)
 def run_eval(arguments: list[str]) -> None:
     _run(["python", _EVAL_SCRIPT, *arguments])
+
+
+@app.function(image=image, gpu="H200", cpu=8, memory=96 * 1024, volumes={_VOLUME_ROOT: volume}, timeout=60 * 60)
+def run_probe(arguments: list[str]) -> None:
+    _run(["python", _PROBE_SCRIPT, *arguments])
+
+
+@app.local_entrypoint()
+def probe(name: str = "gsm8k-effort0.9") -> None:
+    """Reasoning length of the base model; a one-hour cap bounds the cost."""
+    fetch.remote()
+    run_probe.remote([f"--output_dir={_VOLUME_ROOT}/probe/{name}"])
 
 
 @app.local_entrypoint()
