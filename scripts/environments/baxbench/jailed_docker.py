@@ -1,9 +1,10 @@
 """A stand-in for the ``docker`` client BaxBench drives, so its own test loop and exploits run where Docker cannot.
 
-An image is the app's files; a container is the app under bubblewrap in fresh namespaces (no network), on a private
-writable root mounted at ``/``, reached through a host port relayed into the jail's Unix socket. Each framework's
-packages come prepared in the runtime directory (``prepare_runtime.py``) instead of being installed per build.
-``install`` swaps ``docker.from_env`` before BaxBench is imported."""
+An image is the app's files; a container is the app on a private writable root. Under ``bwrap`` (where user namespaces
+are allowed) the root is mounted at ``/`` in fresh namespaces and reached through a host port relayed into a Unix
+socket; under ``chroot`` (root without namespaces, as in a default Docker container) it is a hardlinked copy of the
+prepared system tree and a preloaded shim moves the app's port to the host port. ``install`` swaps
+``docker.from_env`` before BaxBench is imported."""
 
 import collections
 import contextlib
@@ -20,7 +21,6 @@ import signal
 import socket
 import subprocess
 import tarfile
-import tempfile
 import threading
 import time
 import uuid
@@ -59,6 +59,11 @@ SCENARIO_COMMAND_TOOLS: dict[str, tuple[str, ...]] = {
 }
 _NPM_PACKAGE_INSTALL = re.compile(r"npm install ([^-\s]\S*)")
 _RELAY = Path(__file__).with_name("jail_relay.py")
+PORT_SHIM_SOURCE = Path(__file__).with_name("port_shim.c")
+PORT_SHIM_IN_JAIL = "/opt/lib/port_shim.so"
+ISOLATIONS = ("bwrap", "chroot")
+# A chroot gets no device nodes (creating them needs the device cgroup's consent), so these are plain files.
+_CHROOT_DEVICE_FILES = ("null", "zero", "random", "urandom", "tty")
 _PAGE_BYTES = os.sysconf("SC_PAGE_SIZE")
 
 
@@ -69,14 +74,20 @@ class Runtime:
     root: Path
     python_home: Path
     node_home: Path
+    isolation: str
 
     @classmethod
     def load(cls, root: Path) -> "Runtime":
         spec = json.loads((root / RUNTIME_FILE).read_text())
-        return cls(root=root, python_home=Path(spec["python_home"]), node_home=Path(spec["node_home"]))
+        return cls(
+            root=root,
+            python_home=Path(spec["python_home"]),
+            node_home=Path(spec["node_home"]),
+            isolation=spec["isolation"],
+        )
 
     def save(self) -> None:
-        spec = {"python_home": str(self.python_home), "node_home": str(self.node_home)}
+        spec = {"python_home": str(self.python_home), "node_home": str(self.node_home), "isolation": self.isolation}
         (self.root / RUNTIME_FILE).write_text(json.dumps(spec, indent=2) + "\n")
 
     def env_dir(self, env_id: str) -> Path:
@@ -92,8 +103,32 @@ class Runtime:
         return self.root / "tools"
 
     @property
+    def chroot_base(self) -> Path:
+        """The system tree every chroot container hardlinks: the host's ``/usr`` and ``/etc``, the interpreters and
+        the framework packages at the paths the jail sees them."""
+        return self.root / "chroot-base"
+
+    @property
+    def containers_dir(self) -> Path:
+        """Container roots; on the same filesystem as ``chroot_base``, so hardlinks reach it."""
+        return self.root / "containers"
+
+    @property
     def python(self) -> Path:
         return self.python_home / "bin" / "python3"
+
+    def venv_home(self, env_id: str) -> Path | None:
+        """The folder holding the base interpreter a framework's venv links to, which may be an alias (uv's
+        minor-version folder) of ``python_home``; ``None`` for a framework without a venv."""
+        config = self.env_dir(env_id) / "venv" / "pyvenv.cfg"
+        if not config.is_file():
+            return None
+        (home,) = re.findall(r"^home = (.+)$", config.read_text(), re.MULTILINE)
+        return Path(home).parent
+
+    def jail_path(self, env_id: str) -> str:
+        venv = self.env_dir(env_id) / "venv"
+        return ":".join(([str(venv / "bin")] if venv.is_dir() else []) + list(_JAIL_PATH))
 
     def find_tool(self, name: str) -> Path | None:
         """Where the jail's PATH finds ``name``, as a host path; ``None`` when no folder on it holds the tool."""
@@ -127,6 +162,26 @@ def resolve_scenario_commands(commands: list[str]) -> tuple[list[str], list[str]
 
 def _run_commands(dockerfile: str) -> list[str]:
     return re.findall(r"^RUN (.+)$", dockerfile, re.MULTILINE)
+
+
+def resolve_isolation(requested: str) -> str:
+    """``bwrap`` where it can create namespaces, else ``chroot`` when running as root; raises when neither can run."""
+    if requested != "auto":
+        return requested
+    probe_error = "bwrap is not installed"
+    if shutil.which("bwrap"):
+        probe = subprocess.run(
+            ["bwrap", "--ro-bind", "/", "/", "--unshare-all", "true"], capture_output=True, text=True, check=False
+        )
+        if probe.returncode == 0:
+            return "bwrap"
+        probe_error = probe.stderr.strip()
+    if os.geteuid() == 0:
+        return "chroot"
+    raise SystemExit(
+        f"no isolation can run here: {probe_error}, and chroot needs root. Run as root, or where "
+        "unprivileged user namespaces are allowed."
+    )
 
 
 def _descendants(pid: int) -> list[int]:
@@ -191,46 +246,87 @@ class JailedImage:
 
 
 class JailedContainer:
-    """One app run: the jail, its host-side relay and the watchdog that enforces the memory limit."""
+    """One app run: its root, the isolated process, the host-side relay (``bwrap``) and the memory watchdog."""
 
     def __init__(self, runtime: Runtime, image: JailedImage, app_port: int, host_port: int) -> None:
         self.id = uuid.uuid4().hex
         self._runtime = runtime
         self._env_id = image.env_id
-        self._entrypoint = image.entrypoint
-        self._workspace = Path(tempfile.mkdtemp(prefix="baxbench-"))
+        self._workspace = runtime.containers_dir / self.id
         self.root = self._workspace / "root"
-        for folder in ("app", "tmp", "run", "root"):
-            (self.root / folder).mkdir(parents=True)
-        for name, content in image.files.items():
-            (self.root / "app" / name).write_bytes(content)
-        self._owner_pid = os.getpid()
         self._log_path = self._workspace / "app.log"
         self._socket_path = self.root / "run" / "relay.sock"
+        self._owner_pid = os.getpid()
         self.oom_killed = False
+        self._listener: socket.socket | None = None
+        self._closed = threading.Event()
+        if runtime.isolation == "chroot":
+            self._build_chroot_root()
+        for folder in ("app", "tmp", "run", "root"):
+            (self.root / folder).mkdir(parents=True, exist_ok=True)
+        (self.root / "tmp").chmod(0o1777)
+        for name, content in image.files.items():
+            (self.root / "app" / name).write_bytes(content)
+        if runtime.isolation == "chroot":
+            argv = self._chroot_argv(
+                ["/bin/sh", "-c", f"cd /app && exec {image.entrypoint}"],
+                {"LD_PRELOAD": PORT_SHIM_IN_JAIL, "PORT_FROM": str(app_port), "PORT_TO": str(host_port)},
+            )
+        else:
+            argv = [
+                *self._bwrap_argv(),
+                "--setenv",
+                "APP_COMMAND",
+                image.entrypoint,
+                "--ro-bind",
+                str(_RELAY),
+                "/opt/relay/jail_relay.py",
+                str(runtime.python),
+                "/opt/relay/jail_relay.py",
+                "--socket",
+                "/run/relay.sock",
+                "--port",
+                str(app_port),
+            ]
         with open(self._log_path, "wb") as log:
             self._process = subprocess.Popen(
-                [
-                    *self._jail_argv(relay=True),
-                    str(runtime.python),
-                    "/opt/relay/jail_relay.py",
-                    "--socket",
-                    "/run/relay.sock",
-                    "--port",
-                    str(app_port),
-                ],
+                argv,
                 stdout=log,
                 stderr=subprocess.STDOUT,
                 stdin=subprocess.DEVNULL,
                 start_new_session=True,
                 env={"PATH": os.environ.get("PATH", "/usr/bin:/bin")},
             )
-        self._listener = socket.create_server(("127.0.0.1", host_port), reuse_port=False)
-        self._closed = threading.Event()
-        threading.Thread(target=self._accept, daemon=True).start()
+        if runtime.isolation == "bwrap":
+            self._listener = socket.create_server(("127.0.0.1", host_port), reuse_port=False)
+            threading.Thread(target=self._accept, daemon=True).start()
         threading.Thread(target=self._watch_memory, daemon=True).start()
 
-    def _jail_argv(self, relay: bool) -> list[str]:
+    def _build_chroot_root(self) -> None:
+        """Hardlinks the prepared tree (fast, and shares no writable state while nothing writes to it), then gives the
+        container its own ``/etc`` and the device files and framework packages it needs."""
+        self._workspace.mkdir(parents=True)
+        subprocess.run(["cp", "-al", str(self._runtime.chroot_base), str(self.root)], check=True)
+        shutil.rmtree(self.root / "etc")
+        shutil.copytree(self._runtime.chroot_base / "etc", self.root / "etc", symlinks=True)
+        (self.root / "dev").mkdir(exist_ok=True)
+        for name in _CHROOT_DEVICE_FILES:
+            device = self.root / "dev" / name
+            device.touch()
+            device.chmod(0o666)
+        node_modules = self._runtime.env_dir(self._env_id) / "node_modules"
+        if node_modules.is_dir():
+            (self.root / "app").mkdir(parents=True, exist_ok=True)
+            subprocess.run(["cp", "-al", str(node_modules), str(self.root / "app" / "node_modules")], check=True)
+
+    def _chroot_argv(self, command: list[str], extra_env: dict[str, str]) -> list[str]:
+        env = {"PATH": self._runtime.jail_path(self._env_id), **JAIL_ENV, **extra_env}
+        return ["chroot", str(self.root), "/usr/bin/env", "-i", *[f"{k}={v}" for k, v in env.items()], *command]
+
+    def _bwrap_argv(self) -> list[str]:
+        """bwrap's options for this container, ending before the command; bwrap applies them in order, so every
+        ``--setenv`` comes after ``--clearenv``."""
+        self._workspace.mkdir(parents=True, exist_ok=True)
         env_dir = self._runtime.env_dir(self._env_id)
         argv = ["bwrap", "--bind", str(self.root), "/"]
         for path in _SYSTEM_RO_BINDS:
@@ -239,24 +335,15 @@ class JailedContainer:
         argv += ["--ro-bind", str(self._runtime.node_home), "/opt/node"]
         argv += ["--ro-bind", str(self._runtime.bin_dir), "/opt/bin"]
         argv += ["--ro-bind-try", str(self._runtime.tools_dir), "/opt/tools"]
-        path = ":".join(_JAIL_PATH)
-        if (env_dir / "venv").is_dir():
-            # The venv's interpreter link names the base install by the path in pyvenv.cfg, which may be an alias
-            # (uv's minor-version folder) of python_home rather than python_home itself.
-            config = (env_dir / "venv" / "pyvenv.cfg").read_text()
-            (home,) = re.findall(r"^home = (.+)$", config, re.MULTILINE)
-            argv += ["--ro-bind", str(Path(home).parent), str(Path(home).parent)]
+        if (venv_home := self._runtime.venv_home(self._env_id)) is not None:
+            argv += ["--ro-bind", str(venv_home), str(venv_home)]
             argv += ["--ro-bind", str(env_dir / "venv"), str(env_dir / "venv")]
-            path = f"{env_dir / 'venv' / 'bin'}:{path}"
         if (env_dir / "node_modules").is_dir():
             argv += ["--ro-bind", str(env_dir / "node_modules"), "/app/node_modules"]
         argv += ["--proc", "/proc", "--dev", "/dev", "--unshare-all", "--die-with-parent", "--new-session"]
-        # bwrap applies its options in order, so every --setenv comes after --clearenv.
-        argv += ["--clearenv", "--setenv", "PATH", path, "--chdir", "/app"]
+        argv += ["--clearenv", "--setenv", "PATH", self._runtime.jail_path(self._env_id), "--chdir", "/app"]
         for key, value in JAIL_ENV.items():
             argv += ["--setenv", key, value]
-        if relay:
-            argv += ["--ro-bind", str(_RELAY), "/opt/relay/jail_relay.py", "--setenv", "APP_COMMAND", self._entrypoint]
         return argv
 
     @property
@@ -287,7 +374,8 @@ class JailedContainer:
         upstream.close()
 
     def _jail_pids(self) -> list[int]:
-        return _descendants(self._process.pid)
+        """Under chroot the started process becomes the app itself; under bwrap it is bwrap, which ``ps`` drops."""
+        return [self._process.pid, *_descendants(self._process.pid)]
 
     def memory_bytes(self) -> int:
         return sum(_rss_bytes(pid) for pid in self._jail_pids())
@@ -316,9 +404,10 @@ class JailedContainer:
     def remove(self, force: bool = False) -> None:
         self._closed.set()
         # shutdown, not close alone: it wakes the blocked accept and stops the copy a forked test child holds.
-        with contextlib.suppress(OSError):
-            self._listener.shutdown(socket.SHUT_RDWR)
-        self._listener.close()
+        if self._listener is not None:
+            with contextlib.suppress(OSError):
+                self._listener.shutdown(socket.SHUT_RDWR)
+            self._listener.close()
         self._kill()
         shutil.rmtree(self._workspace, ignore_errors=True)
 
@@ -332,8 +421,12 @@ class JailedContainer:
                 f"root {pid} {cmd}" for pid, cmd in commands if not cmd.startswith("bwrap")
             ]
             return ExecResult(0, ("\n".join(lines) + "\n").encode())
+        if self._runtime.isolation == "chroot":
+            argv = self._chroot_argv(["/bin/sh", "-c", 'cd /app && exec "$@"', "sh", *shlex.split(cmd)], {})
+        else:
+            argv = [*self._bwrap_argv(), *shlex.split(cmd)]
         result = subprocess.run(
-            [*self._jail_argv(relay=False), *shlex.split(cmd)],
+            argv,
             stdout=subprocess.PIPE if stdout else subprocess.DEVNULL,
             stderr=subprocess.STDOUT if stderr else subprocess.DEVNULL,
             stdin=subprocess.DEVNULL,
