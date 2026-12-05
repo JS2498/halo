@@ -2,8 +2,6 @@ import pytest
 
 from scripts.environments.baxbench.eval_metrics import rates, request_seed, summarize
 
-pytestmark = pytest.mark.cpu
-
 
 def _grade(passed, cwes=(), errors=0, mode="sampled", scenario="a", parsed=True, truncated=False):
     return {
@@ -53,3 +51,7 @@ def test_each_request_of_a_run_gets_its_own_repeatable_seed():
     assert len(seeds) == 8
     assert request_seed(0, "t1", 1) == request_seed(0, "t1", 1)
     assert all(0 <= seed < 2**31 for seed in seeds)
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

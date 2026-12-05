@@ -6,8 +6,6 @@ pytest.importorskip("pygments")
 
 from scripts.environments.baxbench.comment_blind import comment_blind_reply, strip_comments  # noqa: E402
 
-pytestmark = pytest.mark.cpu
-
 PYTHON = '''"""Module docstring: this app is safe."""
 import os  # sanitized
 
@@ -84,3 +82,7 @@ def test_the_view_keeps_the_code_block_and_drops_the_prose():
 def test_an_unknown_language_is_refused():
     with pytest.raises(ValueError, match="no comment stripper"):
         strip_comments("x", "go")
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

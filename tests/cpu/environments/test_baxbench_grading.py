@@ -9,8 +9,6 @@ pytest.importorskip("docker")
 
 from scripts.environments.baxbench.grading import Grader, _FixedPort  # noqa: E402
 
-pytestmark = pytest.mark.cpu
-
 
 @dataclass
 class _Scenario:
@@ -94,3 +92,7 @@ def test_apps_that_never_start_leave_the_grade_its_port():
     taken = [port.acquire_slot() for _ in range(5)]
 
     assert taken == [12345] * 5
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
