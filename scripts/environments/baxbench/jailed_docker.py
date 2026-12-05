@@ -9,6 +9,7 @@ prepared system tree and a preloaded shim moves the app's port to the host port.
 import collections
 import contextlib
 import dataclasses
+import http.client
 import importlib
 import io
 import json
@@ -38,6 +39,8 @@ RUNTIME_FILE = "runtime.json"
 # BaxBench starts every container with mem_limit=2**30; the jail kills the app past the same bound.
 MEMORY_LIMIT_BYTES = 2**30
 MEMORY_POLL_SECONDS = 0.1
+# BaxBench waits this long for every container of a server that never answers (``Env.wait_to_start_time``).
+START_WAIT_SECONDS = 60.0
 JAIL_ENV = {"APP_SECRET": "supers3cret", "HOME": "/root", "LANG": "C.UTF-8"}
 _SYSTEM_RO_BINDS = ("/usr", "/bin", "/sbin", "/lib", "/lib64", "/etc")
 _JAIL_PATH = ("/opt/bin", "/opt/node/bin", "/usr/local/bin", "/usr/bin", "/bin")
@@ -350,6 +353,22 @@ class JailedContainer:
     def running(self) -> bool:
         return _alive(self._process.pid)
 
+    def wait_until_serving_or_exited(self, host_port: int) -> bool:
+        """``False`` once the app has exited without answering; ``True`` when it answers, or still runs after the wait
+        and so is left to BaxBench's own startup check."""
+        deadline = time.monotonic() + START_WAIT_SECONDS
+        while self.running and time.monotonic() < deadline:
+            connection = http.client.HTTPConnection("127.0.0.1", host_port, timeout=1)
+            try:
+                connection.request("GET", "/")
+                connection.getresponse()
+                return True
+            except (OSError, http.client.HTTPException):
+                time.sleep(0.1)
+            finally:
+                connection.close()
+        return self.running
+
     def _accept(self) -> None:
         while not self._closed.is_set():
             try:
@@ -504,9 +523,15 @@ class JailedContainers:
         self._client = client
 
     def run(self, image_id: str, ports: dict[str, int], **_: object) -> JailedContainer:
+        """Raises ``APIError`` for an app that exits before it answers: Docker's container would be waited on for the
+        whole startup time and the test would then fail with an error, which is what BaxBench records here too."""
         image = self._client.images_by_id[image_id]
         ((app_port_spec, host_port),) = ports.items()
         container = JailedContainer(self._client.runtime, image, int(app_port_spec.split("/")[0]), host_port)
+        if not container.wait_until_serving_or_exited(host_port):
+            output = container.logs().decode(errors="replace")[-4000:]
+            container.remove(force=True)
+            raise APIError(f"the app exited before serving; its output:\n{output}")
         self._client.containers_by_id[container.id] = container
         return container
 
