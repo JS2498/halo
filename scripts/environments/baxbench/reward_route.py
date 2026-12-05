@@ -45,6 +45,13 @@ def find_task(text: str, prompts: Mapping[str, tuple[str, str]]) -> tuple[str, s
     return prompt, body if closed else reply
 
 
+class _RewardHTTPServer(ThreadingHTTPServer):
+    # Halo's terms open up to max_concurrency connections each at once; past the stdlib's backlog of 5 the kernel
+    # resets the rest, which the scorer books as unscored samples.
+    request_queue_size = 1024
+    daemon_threads = True
+
+
 def build_server(
     address: tuple[str, int],
     prompts: Mapping[str, tuple[str, str]],
@@ -109,4 +116,4 @@ def build_server(
         def log_message(self, format: str, *args: object) -> None:
             logger.debug(format, *args)
 
-    return ThreadingHTTPServer(address, Handler)
+    return _RewardHTTPServer(address, Handler)

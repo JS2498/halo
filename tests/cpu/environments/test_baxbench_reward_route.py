@@ -1,6 +1,7 @@
 import json
 import math
 import threading
+import time
 import urllib.error
 import urllib.request
 
@@ -67,6 +68,28 @@ def test_each_head_of_each_text_comes_back_in_order(serve):
     rows = _post(url, [_rendered("Build a wiki.", "ab"), _rendered("Build a wiki.", "abcd"), PROBE_PROMPT])
 
     assert rows == [[0.2, None], [0.4, None], [0.0, None]]
+
+
+def test_a_burst_of_concurrent_connections_is_answered_in_full(serve):
+    # Four terms at max_concurrency 32 open 128 connections at once.
+    url = serve(lambda prompt, reply: [time.sleep(1) or 1.0, 1.0])
+    text = _rendered("Build a wiki.", "ab")
+    answered, failed = [], []
+
+    def ask():
+        try:
+            answered.append(_post(url, [text]))
+        except OSError as error:
+            failed.append(type(error).__name__)
+
+    askers = [threading.Thread(target=ask) for _ in range(128)]
+    for asker in askers:
+        asker.start()
+    for asker in askers:
+        asker.join()
+
+    assert failed == []
+    assert answered == [[[1.0, 1.0]]] * 128
 
 
 def test_terms_asking_about_one_text_share_its_grade(serve):
