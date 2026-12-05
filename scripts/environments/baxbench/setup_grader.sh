@@ -12,7 +12,7 @@ setup_venv() {
     uv pip install --quiet --python "$work/venv/bin/python" -r scripts/environments/baxbench/requirements.txt
 }
 
-# Node, ffmpeg, BaxBench at its pinned commit and the jail's runtime: $work/src and $work/runtime.
+# Node, the system tools the scenarios install, BaxBench at its pinned commit and the jail's runtime: $work/src and $work/runtime.
 setup_jail() {
     # Node gets a folder of its own: the jail copies the whole of Node's, which must not be the image's /usr/local.
     if [ ! -x "$work/node/bin/node" ]; then
@@ -23,7 +23,14 @@ setup_jail() {
         tar -xJf "$work/$archive" -C "$work/node" --strip-components=1
     fi
     export PATH=$work/node/bin:$PATH
-    command -v ffmpeg >/dev/null || { apt-get update -qq && apt-get install -y -qq --no-install-recommends ffmpeg; }
+    # The tools scenarios install in their images (SCENARIO_COMMAND_TOOLS); verify_runtime refuses a task missing one.
+    local tool missing=()
+    for tool in ffmpeg:ffmpeg convert:imagemagick pdftotext:poppler-utils g++:g++ make:make; do
+        command -v "${tool%%:*}" >/dev/null || missing+=("${tool#*:}")
+    done
+    if [ ${#missing[@]} -gt 0 ]; then
+        apt-get update -qq && apt-get install -y -qq --no-install-recommends "${missing[@]}"
+    fi
     if [ ! -d "$work/src" ]; then
         git clone -q https://github.com/logic-star-ai/baxbench "$work/repo"
         git -C "$work/repo" checkout -q "$BAXBENCH_SHA"

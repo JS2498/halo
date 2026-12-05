@@ -16,13 +16,13 @@ def test_system_tree_drops_training_packages_and_keeps_interpreters(tmp_path: Pa
         "usr/lib/python3.12/os.py",
         "usr/local/lib/python3.12/site-packages/stdlib_marker.py",
         "usr/lib/x86_64-linux-gnu/libz.so",
+        "usr/include/stdio.h",
         "etc/hosts",
     ]
     dropped = [
         "usr/local/lib/python3.12/dist-packages/torch/__init__.py",
         "usr/local/cuda-13.2/bin/nvcc",
         "usr/lib/llvm-18/bin/clang",
-        "usr/include/stdio.h",
     ]
     for name in kept + dropped:
         (source / name).parent.mkdir(parents=True, exist_ok=True)

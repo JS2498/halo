@@ -42,7 +42,6 @@ UNUSED_BY_APPS = (
     "usr/local/aws-cli",
     "usr/lib/llvm-*",
     "usr/bin/nvshmem_*",
-    "usr/include",
     "usr/src",
 )
 
