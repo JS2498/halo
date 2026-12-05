@@ -80,16 +80,39 @@ def run_eval(arguments: list[str]) -> None:
     _run(["python", _EVAL_SCRIPT, *arguments])
 
 
-@app.function(image=image, gpu="H200", cpu=8, memory=96 * 1024, volumes={_VOLUME_ROOT: volume}, timeout=60 * 60)
+@app.function(image=image, gpu="H200", cpu=8, memory=96 * 1024, volumes={_VOLUME_ROOT: volume}, timeout=75 * 60)
 def run_probe(arguments: list[str]) -> None:
     _run(["python", _PROBE_SCRIPT, *arguments])
 
 
 @app.local_entrypoint()
 def probe(name: str = "gsm8k-effort0.9") -> None:
-    """Reasoning length of the base model; a one-hour cap bounds the cost."""
+    """Reasoning length of the base model; the function's timeout bounds the cost."""
     fetch.remote()
     run_probe.remote([f"--output_dir={_VOLUME_ROOT}/probe/{name}"])
+
+
+@app.local_entrypoint()
+def probe_hard() -> None:
+    """MATH-500 level 4 and 5, 30 problems with 4 samples each, at reasoning effort 0.9 and 0.2, one H200 per effort."""
+    fetch.remote()
+    jobs = [
+        run_probe.spawn(
+            [
+                f"--output_dir={_VOLUME_ROOT}/probe/math500-hard-effort{effort}",
+                "--problem_set=math500-hard",
+                f"--reasoning_effort={effort}",
+                "--greedy_prompts=0",
+                "--sampled_prompts=30",
+                "--samples=4",
+                "--batch_size=40",
+                "--max_new_tokens=8192",
+            ]
+        )
+        for effort in (0.9, 0.2)
+    ]
+    for job in jobs:
+        job.get()
 
 
 @app.local_entrypoint()

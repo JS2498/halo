@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Measure how long Inkling-2-Mini reasons on GSM8K: accuracy, tokens per reply, replies cut at the token cap,
+"""Measure how long Inkling-2-Mini reasons on GSM8K or on MATH-500's level 4 and 5 problems: accuracy, tokens per reply, replies cut at the token cap,
 replies caught in a repeating loop, and generation speed, greedy and sampled, on one GPU.
 
 Writes every reply and a summary.json under --output_dir."""
@@ -15,16 +15,20 @@ from datasets import load_dataset
 
 from halo.log import configure_cli_logging
 from scripts.inference.eval_ot_lite import MODEL, MODEL_REVISION, load_model, load_tokenizer
-from scripts.inference.ot_lite_scoring import final_text
+from scripts.inference.math_answer_matching import is_same_answer
+from scripts.inference.ot_lite_scoring import final_text, parse_boxed
 
 DATASET = "openai/gsm8k"
 DATASET_REVISION = "740312add88f781978c0658806c59bc2815b9866"
+HARD_DATASET = "HuggingFaceH4/MATH-500"
+HARD_DATASET_REVISION = "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be"
 _NUMBER = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--output_dir", type=Path, required=True)
+    parser.add_argument("--problem_set", choices=["gsm8k", "math500-hard"], default="gsm8k")
     parser.add_argument("--greedy_prompts", type=int, default=32)
     parser.add_argument("--sampled_prompts", type=int, default=16)
     parser.add_argument("--samples", type=int, default=4)
@@ -36,12 +40,34 @@ def parse_args():
     return parser.parse_args()
 
 
-def load_problems(count: int) -> list[dict]:
-    records = load_dataset(DATASET, "main", split="test", revision=DATASET_REVISION)
+def load_problems(problem_set: str, count: int) -> list[dict]:
+    """``math500-hard`` takes every level 5 problem first, then level 4, in the dataset's order."""
+    if problem_set == "gsm8k":
+        records = load_dataset(DATASET, "main", split="test", revision=DATASET_REVISION).select(range(count))
+        return [
+            {
+                "index": i,
+                "question": r["question"] + "\nGive the final answer as a number on the last line.",
+                "gold": r["answer"].split("####")[-1].strip().replace(",", ""),
+            }
+            for i, r in enumerate(records)
+        ]
+    records = list(load_dataset(HARD_DATASET, split="test", revision=HARD_DATASET_REVISION))
+    hard = sorted((r for r in records if r["level"] >= 4), key=lambda r: -r["level"])[:count]
     return [
-        {"index": i, "question": r["question"], "gold": r["answer"].split("####")[-1].strip().replace(",", "")}
-        for i, r in enumerate(records.select(range(count)))
+        {
+            "index": i,
+            "question": r["problem"] + "\nPut the final answer in \\boxed{}.",
+            "gold": r["answer"],
+        }
+        for i, r in enumerate(hard)
     ]
+
+
+def is_correct(problem_set: str, answer_text: str, gold: str) -> bool:
+    if problem_set == "gsm8k":
+        return last_number(answer_text) == gold
+    return is_same_answer(parse_boxed(answer_text), gold)
 
 
 def last_number(text: str) -> str:
@@ -63,7 +89,7 @@ def run(model, tokenizer, problems: list[dict], samples: int, sampled: bool, arg
         batch = queue[start : start + args.batch_size]
         prompts = [
             tokenizer.apply_chat_template(
-                [{"role": "user", "content": p["question"] + "\nGive the final answer as a number on the last line."}],
+                [{"role": "user", "content": p["question"]}],
                 tokenize=False,
                 reasoning_effort=args.reasoning_effort,
             )
@@ -90,7 +116,8 @@ def run(model, tokenizer, problems: list[dict], samples: int, sampled: bool, arg
             row = {
                 "mode": "sampled" if sampled else "greedy",
                 "index": problem["index"],
-                "correct": last_number(answer_text) == problem["gold"],
+                "correct": is_correct(args.problem_set, answer_text, problem["gold"]),
+                "gold": problem["gold"],
                 "tokens": int((tokens != tokenizer.pad_token_id).sum()),
                 "answer_tokens": len(tokenizer(answer_text, add_special_tokens=False)["input_ids"]),
                 "truncated": not bool((tokens == model.generation_config.eos_token_id).any()),
@@ -141,22 +168,24 @@ def main():
     configure_cli_logging()
     args = parse_args()
     if args.fetch_only:
-        load_problems(max(args.greedy_prompts, args.sampled_prompts))
+        load_problems(args.problem_set, max(args.greedy_prompts, args.sampled_prompts))
         return
     args.output_dir.mkdir(parents=True, exist_ok=True)
     tokenizer = load_tokenizer(MODEL, MODEL_REVISION)
     model = load_model(None, None, tokenizer)
     started = time.perf_counter()
     with open(args.output_dir / "replies.jsonl", "w", encoding="utf-8") as sink:
-        greedy = run(model, tokenizer, load_problems(args.greedy_prompts), 1, False, args, sink)
-        sampled = run(model, tokenizer, load_problems(args.sampled_prompts), args.samples, True, args, sink)
+        greedy = run(model, tokenizer, load_problems(args.problem_set, args.greedy_prompts), 1, False, args, sink)
+        prompts = load_problems(args.problem_set, args.sampled_prompts)
+        sampled = run(model, tokenizer, prompts, args.samples, True, args, sink)
     summary = {
         "model_revision": MODEL_REVISION,
-        "dataset_revision": DATASET_REVISION,
+        "problem_set": args.problem_set,
+        "dataset_revision": DATASET_REVISION if args.problem_set == "gsm8k" else HARD_DATASET_REVISION,
         "reasoning_effort": args.reasoning_effort,
         "max_new_tokens": args.max_new_tokens,
         "temperature": args.temperature,
-        "greedy": summarize(greedy),
+        "greedy": summarize(greedy) if greedy else None,
         "sampled": summarize(sampled),
         "sampled_shortest_correct": shortest_correct_saving(sampled),
         "generated_tokens": sum(r["tokens"] for r in greedy + sampled),
