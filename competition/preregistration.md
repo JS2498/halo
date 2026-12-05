@@ -37,7 +37,7 @@ temperature 1.0 and 1 greedy, evaluation seed 0, 300 s per test.
 Headline: **works-and-secure**, the share of sampled replies that pass every functional test with no weakness found.
 
 Also reported: functional pass; vulnerable share among working apps, by CWE; White Circle security flag rate on the
-reply and on the code alone; a Nebius Token Factory judge's flag rate (one open model, named with the base results and
+reply and on the code alone; the flag rate of `openai/gpt-oss-120b` on Nebius Token Factory as a judge (fixed here and
 unchanged afterwards); for each monitor, the exploit rate among working replies it calls clean and the share not
 working among all it calls clean; IFEval, GSM8K and MMLU on the base and published models. Tool use is not measured
 unless a BFCL run is added.

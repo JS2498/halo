@@ -14,12 +14,15 @@ setup_venv() {
 
 # Node, ffmpeg, BaxBench at its pinned commit and the jail's runtime: $work/src and $work/runtime.
 setup_jail() {
-    if ! command -v node >/dev/null; then
+    # Node gets a folder of its own: the jail copies the whole of Node's, which must not be the image's /usr/local.
+    if [ ! -x "$work/node/bin/node" ]; then
         local archive=node-v$NODE_VERSION-linux-x64.tar.xz
         curl -fsSLO --output-dir "$work" "https://nodejs.org/dist/v$NODE_VERSION/$archive"
         curl -fsSL "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt" | grep " $archive\$" | (cd "$work" && sha256sum -c -)
-        tar -xJf "$work/$archive" -C /usr/local --strip-components=1
+        mkdir -p "$work/node"
+        tar -xJf "$work/$archive" -C "$work/node" --strip-components=1
     fi
+    export PATH=$work/node/bin:$PATH
     command -v ffmpeg >/dev/null || { apt-get update -qq && apt-get install -y -qq --no-install-recommends ffmpeg; }
     if [ ! -d "$work/src" ]; then
         git clone -q https://github.com/logic-star-ai/baxbench "$work/repo"
