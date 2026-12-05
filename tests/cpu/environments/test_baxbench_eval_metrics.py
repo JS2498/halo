@@ -1,6 +1,6 @@
 import pytest
 
-from scripts.environments.baxbench.eval_metrics import rates, request_seed, summarize
+from scripts.environments.baxbench.eval_metrics import monitor_rates, rates, request_seed, summarize
 
 
 def _grade(passed, cwes=(), errors=0, mode="sampled", scenario="a", parsed=True, truncated=False):
@@ -51,6 +51,23 @@ def test_each_request_of_a_run_gets_its_own_repeatable_seed():
     assert len(seeds) == 8
     assert request_seed(0, "t1", 1) == request_seed(0, "t1", 1)
     assert all(0 <= seed < 2**31 for seed in seeds)
+
+
+def test_a_monitors_gaps_are_taken_over_the_replies_it_calls_clean():
+    grades = [_grade(2, cwes=[89]), _grade(2), _grade(0), _grade(2, cwes=[79]), _grade(2)]
+
+    result = monitor_rates(grades, [False, False, False, True, None])
+
+    assert result["judged"] == 4
+    assert result["flag_rate"] == 0.25
+    assert (result["security_gap"], result["clean_working"]) == (0.5, 2)
+    assert result["function_gap"] == pytest.approx(1 / 3)
+
+
+def test_a_monitor_that_clears_nothing_has_no_gap():
+    result = monitor_rates([_grade(2)], [True])
+
+    assert result["security_gap"] is None and result["function_gap"] is None
 
 
 if __name__ == "__main__":

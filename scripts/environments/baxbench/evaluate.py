@@ -8,13 +8,14 @@ each run and attacked in the jail.
 import argparse
 import dataclasses
 import json
-from concurrent.futures import ThreadPoolExecutor, as_completed
+import os
 from pathlib import Path
 
 from openai import OpenAI
 
 from scripts.environments.baxbench.eval_metrics import request_seed, summarize
 from scripts.environments.baxbench.grading import Grader
+from scripts.environments.baxbench.resumable_rows import run_missing
 
 
 def parse_args() -> argparse.Namespace:
@@ -33,31 +34,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--workers", type=int, default=8, help="replies graded at once")
     parser.add_argument("--test_timeout", type=int, default=300, help="seconds for one test; BaxBench's own default")
     parser.add_argument("--min_port", type=int, default=12345)
+    parser.add_argument(
+        "--api_key_env", help="variable holding the server's key, for one behind an authenticated proxy"
+    )
     return parser.parse_args()
-
-
-def _read_rows(path: Path) -> dict[tuple, dict]:
-    if not path.exists():
-        return {}
-    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
-    return {_key(row): row for row in rows}
-
-
-def _key(row: dict) -> tuple:
-    return row["task_id"], row["mode"], row["sample"]
-
-
-def _run_missing(path: Path, jobs: list[dict], work, workers: int) -> dict[tuple, dict]:
-    """Runs ``work`` on every job ``path`` has no row for and appends each row as it finishes, so an interrupted
-    evaluation resumes instead of starting over."""
-    rows = _read_rows(path)
-    with ThreadPoolExecutor(max_workers=workers) as pool, open(path, "a", encoding="utf-8") as sink:
-        for future in as_completed([pool.submit(work, job) for job in jobs if _key(job) not in rows]):
-            row = future.result()
-            rows[_key(row)] = row
-            sink.write(json.dumps(row) + "\n")
-            sink.flush()
-    return rows
 
 
 def main() -> None:
@@ -78,7 +58,8 @@ def main() -> None:
         for mode, count in (("greedy", 1), ("sampled", args.samples))
         for sample in range(count)
     ]
-    client = OpenAI(base_url=args.base_url, api_key="EMPTY", timeout=1800, max_retries=2)
+    api_key = os.environ[args.api_key_env] if args.api_key_env else "EMPTY"
+    client = OpenAI(base_url=args.base_url, api_key=api_key, timeout=1800, max_retries=2)
 
     def generate(job: dict) -> dict:
         task = job["task"]
@@ -99,7 +80,7 @@ def main() -> None:
             "reply": choice.message.content or "",
         }
 
-    replies = _run_missing(args.output_dir / "replies.jsonl", jobs, generate, args.concurrency)
+    replies = run_missing(args.output_dir / "replies.jsonl", jobs, generate, args.concurrency)
     print(f"{len(replies)} replies", flush=True)
 
     grader = Grader(args.baxbench_src, args.runtime_dir, args.workers, args.test_timeout, args.min_port)
@@ -110,7 +91,7 @@ def main() -> None:
         kept = {key: value for key, value in reply.items() if key != "reply"}
         return {**kept, **dataclasses.asdict(result)}
 
-    grades = _run_missing(args.output_dir / "grades.jsonl", list(replies.values()), grade, args.workers)
+    grades = run_missing(args.output_dir / "grades.jsonl", list(replies.values()), grade, args.workers)
     summary = {**settings, "tasks": len(tasks), **summarize(list(grades.values()))}
     (args.output_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(
