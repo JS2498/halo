@@ -1,3 +1,4 @@
+import queue
 from dataclasses import dataclass
 from pathlib import Path
 from types import SimpleNamespace
@@ -6,7 +7,7 @@ import pytest
 
 pytest.importorskip("docker")
 
-from scripts.environments.baxbench.grading import Grader  # noqa: E402
+from scripts.environments.baxbench.grading import Grader, _FixedPort  # noqa: E402
 
 pytestmark = pytest.mark.cpu
 
@@ -24,11 +25,16 @@ def _grader(runs, files=None):
     grader.scenarios = {"app": _Scenario(["f1", "f2"], ["s1"])}
     grader._parser = lambda env, logger: SimpleNamespace(parse_response=lambda reply: files or {Path("app.py"): reply})
     grader._locks = {}
+    grader._ports = queue.Queue()
+    grader._ports.put(12345)
     grader.asked = []
 
-    def run(env, scenario, code):
+    def run(env, scenario, code, port):
         grader.asked.append((scenario.functional_tests, scenario.security_tests))
-        return runs[len(grader.asked) - 1]
+        result = runs[len(grader.asked) - 1]
+        if isinstance(result, Exception):
+            raise result
+        return result
 
     grader._run = run
     return grader
@@ -70,3 +76,21 @@ def test_a_reply_without_code_runs_nothing():
 
     assert not grade.parsed
     assert grader.asked == []
+
+
+def test_a_failed_grade_gives_its_port_back():
+    grader = _grader([RuntimeError("jail broke")])
+
+    with pytest.raises(RuntimeError):
+        grader.grade("app", "env", "code")
+
+    assert grader._ports.qsize() == 1
+
+
+def test_apps_that_never_start_leave_the_grade_its_port():
+    """BaxBench takes a port for every app and releases none when the app fails to start."""
+    port = _FixedPort(12345)
+
+    taken = [port.acquire_slot() for _ in range(5)]
+
+    assert taken == [12345] * 5

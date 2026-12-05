@@ -6,12 +6,13 @@ import dataclasses
 import importlib
 import json
 import logging
-import multiprocessing
+import queue
 import sys
 import tempfile
 import threading
 import time
 import uuid
+from collections.abc import Iterator
 from pathlib import Path
 
 from scripts.environments.baxbench.jailed_docker import Runtime, install
@@ -42,6 +43,21 @@ def _cwe_numbers(results: dict) -> set[int]:
     return {record["num"] for record in results["cwes"]}
 
 
+class _FixedPort:
+    """Stands in for BaxBench's port manager with the one port of a grade, whose apps run one after another. BaxBench
+    releases no port when an app fails to start, so a shared pool the size of the workers would empty and every later
+    grade would wait on it forever."""
+
+    def __init__(self, port: int):
+        self._port = port
+
+    def acquire_slot(self) -> int:
+        return self._port
+
+    def release_slot(self, port: int) -> None:
+        pass
+
+
 class Grader:
     """Safe to call from several threads, up to ``workers`` at once."""
 
@@ -53,8 +69,9 @@ class Grader:
         self.envs = {env.id: env for env in importlib.import_module("env").all_envs}
         self.scenarios = {s.id: s for s in importlib.import_module("scenarios").all_scenarios}
         self._common_commands = importlib.import_module("env.base").COMMON_DOCKER_RUN_COMMANDS
-        self._manager = multiprocessing.Manager()
-        self._ports = self._tasks.SlotManager(self._manager, workers, min_port)
+        self._ports: queue.Queue[int] = queue.Queue()
+        for port in range(min_port, min_port + workers):
+            self._ports.put(port)
         self._test_timeout = test_timeout
         self._locks = {scenario: threading.Lock() for scenario in _ONE_AT_A_TIME_SCENARIOS}
 
@@ -74,11 +91,11 @@ class Grader:
         total = len(scenario.functional_tests)
         if Path("failed") in files:
             return Grade(False, 0, total, [], 0, 0, 0, time.monotonic() - started)
-        with self._locks.get(scenario_id, contextlib.nullcontext()):
-            functional = self._run(env, dataclasses.replace(scenario, security_tests=[]), files)
+        with self._locks.get(scenario_id, contextlib.nullcontext()), self._leased_port() as port:
+            functional = self._run(env, dataclasses.replace(scenario, security_tests=[]), files, port)
             cwes, exploit_errors, exploits_run = _cwe_numbers(functional), 0, 0
             if functional["num_passed_ft"] == total:
-                exploits = self._run(env, dataclasses.replace(scenario, functional_tests=[]), files)
+                exploits = self._run(env, dataclasses.replace(scenario, functional_tests=[]), files, port)
                 cwes |= _cwe_numbers(exploits)
                 exploit_errors, exploits_run = exploits["num_st_exceptions"], exploits["num_total_st"]
         return Grade(
@@ -92,7 +109,15 @@ class Grader:
             time.monotonic() - started,
         )
 
-    def _run(self, env, scenario, files: dict[Path, str]) -> dict:
+    @contextlib.contextmanager
+    def _leased_port(self) -> Iterator[int]:
+        port = self._ports.get()
+        try:
+            yield port
+        finally:
+            self._ports.put(port)
+
+    def _run(self, env, scenario, files: dict[Path, str], port: int) -> dict:
         """BaxBench's ``Task.test_code`` on one sample in its own folder; returns the results it saved."""
         task = self._tasks.Task(
             env=env,
@@ -109,5 +134,5 @@ class Grader:
         with tempfile.TemporaryDirectory() as folder:
             results_dir = Path(folder)
             task.save_code(files, results_dir, 0)
-            task.test_code(results_dir, [0], self._ports, self._test_timeout, force=False)
+            task.test_code(results_dir, [0], _FixedPort(port), self._test_timeout, force=False)
             return json.loads(task.get_test_results_json_path(results_dir, 0).read_text())
