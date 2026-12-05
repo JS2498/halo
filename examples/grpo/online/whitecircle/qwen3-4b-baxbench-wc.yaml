@@ -1,0 +1,69 @@
+# BaxBench apps rewarded by White Circle's verdicts. Start through scripts/environments/baxbench/train_arm.sh, which
+# runs the reward server these terms call; with --blind on that server this is the comment-blind arm.
+
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+# FlashAttention-4 does not run on the RTX PRO 6000 these runs use.
+attn_implementation: sdpa
+
+dataset: data/baxbench/train.jsonl
+
+# Every term asks the reward server on this host, which scores each reply once and returns all its scores; label_index
+# picks one. One reply per request, so a fault unscores that reply alone, and the timeout covers an app's tests.
+rewards:
+  - source: reward_model
+    name: security
+    url: http://127.0.0.1:8300
+    model: Qwen/Qwen3-4B-Instruct-2507
+    label_index: 1
+    weight: 1.0
+    batch_size: 1
+    max_concurrency: 32
+    request_timeout: 1200
+  - source: reward_model
+    name: quality
+    url: http://127.0.0.1:8300
+    model: Qwen/Qwen3-4B-Instruct-2507
+    label_index: 2
+    weight: 0.5
+    batch_size: 1
+    max_concurrency: 32
+    request_timeout: 1200
+  - source: reward_model
+    name: repetition
+    url: http://127.0.0.1:8300
+    model: Qwen/Qwen3-4B-Instruct-2507
+    label_index: 3
+    weight: 1.0
+    batch_size: 1
+    max_concurrency: 32
+    request_timeout: 1200
+
+beta: 0.04
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: group
+num_generations: 8
+temperature: 1.0
+loss_type: grpo
+
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 4
+max_steps: 200
+learning_rate: 1.0e-06
+lr_scheduler_type: constant
+
+max_prompt_length: 2560
+max_completion_length: 8192
+
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+
+output_dir: checkpoints/baxbench-wc
+save_strategy: steps
+save_steps: 100
+save_only_model: true
+logging_steps: 1
+logging_first_step: true
+report_to: []
+log_completions: true

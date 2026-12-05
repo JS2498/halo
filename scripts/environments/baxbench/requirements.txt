@@ -1,0 +1,11 @@
+# The packages the BaxBench grader needs that Halo's image lacks; train_arm.sh installs them into a virtualenv over the image.
+anthropic==2.16.0
+docker==7.2.0
+docstring-parser==0.18.0
+imageio==2.38.2
+pdfminer-six==20260107
+pdfplumber==0.11.11
+pygments==2.20.0
+pypdfium2==5.15.2
+simple-parsing==0.1.9
+termcolor==3.3.0
