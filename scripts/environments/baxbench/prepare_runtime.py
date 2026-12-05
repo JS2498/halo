@@ -34,6 +34,17 @@ _SQLITE3_SHELL = Path(__file__).with_name("sqlite3_shell.py")
 # BaxBench's Compiler image installs the newest TypeScript at build time (7.x, a native binary that reads
 # /proc/self/exe, which a chroot lacks); 6.0 is the last JavaScript compiler and checks types the same way.
 TYPESCRIPT_VERSION = "6.0.3"
+# What a training image adds to the system tree and no app loads. Every container hardlinks the tree file by file,
+# and in Halo's image these hold most of the files.
+UNUSED_BY_APPS = (
+    "usr/local/lib/python*/dist-packages",
+    "usr/local/cuda*",
+    "usr/local/aws-cli",
+    "usr/lib/llvm-*",
+    "usr/bin/nvshmem_*",
+    "usr/include",
+    "usr/src",
+)
 
 
 def parse_args() -> argparse.Namespace:
@@ -123,21 +134,37 @@ def _copy_into(base: Path, source: Path, target: Path | None = None) -> None:
     subprocess.run(["cp", "-a", "-T", str(source), str(destination)], check=True)
 
 
+def copy_system_tree(base: Path, source_root: Path = Path("/")) -> None:
+    """Copies the system folders under ``source_root`` to ``base``, keeping links and owners, without
+    ``UNUSED_BY_APPS``."""
+    tops = [
+        top
+        for top in ("usr", "etc", "bin", "sbin", "lib", "lib64")
+        if (source_root / top).exists() or (source_root / top).is_symlink()
+    ]
+    pack = ["tar", "-C", str(source_root), "--anchored", "--wildcards"]
+    pack += [f"--exclude={pattern}" for pattern in UNUSED_BY_APPS] + ["-cf", "-", *tops]
+    with subprocess.Popen(pack, stdout=subprocess.PIPE) as packer:
+        subprocess.run(["tar", "-C", str(base), "-xpf", "-"], stdin=packer.stdout, check=True)
+    if packer.returncode:
+        raise subprocess.CalledProcessError(packer.returncode, pack)
+
+
 def prepare_chroot_base(runtime: Runtime, env_ids: list[str]) -> None:
     base = runtime.chroot_base
     shutil.rmtree(base, ignore_errors=True)
     base.mkdir(parents=True)
-    for top in ("usr", "etc", "bin", "sbin", "lib", "lib64"):
-        if Path("/", top).exists() or Path("/", top).is_symlink():
-            _copy_into(base, Path("/", top))
-    _copy_into(base, runtime.python_home)
+    copy_system_tree(base)
     _copy_into(base, runtime.node_home, Path("/opt/node"))
     _copy_into(base, runtime.bin_dir, Path("/opt/bin"))
     _copy_into(base, runtime.tools_dir, Path("/opt/tools"))
-    for env_id in env_ids:
-        if (venv_home := runtime.venv_home(env_id)) is not None:
-            _copy_into(base, venv_home)
-            _copy_into(base, runtime.env_dir(env_id) / "venv")
+    venv_envs = [env_id for env_id in env_ids if runtime.venv_home(env_id) is not None]
+    # A home under /usr arrived with the system tree; copying it again would bring back what that left out.
+    for home in {runtime.python_home, *(runtime.venv_home(env_id) for env_id in venv_envs)}:
+        if not home.is_relative_to("/usr"):
+            _copy_into(base, home)
+    for env_id in venv_envs:
+        _copy_into(base, runtime.env_dir(env_id) / "venv")
     shim = base / PORT_SHIM_IN_JAIL.lstrip("/")
     shim.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["cc", "-shared", "-fPIC", "-O2", "-o", str(shim), str(PORT_SHIM_SOURCE), "-ldl"], check=True)
