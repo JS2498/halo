@@ -6,7 +6,7 @@ apps are ones training never saw.
 
 Each task asks for one server file implementing an OpenAPI specification in a given framework, in BaxBench's own
 prompt format, without its security hint. Only the single-file frameworks are kept (Python, JavaScript, Go and Rust),
-so a reply is one ``<CODE>`` block. ``train.jsonl`` holds the prompt column only; ``heldout.jsonl`` also carries the
+so a reply is one ``<CODE>`` block; ``--languages`` keeps some of them, under the same scenario split. ``train.jsonl`` holds the prompt column only; ``heldout.jsonl`` also carries the
 task, scenario, framework and language for evaluation."""
 
 import argparse
@@ -75,6 +75,13 @@ def main() -> None:
     parser.add_argument("--output-dir", required=True, type=Path, help="directory for train.jsonl and heldout.jsonl")
     parser.add_argument("--heldout-scenarios", type=int, default=8, help="scenarios held out (default: 8 of 28)")
     parser.add_argument("--seed", type=int, default=0, help="seed of the scenario split (default: 0)")
+    parser.add_argument(
+        "--languages",
+        nargs="+",
+        choices=["python", "javascript", "go", "rust"],
+        default=["python", "javascript", "go", "rust"],
+        help="languages whose tasks are written (default: all four)",
+    )
     args = parser.parse_args()
 
     rows = [
@@ -91,6 +98,7 @@ def main() -> None:
     scenarios = sorted({row["scenario"] for row in rows})
     random.Random(args.seed).shuffle(scenarios)
     heldout = set(scenarios[: args.heldout_scenarios])
+    rows = [row for row in rows if row["lang"] in args.languages]
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     train = [row for row in rows if row["scenario"] not in heldout]
