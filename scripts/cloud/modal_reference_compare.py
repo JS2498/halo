@@ -13,6 +13,8 @@ _HALO_VERSION = "1.3.0"
 _VOLUME_ROOT = "/mnt/halo"
 _KIT_ROOT = f"{_VOLUME_ROOT}/kit"
 _COMPARE = "scripts/benchmarks/reference/compare.py"
+# Not the image's /workspace, which holds files of its own that the kit would count as changes to the head.
+_CHECKOUT = "/halo-checkout"
 # A Volume holds what its container wrote only after a commit, so a run cut short keeps the launches it finished.
 _COMMIT_EVERY_S = 600
 
@@ -25,7 +27,7 @@ image = (
     .run_commands(f"pip install whitehalo=={_HALO_VERSION}", "git config --global --add safe.directory '*'")
     .env(
         {
-            "PYTHONPATH": "/workspace",
+            "PYTHONPATH": _CHECKOUT,
             "HF_HOME": f"{_VOLUME_ROOT}/hf",
             "HF_DATASETS_CACHE": f"{_VOLUME_ROOT}/hf/datasets",
             "HALO_DATA_ROOT": _VOLUME_ROOT,
@@ -34,7 +36,7 @@ image = (
 )
 if modal.is_local():
     image = image.add_local_dir(
-        Path(__file__).resolve().parents[2], "/workspace", ignore=[".env", ".local", "**/__pycache__"]
+        Path(__file__).resolve().parents[2], _CHECKOUT, ignore=[".env", ".local", "**/__pycache__"]
     )
 
 
@@ -50,13 +52,13 @@ def compare(row: str, base: str) -> None:
     threading.Thread(target=_commit_periodically, args=(stop,), daemon=True).start()
     out = f"{_KIT_ROOT}/results/{row}"
     try:
-        subprocess.run(["git", "status", "--short"], cwd="/workspace", check=True)
+        subprocess.run(["git", "status", "--short"], cwd=_CHECKOUT, check=True)
         subprocess.run(
             ["python", _COMPARE, "run", row, "--base", base, "--root", _KIT_ROOT, "--out", out],
-            cwd="/workspace",
+            cwd=_CHECKOUT,
             check=False,
         )
-        subprocess.run(["python", _COMPARE, "report", out], cwd="/workspace", check=False)
+        subprocess.run(["python", _COMPARE, "report", out], cwd=_CHECKOUT, check=False)
     finally:
         stop.set()
         volume.commit()
