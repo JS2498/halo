@@ -33,10 +33,14 @@ FAMILIES = {
 }
 
 
-def _torch_fused_loss(hidden_states, lm_head_weight, labels, hidden_size, shift_labels=None, **kwargs):
-    """``LigerForCausalLMLoss``'s contraction on any device."""
+def _torch_fused_loss(
+    hidden_states, lm_head_weight, labels, hidden_size, shift_labels=None, final_logit_softcapping=None, **kwargs
+):
+    """``LigerForCausalLMLoss``'s contraction on any device, its softcap in fp32 as the kernel applies it."""
     logits = hidden_states.reshape(-1, hidden_size) @ lm_head_weight.T
     logits = logits.view(*hidden_states.shape[:-1], -1)
+    if final_logit_softcapping is not None:
+        logits = torch.tanh(logits.float() / final_logit_softcapping) * final_logit_softcapping
     return ForCausalLMLoss(logits, labels, vocab_size=logits.shape[-1], shift_labels=shift_labels, **kwargs)
 
 
@@ -50,9 +54,9 @@ def _tiny_fused_model(family: str, monkeypatch, **overrides):
     return model
 
 
-def _batch(model) -> tuple[torch.Tensor, torch.Tensor]:
+def _batch(model, vocab_size: int | None = None) -> tuple[torch.Tensor, torch.Tensor]:
     generator = torch.Generator().manual_seed(1)
-    input_ids = torch.randint(0, model.config.vocab_size, (2, 12), generator=generator)
+    input_ids = torch.randint(0, vocab_size or model.config.vocab_size, (2, 12), generator=generator)
     labels = input_ids.clone()
     labels[:, :3] = -100
     return input_ids, labels
@@ -74,20 +78,25 @@ def test_fused_loss_trains_the_configured_logit_scale(family, monkeypatch):
     torch.testing.assert_close(unfused.loss, native.loss)
 
 
-def test_fused_loss_refuses_a_softcapped_head(monkeypatch):
-    model = _tiny_fused_model("glm4_moe_lite", monkeypatch, final_logit_softcapping=30.0)
-    input_ids, labels = _batch(model)
-    with pytest.raises(ValueError, match="fused_linear_cross_entropy: false"):
-        model(input_ids=input_ids, labels=labels)
-
-
-def test_fused_loss_refuses_a_vocabulary_cut(monkeypatch):
+def test_fused_loss_trains_a_softcapped_cut_head(monkeypatch):
+    """Inkling 2's head shape: the fused loss scores the kept rows only, through the cap, as the eager head does."""
     model = _tiny_fused_model("glm4_moe_lite", monkeypatch)
-    truncating = types.SimpleNamespace(transform=lambda config: HeadTransform(vocab_size=config.vocab_size // 2))
-    monkeypatch.setattr(cross_entropy, "resolve_head_transform_spec", lambda model_class: truncating)
-    input_ids, labels = _batch(model)
-    with pytest.raises(ValueError, match="fused_linear_cross_entropy: false"):
-        model(input_ids=input_ids, labels=labels)
+    kept = model.config.vocab_size // 2
+    # A cap small enough to bind on these logits, so a dropped cap changes the loss.
+    capped = HeadTransform(softcap=0.05, vocab_size=kept)
+    spec = types.SimpleNamespace(transform=lambda config: capped)
+    monkeypatch.setattr(cross_entropy, "resolve_head_transform_spec", lambda model_class: spec)
+    input_ids, labels = _batch(model, kept)
+    with torch.no_grad():
+        fused = model(input_ids=input_ids, labels=labels)
+        unfused = model(input_ids=input_ids, labels=labels, skip_logits=False)
+        uncapped = types.SimpleNamespace(transform=lambda config: HeadTransform(vocab_size=kept))
+        monkeypatch.setattr(cross_entropy, "resolve_head_transform_spec", lambda model_class: uncapped)
+        without_cap = model(input_ids=input_ids, labels=labels)
+    assert fused.logits is None, "the forward did not take the fused path"
+    assert unfused.logits.shape[-1] == kept
+    torch.testing.assert_close(fused.loss, unfused.loss)
+    assert not torch.isclose(fused.loss, without_cap.loss), "the cap does not bind, so the test proves nothing"
 
 
 @pytest.mark.parametrize("packed", [False, True], ids=["plain", "packed"])

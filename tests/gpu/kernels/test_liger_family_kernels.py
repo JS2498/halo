@@ -20,6 +20,7 @@ from halo.distributed.expert_parallel.parallelize import apply_ep_layers
 from halo.model_loading.liger.family_specs import LIGER_FAMILY_SPECS
 from tests.common.ep_reference import compare_grad, ep_layers
 from tests.common.harness import gpu_test_main, record_check
+from tests.common.inkling2 import TINY_INKLING2_LOOP_TEXT
 from tests.common.liger_appliers import liger_applier
 from tests.common.models import (
     TINY_COHERE2_MOE_CONFIG,
@@ -64,6 +65,8 @@ FUSED_HEAD_FAMILIES = {
     "cohere2_moe": TINY_COHERE2_MOE_CONFIG,
     "glm4_moe_lite": TINY_GLM4_MOE_LITE_CONFIG,
     "nemotron_h": TINY_NEMOTRON_H_CONFIG,
+    # Softcapped logits over a head narrower than the embedding (unpadded_vocab_size).
+    "inkling2_loop_text": TINY_INKLING2_LOOP_TEXT,
 }
 
 # Keyed by the text model_type: the composite config ignores flat decoder kwargs, so only the text one builds tiny.
@@ -377,10 +380,12 @@ def _check_rope(spec, device) -> None:
 def _check_fused_head(model_type, tiny_config, device) -> None:
     config = CONFIG_MAPPING[model_type](**{**tiny_config, "attn_implementation": "eager"})
     torch.manual_seed(SEED)
-    reference = AutoModelForCausalLM.from_config(config).to(device=device, dtype=torch.bfloat16)
+    # Built in bf16, not cast: a cast would also take the parameters a family declares fp32 (Inkling 2's router).
+    reference = AutoModelForCausalLM.from_config(config, dtype=torch.bfloat16).to(device)
     reference.train()
 
-    input_ids = torch.randint(0, config.vocab_size, (BATCH, SEQ), device=device)
+    # Below the head's rows: a head cut to the unpadded vocabulary scores no padded id.
+    input_ids = torch.randint(0, reference.get_output_embeddings().weight.shape[0], (BATCH, SEQ), device=device)
     labels = input_ids.clone()
     reference_output = reference(input_ids=input_ids, labels=labels)
     reference_output.loss.backward()
@@ -390,7 +395,7 @@ def _check_fused_head(model_type, tiny_config, device) -> None:
     applier(**_flags(applier, fused_linear_cross_entropy=True))
 
     torch.manual_seed(SEED)
-    fused = AutoModelForCausalLM.from_config(config).to(device=device, dtype=torch.bfloat16)
+    fused = AutoModelForCausalLM.from_config(config, dtype=torch.bfloat16).to(device)
     fused.load_state_dict(reference.state_dict())
     fused.train()
     fused_output = fused(input_ids=input_ids, labels=labels)
