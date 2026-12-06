@@ -40,6 +40,12 @@ if modal.is_local():
     )
 
 
+def _git_lines(*args: str) -> list[str]:
+    return subprocess.run(
+        ["git", *args], cwd=_CHECKOUT, stdout=subprocess.PIPE, text=True, check=True
+    ).stdout.splitlines()
+
+
 def _commit_periodically(stop: threading.Event) -> None:
     while not stop.wait(_COMMIT_EVERY_S):
         volume.commit()
@@ -52,6 +58,9 @@ def compare(row: str, base: str) -> None:
     threading.Thread(target=_commit_periodically, args=(stop,), daemon=True).start()
     out = f"{_KIT_ROOT}/results/{row}"
     try:
+        # Modal's upload drops symbolic links, so the tracked ones come back from git, or the kit counts the head as modified.
+        links = [line.split("\t", 1)[1] for line in _git_lines("ls-files", "-s") if line.startswith("120000 ")]
+        subprocess.run(["git", "checkout", "HEAD", "--", *links], cwd=_CHECKOUT, check=True)
         subprocess.run(["git", "status", "--short"], cwd=_CHECKOUT, check=True)
         subprocess.run(
             ["python", _COMPARE, "run", row, "--base", base, "--root", _KIT_ROOT, "--out", out],
