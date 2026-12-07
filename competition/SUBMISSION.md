@@ -17,36 +17,39 @@ update this file in the same commit as the manifest, and state no number here th
 
 <!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
 
-In an Inkling-2-Mini LoRA step at 8k tokens, small elementwise kernels took about 39% of the GPU time, and two of
-Inkling 2's modules ran as chains of them. The weightless RMSNorm now runs through `F.rms_norm` in fp32 and casts
-back, as upstream normalizes (`halo/models/families/inkling2.py`). The experts' softcapped SwiGLU becomes a third
-activation of Halo's fused GLU kernel pair, with fp32 math and the two caps passed as its alpha and limit
-(`halo/kernels/fused_glu.py`, `GluCombine.softcapped_silu`). Fewer launches and fewer round trips through memory
-make every step faster, with the same losses and the same peak memory.
+In an Inkling-2-Mini LoRA step at 8k tokens, small fp32 elementwise kernels and the casts around them took most of
+the GPU time. Five changes in Halo remove most of them (`halo/models/families/inkling2.py`, `halo/kernels/`). The
+weightless RMSNorm runs through `F.rms_norm`. The experts' softcapped SwiGLU is a third activation of Halo's fused GLU
+kernel pair. The softcapped LM head runs on Liger's fused loss over the kept vocabulary rows. New Triton kernels run
+the block and message attention residuals and Mini's message gates, one program per row with fp32 math in registers
+and no fp32 copy of a `[rows, hidden]` tensor. Each kernel path compiles at model load, has a knob that turns it off,
+and has a GPU test against an fp64 reference with negative controls. Losses match, steps are faster and peak memory
+drops.
 
 ## Result
 
 <!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
 count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
 
-2,354.1 tokens/s/GPU without the change and 2,747.7 with it, the geometric mean over the reference row's points:
-+16.7%, with 8 of 9 points outside noise. One H200, Inkling-2-Mini LoRA (row `inkling2-mini-sft-lora-1gpu`),
-UltraChat 200k, 25 steps, seed 42, 3 interleaved repeats per side after a discarded warm-up, measured with
-`compare.py run` against base `b33183ca`. Every check passed on every repeat (finite loss, batch digests, order,
-data, step-1 loss, loss band, loss mean).
+2,420.4 tokens/s/GPU without the change and 3,288.9 with it, the geometric mean over the reference row's points:
++35.9% (gain 1.3588), with 8 of 9 points outside noise. One H200, Inkling-2-Mini LoRA (row
+`inkling2-mini-sft-lora-1gpu`), UltraChat 200k, 25 steps, seed 42, 3 interleaved repeats per side after a discarded
+warm-up, measured with `compare.py run` against base `b33183ca`. Every check passed on every repeat (finite loss,
+batch digests, order, data, step-1 loss, loss band, loss mean). Logs, report and `result.json` are in
+`competition/results/opt-inkling-fe5adbe0/`.
 
-| Point | Base tokens/s/GPU | With the change | Speedup |
-|---|---|---|---|
-| seq 1k, batch 1 | 974.3 | 1,046.1 | 1.074 |
-| seq 1k, largest batch that fits (16) | 2,694.6 | 3,230.9 | 1.199 |
-| seq 2k, batch 1 | 1,905.7 | 2,079.8 | within noise, counted as 1.0 |
-| seq 2k, largest batch that fits (8) | 2,860.9 | 3,478.6 | 1.216 |
-| seq 4k, batch 1 | 2,655.8 | 3,217.0 | 1.211 |
-| seq 4k, largest batch that fits (5) | 2,894.8 | 3,515.4 | 1.214 |
-| seq 8k, batch 1 | 2,743.5 | 3,324.5 | 1.212 |
-| seq 8k, largest batch that fits (2) | 2,812.1 | 3,403.3 | 1.210 |
-| seq 16k, batch 1 (also the largest batch) | 2,615.3 | 3,113.5 | 1.191 |
-| seq 32k, batch 1 | does not fit | does not fit | not measured |
+| Point | Base tokens/s/GPU | With the change | Speedup | Peak GiB, base/head |
+|---|---|---|---|---|
+| seq 1k, batch 1 | 1,092.1 | 1,122.9 | within noise, counted as 1.0 | 53.6 / 51.0 |
+| seq 1k, largest batch that fits (16) | 2,708.2 | 3,962.2 | 1.463 | 119.2 / 76.8 |
+| seq 2k, batch 1 | 2,112.2 | 2,257.1 | 1.069 | 58.0 / 52.7 |
+| seq 2k, largest batch that fits (8) | 2,876.3 | 4,330.5 | 1.506 | 119.2 / 76.8 |
+| seq 4k, batch 1 | 2,687.0 | 3,741.5 | 1.392 | 66.7 / 56.2 |
+| seq 4k, largest batch that fits (5) | 2,907.8 | 4,390.6 | 1.510 | 136.6 / 83.7 |
+| seq 8k, batch 1 | 2,748.3 | 4,088.9 | 1.488 | 84.2 / 63.0 |
+| seq 8k, largest batch that fits (2) | 2,822.7 | 4,206.7 | 1.490 | 119.2 / 76.8 |
+| seq 16k, batch 1 (also the largest batch) | 2,618.0 | 3,767.5 | 1.439 | 119.2 / 76.8 |
+| seq 32k, batch 1 | does not fit | fits (104.4 GiB) | not measured | - / 104.4 |
 
 ## How to reproduce
 
@@ -64,15 +67,16 @@ which took 3.5 hours on one H200 (`scripts/cloud/modal_reference_compare.py` run
 
 <!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
 
-Nothing outside Halo: the change extends Halo's own fused GLU kernel.
+Nothing outside Halo and its pinned dependencies: the changes extend Halo's fused GLU kernel and its Liger fused-loss path.
 
 ## Limits
 
 <!-- Where it does not help, what it costs, what you did not test. -->
 
-At 2k tokens and batch 1 the gain is within noise, and at 1k tokens and batch 1 it is 7%: short rows leave little
-elementwise work to save. Peak memory is unchanged. 32k tokens does not fit on one H200 with or without the change.
-Measured on H200 only, and only on the LoRA row; a full fine-tune of Mini runs the same modules but was not measured.
+At 1k tokens and batch 1 the gain is within noise, and at 2k tokens and batch 1 it is 6.9%: short steps are
+launch-bound. Seq 32k fits only with the change, so it has no speedup to report. The batch sizes are the base's largest;
+the lower peak memory would allow larger batches, which were not measured. Measured on H200 only, and only on the LoRA
+row; a full fine-tune of Mini runs the same modules but was not measured.
 
 ## Acknowledgment
 

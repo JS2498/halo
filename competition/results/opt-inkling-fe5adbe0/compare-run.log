@@ -1,0 +1,186 @@
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 16 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/1024x16
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 32 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/1024x32
+[compare] seq 1k, batch max: the base fits batch 16
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/2048x1
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 2 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/2048x2
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 4 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/2048x4
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 8 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/2048x8
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 16 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/2048x16
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 12 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/2048x12
+[compare] seq 2k, batch max: the base fits batch 8
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/4096x1
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 2 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/4096x2
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 4 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/4096x4
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 8 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/4096x8
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 6 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/4096x6
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 5 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/4096x5
+[compare] seq 4k, batch max: the base fits batch 5
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/8192x1
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 2 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/8192x2
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 4 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/8192x4
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 3 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/8192x3
+[compare] seq 8k, batch max: the base fits batch 2
+[compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/16384x1
+[compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 2 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/16384x2
+[compare] seq 16k, batch max: the base fits batch 1
+[compare] inkling2-mini-sft-lora-1gpu seq 32k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/max-batch/32768x1
+[compare] seq 32k, batch max: the base fits batch - (not even 1)
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x1/warm-up-head
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x1/warm-up-base
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x1/base-1
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x1/head-1
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x1/head-2
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x1/base-2
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x1/base-3
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x1/head-3
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 16 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x16/head-1
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 16 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x16/base-1
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 16 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x16/base-2
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 16 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x16/head-2
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 16 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x16/head-3
+[compare] inkling2-mini-sft-lora-1gpu seq 1k, batch 16 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/1024x16/base-3
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/2048x1/base-1
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/2048x1/head-1
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/2048x1/head-2
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/2048x1/base-2
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/2048x1/base-3
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/2048x1/head-3
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 8 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/2048x8/head-1
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 8 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/2048x8/base-1
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 8 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/2048x8/base-2
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 8 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/2048x8/head-2
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 8 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/2048x8/head-3
+[compare] inkling2-mini-sft-lora-1gpu seq 2k, batch 8 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/2048x8/base-3
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/4096x1/base-1
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/4096x1/head-1
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/4096x1/head-2
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/4096x1/base-2
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/4096x1/base-3
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/4096x1/head-3
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 5 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/4096x5/head-1
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 5 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/4096x5/base-1
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 5 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/4096x5/base-2
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 5 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/4096x5/head-2
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 5 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/4096x5/head-3
+[compare] inkling2-mini-sft-lora-1gpu seq 4k, batch 5 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/4096x5/base-3
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/8192x1/base-1
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/8192x1/head-1
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/8192x1/head-2
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/8192x1/base-2
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/8192x1/base-3
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/8192x1/head-3
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 2 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/8192x2/head-1
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 2 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/8192x2/base-1
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 2 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/8192x2/base-2
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 2 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/8192x2/head-2
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 2 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/8192x2/head-3
+[compare] inkling2-mini-sft-lora-1gpu seq 8k, batch 2 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/8192x2/base-3
+[compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/16384x1/base-1
+[compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/16384x1/head-1
+[compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/16384x1/head-2
+[compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/16384x1/base-2
+[compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/16384x1/base-3
+[compare] inkling2-mini-sft-lora-1gpu seq 16k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/16384x1/head-3
+[compare] inkling2-mini-sft-lora-1gpu seq 32k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/32768x1/head-1
+[compare] inkling2-mini-sft-lora-1gpu seq 32k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/32768x1/base-1
+[compare] inkling2-mini-sft-lora-1gpu seq 32k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/32768x1/base-2
+[compare] inkling2-mini-sft-lora-1gpu seq 32k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/32768x1/head-2
+[compare] inkling2-mini-sft-lora-1gpu seq 32k, batch 1 head in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/32768x1/head-3
+[compare] inkling2-mini-sft-lora-1gpu seq 32k, batch 1 base in /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/32768x1/base-3
+inkling2-mini-sft-lora-1gpu: base b33183caa566, head fe5adbe003a4
+point                    base tokens/s/GPU   head tokens/s/GPU  speedup  base GiB  head GiB  checks
+seq 1k, batch 1                    1,092.1             1,122.9    1.000      53.6      51.0  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok (within noise)
+seq 1k, batch 16                   2,708.2             3,962.2    1.463     119.2      76.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 2k, batch 1                    2,112.2             2,257.1    1.069      58.0      52.7  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 2k, batch 8                    2,876.3             4,330.5    1.506     119.2      76.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 4k, batch 1                    2,687.0             3,741.5    1.392      66.7      56.2  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 4k, batch 5                    2,907.8             4,390.6    1.510     136.6      83.7  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 8k, batch 1                    2,748.3             4,088.9    1.488      84.2      63.0  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 8k, batch 2                    2,822.7             4,206.7    1.490     119.2      76.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 16k, batch 1                   2,618.0             3,767.5    1.439     119.2      76.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 32k, batch 1                         -             3,075.0        -         -     104.4  does not fit on base
+gain (geometric mean over 9 of 10 points): 1.359 (+35.9%, 8 points outside noise)
+[compare] wrote /mnt/halo/kit/results/inkling2-mini-sft-lora-1gpu/result.json
+inkling2-mini-sft-lora-1gpu: base b33183caa566, head fe5adbe003a4
+point                    base tokens/s/GPU   head tokens/s/GPU  speedup  base GiB  head GiB  checks
+seq 1k, batch 1                    1,092.1             1,122.9    1.000      53.6      51.0  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok (within noise)
+seq 1k, batch 16                   2,708.2             3,962.2    1.463     119.2      76.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 2k, batch 1                    2,112.2             2,257.1    1.069      58.0      52.7  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 2k, batch 8                    2,876.3             4,330.5    1.506     119.2      76.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 4k, batch 1                    2,687.0             3,741.5    1.392      66.7      56.2  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 4k, batch 5                    2,907.8             4,390.6    1.510     136.6      83.7  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 8k, batch 1                    2,748.3             4,088.9    1.488      84.2      63.0  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 8k, batch 2                    2,822.7             4,206.7    1.490     119.2      76.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 16k, batch 1                   2,618.0             3,767.5    1.439     119.2      76.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 32k, batch 1                         -             3,075.0        -         -     104.4  does not fit on base
+gain (geometric mean over 9 of 10 points): 1.359 (+35.9%, 8 points outside noise)
+
+result:
+  metric: tokens per second per GPU, geometric mean over the reference row's points
+  unit: tokens/s/GPU
+  repeats: 3
+  seed: 42
+  baseline: 2420.4
+  value: 3288.9
+  conditions: 'reference row inkling2-mini-sft-lora-1gpu (scripts/benchmarks/reference/rows.yaml), 25 steps, one discarded
+    warm-up launch per side, 3 interleaved repeats per side, base b33183caa566f75af85d7d9d71b53f28ac91bd47, gain 1.3588 (+35.88%):
+    the geometric mean of the speedups of the 9 points both sides fit, a point within noise counted as 1.0 (seq 1k, batch
+    1). Not measured: seq 32k, batch 1 does not fit on the base; seq 32k, largest batch that fits (1) does not fit on the
+    base. Checks passed on every repeat: finite_loss, batch_digests, order, data, step1_loss, loss_band, loss_mean. Peak allocated
+    GiB, base/head: seq 1k, batch 1 53.6/51.0; seq 1k, largest batch that fits (16) 119.2/76.8; seq 2k, batch 1 58.0/52.7;
+    seq 2k, largest batch that fits (8) 119.2/76.8; seq 4k, batch 1 66.7/56.2; seq 4k, largest batch that fits (5) 136.6/83.7;
+    seq 8k, batch 1 84.2/63.0; seq 8k, largest batch that fits (2) 119.2/76.8; seq 16k, batch 1 119.2/76.8; seq 16k, largest
+    batch that fits (1) 119.2/76.8; seq 32k, batch 1 -/104.4; seq 32k, largest batch that fits (1) -/104.4. Median seconds
+    from launch to the end of step 1, base/head: seq 1k, batch 1 55.3/54.8; seq 1k, largest batch that fits (16) 64.7/62.2;
+    seq 2k, batch 1 59.9/59.4; seq 2k, largest batch that fits (8) 64.1/63.5; seq 4k, batch 1 60.0/57.1; seq 4k, largest batch
+    that fits (5) 65.3/62.1; seq 8k, batch 1 62.9/61.7; seq 8k, largest batch that fits (2) 63.5/60.5; seq 16k, batch 1 64.1/61.2;
+    seq 16k, largest batch that fits (1) 64.1/61.2; seq 32k, batch 1 -/66.3; seq 32k, largest batch that fits (1) -/66.3.
+    Median seconds from launch to the start of the measured window, base/head: seq 1k, batch 1 59.2/58.5; seq 1k, largest
+    batch that fits (16) 88.9/78.7; seq 2k, batch 1 63.7/63.1; seq 2k, largest batch that fits (8) 86.9/78.6; seq 4k, batch
+    1 66.1/61.5; seq 4k, largest batch that fits (5) 94.3/80.8; seq 8k, batch 1 74.8/69.7; seq 8k, largest batch that fits
+    (2) 86.8/76.1; seq 16k, batch 1 89.2/78.6; seq 16k, largest batch that fits (1) 89.2/78.6; seq 32k, batch 1 -/108.9; seq
+    32k, largest batch that fits (1) -/108.9. Step-1 gradient norm, the base''s median and range and the head''s median, printed
+    and not judged: seq 1k, batch 1 0.5 (0.5 to 0.5)/0.5; seq 1k, largest batch that fits (16) 0.3 (0.3 to 0.3)/0.3; seq 2k,
+    batch 1 0.4 (0.4 to 0.4)/0.4; seq 2k, largest batch that fits (8) 0.2 (0.2 to 0.2)/0.2; seq 4k, batch 1 0.3 (0.3 to 0.3)/0.3;
+    seq 4k, largest batch that fits (5) 0.2 (0.2 to 0.2)/0.2; seq 8k, batch 1 0.2 (0.2 to 0.2)/0.2; seq 8k, largest batch
+    that fits (2) 0.2 (0.2 to 0.2)/0.2; seq 16k, batch 1 0.2 (0.2 to 0.2)/0.2; seq 16k, largest batch that fits (1) 0.2 (0.2
+    to 0.2)/0.2; seq 32k, batch 1 - (- to -)/0.2; seq 32k, largest batch that fits (1) - (- to -)/0.2. The update record,
+    printed and not judged: the fewest parameters an optimizer step ran over while they held a gradient, base/head, and whether
+    every repeat''s optimizer steps matched the first base repeat''s: seq 1k, batch 1 240/240, as the first base repeat; seq
+    1k, largest batch that fits (16) 240/240, as the first base repeat; seq 2k, batch 1 240/240, as the first base repeat;
+    seq 2k, largest batch that fits (8) 240/240, as the first base repeat; seq 4k, batch 1 240/240, as the first base repeat;
+    seq 4k, largest batch that fits (5) 240/240, as the first base repeat; seq 8k, batch 1 240/240, as the first base repeat;
+    seq 8k, largest batch that fits (2) 240/240, as the first base repeat; seq 16k, batch 1 240/240, as the first base repeat;
+    seq 16k, largest batch that fits (1) 240/240, as the first base repeat.'
+  points:
+  - label: seq 1k, batch 1
+    baseline: 1092.1
+    value: 1122.9
+  - label: seq 1k, largest batch that fits (16)
+    baseline: 2708.2
+    value: 3962.2
+  - label: seq 2k, batch 1
+    baseline: 2112.2
+    value: 2257.1
+  - label: seq 2k, largest batch that fits (8)
+    baseline: 2876.3
+    value: 4330.5
+  - label: seq 4k, batch 1
+    baseline: 2687.0
+    value: 3741.5
+  - label: seq 4k, largest batch that fits (5)
+    baseline: 2907.8
+    value: 4390.6
+  - label: seq 8k, batch 1
+    baseline: 2748.3
+    value: 4088.9
+  - label: seq 8k, largest batch that fits (2)
+    baseline: 2822.7
+    value: 4206.7
+  - label: seq 16k, batch 1
+    baseline: 2618.0
+    value: 3767.5
+  - label: seq 16k, largest batch that fits (1)
+    baseline: 2618.0
+    value: 3767.5
+
