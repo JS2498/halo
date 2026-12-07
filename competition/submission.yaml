@@ -28,7 +28,7 @@ track: "ft-hf"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: ["white-circle", "nebius", "lovable"]
+partner_tracks: ["white-circle", "nebius"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
 title: "An execution reward stops a code model from learning to look secure"
