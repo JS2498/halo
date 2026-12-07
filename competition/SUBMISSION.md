@@ -29,10 +29,11 @@ apps that both work and resist the exploits.
 <!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
 count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
 
-DRAFT, eval seed 0 only (seeds 1 and 2 pending). Works-and-secure on 48 held-out tasks (8 scenarios, Python and
-JavaScript), 8 sampled replies per task at temperature 1.0, up to 8,192 tokens: **0.115 for the base model, 0.195
-after 200 steps**, +0.081 with a paired bootstrap 95% interval over tasks of [+0.01, +0.16]. Functional pass rises
-from 0.219 to 0.297. IFEval, GSM8K and MMLU move by -1.1, +0.3 and -1.4 points.
+Works-and-secure on 48 held-out tasks (8 scenarios, Python and JavaScript), 8 sampled replies per task at
+temperature 1.0, up to 8,192 tokens, mean over eval seeds 0, 1 and 2: **0.109 for the base model, 0.190 after 200
+steps**, +0.082 with a paired bootstrap 95% interval over tasks of [+0.022, +0.151]. Each seed alone: 0.115 to 0.195,
+0.128 to 0.198, 0.083 to 0.177. One RTX PRO 6000 serves the model. Functional pass rises from about 0.22 to 0.29.
+IFEval, GSM8K and MMLU (seed 0) move by -1.1, +0.3 and -1.4 points.
 
 ## How to reproduce
 

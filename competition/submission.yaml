@@ -34,7 +34,7 @@ partner_tracks: ["white-circle", "nebius"]
 title: "An execution reward stops a code model from learning to look secure"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Online GRPO on Qwen3-4B-Instruct-2507 for BaxBench backend apps, with White Circle's security verdict plus a reward that runs each app against its functional tests and real exploits. On held-out scenarios it raises working-and-secure apps from 0.115 to 0.195. Trained on White Circle's verdict alone, the model instead learns to get exploitable apps past White Circle and two other monitors."
+description: "Online GRPO on Qwen3-4B-Instruct-2507 for BaxBench backend apps, with White Circle's security verdict plus a reward that runs each app against its functional tests and real exploits. On held-out scenarios it raises working-and-secure apps from 0.109 to 0.190. Trained on White Circle's verdict alone, the model instead learns to get exploitable apps past White Circle and two other monitors."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -57,8 +57,8 @@ run:
   command: "VLLM_SERVER_URL=http://localhost:8000 bash scripts/environments/baxbench/eval.sh <model> <seed> <output_dir>"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "RTX 6000 PRO"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 20     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -70,11 +70,11 @@ run:
 result:
   metric: "works-and-secure rate on held-out BaxBench scenarios: share of sampled replies whose app passes its functional tests and no exploit"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "share of replies"
-  baseline: 0.115    # headline number WITHOUT your change (base commit, or the base model)
-  value: 0.195       # the same WITH it
-  repeats: 1     # how many times you measured each side. At least 3.
+  baseline: 0.109    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.190       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
   seed: 0
-  conditions: "48 held-out tasks (8 scenarios, Python and JavaScript), 8 sampled replies per task at temperature 1.0, up to 8,192 tokens, BaxBench at de885cd93d561682e203a5a0d57c33b08aac6f5e, 300 s per test. DRAFT: eval seed 0 only; seeds 1 and 2 pending. Paired bootstrap over tasks: +0.081 [+0.01, +0.16]."    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "Mean over eval seeds 0, 1 and 2 (seed above is the first). 48 held-out tasks (8 scenarios, Python and JavaScript), 8 sampled replies per task at temperature 1.0, up to 8,192 tokens, BaxBench at de885cd93d561682e203a5a0d57c33b08aac6f5e, 300 s per test; the model served by vLLM from Halo's 1.3.0 vLLM image on one RTX PRO 6000. Per seed, base / trained: 0.115 / 0.195, 0.128 / 0.198, 0.083 / 0.177. Paired bootstrap over tasks, all seeds pooled: +0.082 [+0.022, +0.151]."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -102,7 +102,7 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/JS2498/qwen3-4b-secure-code-wc-exec"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "examples/grpo/online/whitecircle/qwen3-4b-baxbench-wc-exec.yaml"            # path of the Halo config you trained with
   command: "bash scripts/environments/baxbench/train_arm.sh wc-exec <policy_terms.yaml> <log_dir> --seed=0"           # the training command you ran. Its seed goes in result.seed.
