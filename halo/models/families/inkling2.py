@@ -18,6 +18,7 @@ import transformers.models.inkling2_loop.modeling_inkling2_loop as inkling2_loop
 from halo.env import env_flag
 from halo.kernels.attention_residual import attention_residual, warm_attention_residual_kernels
 from halo.kernels.fused_glu import GluCombine
+from halo.kernels.message_gate import message_gate_combine, message_gate_inputs, warm_message_gate_kernels
 from halo.log import warn_once
 from halo.models.attention.inkling2_relative_flex import INKLING2_RELATIVE_FLEX
 from halo.models.gradient_checkpointing import patch_layer_forward
@@ -43,8 +44,9 @@ UPSTREAM_SOFTCAPPED_SWIGLU_FORWARD = inkling2_modeling.Inkling2SoftcappedSwiGLU.
 # whether a row restarts.
 _CROSSING_TAPS_ATTR = "_inkling2_crossing_taps"
 _RESTARTS_ATTR = "_inkling2_restarts"
-_RESIDUAL_KERNEL_DTYPES = (torch.bfloat16, torch.float16, torch.float32)
+_KERNEL_DTYPES = (torch.bfloat16, torch.float16, torch.float32)
 _warned_residual_fallbacks: set[str] = set()
+_warned_message_gate_fallbacks: set[str] = set()
 
 
 def _router_forward(self, hidden_states: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
@@ -77,23 +79,62 @@ def uses_attention_residual_kernels() -> bool:
     return env_flag("HALO_ATTENTION_RESIDUAL_KERNELS", True)
 
 
+def uses_message_gate_kernels() -> bool:
+    """Read per call, so a test or an A/B toggles without reinstalling."""
+    return env_flag("HALO_MESSAGE_GATE_KERNELS", True)
+
+
+def _kernel_refusal(dtypes: dict[str, torch.dtype]) -> str | None:
+    """Why a CUDA call cannot run on a fused kernel as upstream computes it, or None: autocast, under which upstream's
+    matmuls run at the autocast dtype, or a named dtype the kernels do not take."""
+    if torch.is_autocast_enabled("cuda"):
+        return "autocast, under which the matmuls run at the autocast dtype"
+    if any(dtype not in _KERNEL_DTYPES for dtype in dtypes.values()):
+        return " and ".join(f"{name} {dtype}" for name, dtype in dtypes.items())
+    return None
+
+
 def _runs_residual_kernel(module: nn.Module, block_states: torch.Tensor, partial: torch.Tensor) -> bool:
     """Whether an attention residual runs on :func:`attention_residual`: the knob is on and the call is on CUDA. A call
     the kernel cannot take as upstream computes it (autocast, a sharded query, an unsupported dtype) logs its reason
     once on rank 0 and runs the matmuls."""
     if not uses_attention_residual_kernels() or not partial.is_cuda:
         return False
-    if torch.is_autocast_enabled("cuda"):
-        reason = "autocast, under which the matmuls run at the autocast dtype"
-    elif type(module.query) is not nn.Parameter:
+    reason = _kernel_refusal({"block states": block_states.dtype, "partial block": partial.dtype})
+    if reason is None and type(module.query) is not nn.Parameter:
         reason = f"a query of type {type(module.query).__name__}, as a sharded DTensor is"
-    elif block_states.dtype not in _RESIDUAL_KERNEL_DTYPES or partial.dtype not in _RESIDUAL_KERNEL_DTYPES:
-        reason = f"block states {block_states.dtype} and partial block {partial.dtype}"
-    else:
+    if reason is None:
         return True
     if is_global_main_process():
         message = "Inkling 2's attention residuals run as matmuls on %s."
         warn_once(logger, _warned_residual_fallbacks, reason, message, reason)
+    return False
+
+
+def _runs_message_gate_kernels(module: nn.Module, hidden_states: torch.Tensor, message: torch.Tensor) -> bool:
+    """Whether a message gate runs on :func:`message_gate_inputs` and :func:`message_gate_combine`: the knob is on and
+    the call is on CUDA. A call they cannot take as upstream computes it logs its reason once on rank 0 and runs
+    unfused."""
+    if not uses_message_gate_kernels() or not hidden_states.is_cuda:
+        return False
+    reason = _kernel_refusal(
+        {
+            "hidden states": hidden_states.dtype,
+            "message": message.dtype,
+            "down projection": module.down_proj.weight.dtype,
+            "forget projection": module.forget_gate_proj.weight.dtype,
+            "message projection": module.message_gate_proj.weight.dtype,
+        }
+    )
+    if reason is None and hidden_states.shape != message.shape:
+        reason = f"a message of shape {tuple(message.shape)} against hidden states of {tuple(hidden_states.shape)}"
+    if reason is None and module.forget_gate_proj.weight.dtype != module.message_gate_proj.weight.dtype:
+        reason = "forget and message projections of different dtypes, which the warm-up does not compile"
+    if reason is None:
+        return True
+    if is_global_main_process():
+        text = "Inkling-2-Mini's message gates run unfused on %s."
+        warn_once(logger, _warned_message_gate_fallbacks, reason, text, reason)
     return False
 
 
@@ -114,21 +155,28 @@ def _block_attention_residual_forward(self, block_states, partial_block_states):
     return (weights.transpose(-1, -2) @ stacked_states).unbind(-2)
 
 
-def _gate_projection(linear: nn.Module, inputs: torch.Tensor) -> torch.Tensor:
+def _gate_logits(linear: nn.Module, inputs: torch.Tensor) -> torch.Tensor:
     """``linear`` through its own call, which FSDP2's unshard hooks and a PEFT adapter wrap, on input at its weight's
     dtype: fp32 where the run keeps the pin (fp32 masters), the run dtype where it casts it, which upstream's fp32
     input would not meet."""
-    return linear(inputs.to(linear.weight.dtype)).float()
+    return linear(inputs.to(linear.weight.dtype))
 
 
 def _message_gate_forward(self, hidden_states: torch.Tensor, message: torch.Tensor) -> torch.Tensor:
-    """Inkling-2-Mini's ``(1 - forget) * hidden + gain * message``. Upstream runs the two gate projections on fp32
+    """Inkling-2-Mini's ``(1 - forget) * hidden + gain * message``, returned fp32: on CUDA the norms and the combine
+    as fused kernels around the three projections, elsewhere unfused. Upstream runs the two gate projections on fp32
     inputs against the weights it pins to fp32, which the run dtype casts."""
+    if _runs_message_gate_kernels(self, hidden_states, message):
+        gate_inputs = message_gate_inputs(hidden_states, message, self.norm.eps, self.down_proj.weight.dtype)
+        gate_hidden_states = self.down_proj(gate_inputs).float()
+        forget = _gate_logits(self.forget_gate_proj, gate_hidden_states)
+        gain = _gate_logits(self.message_gate_proj, gate_hidden_states)
+        return message_gate_combine(forget, gain, hidden_states, message)
     hidden_states, message = hidden_states.float(), message.float()
     gate_hidden_states = torch.cat([self.norm(hidden_states), self.norm(message)], dim=-1)
     gate_hidden_states = self.down_proj(gate_hidden_states.to(self.down_proj.weight.dtype)).float()
-    forget_gate = torch.tanh(_gate_projection(self.forget_gate_proj, gate_hidden_states))
-    message_gate = torch.tanh(_gate_projection(self.message_gate_proj, gate_hidden_states))
+    forget_gate = torch.tanh(_gate_logits(self.forget_gate_proj, gate_hidden_states).float())
+    message_gate = torch.tanh(_gate_logits(self.message_gate_proj, gate_hidden_states).float())
     return (1 - forget_gate) * hidden_states + message_gate * message
 
 
@@ -404,7 +452,7 @@ def warm_attention_residuals(model: nn.Module) -> None:
         return
     config = residuals[0].config
     hidden = query.shape[-1]
-    state_dtypes = tuple({torch.float32, next(model.parameters()).dtype} & set(_RESIDUAL_KERNEL_DTYPES))
+    state_dtypes = tuple({torch.float32, next(model.parameters()).dtype} & set(_KERNEL_DTYPES))
     warm_attention_residual_kernels(
         query.device,
         state_dtypes,
@@ -416,9 +464,32 @@ def warm_attention_residuals(model: nn.Module) -> None:
     )
 
 
+def warm_message_gates(model: nn.Module) -> None:
+    """Compiles the message-gate kernels for the state dtypes the gates meet and their projections' dtypes; a model
+    without Inkling-2-Mini's message gates compiles nothing."""
+    gates = [
+        module for module in model.modules() if isinstance(module, inkling2_loop_modeling.Inkling2LoopMessageGate)
+    ]
+    if not gates or not uses_message_gate_kernels():
+        return
+    weight = gates[0].down_proj.weight
+    if not weight.is_cuda:
+        return
+    # FSDP2 mixed precision runs fp32-held projections at bf16, so both are warmed whatever the weights hold now.
+    projections = ("down_proj", "forget_gate_proj", "message_gate_proj")
+    held = {getattr(gate, name).weight.dtype for gate in gates for name in projections}
+    gate_dtypes = ({torch.bfloat16, torch.float32} | held) & set(_KERNEL_DTYPES)
+    state_dtypes = {torch.float32, next(model.parameters()).dtype} & set(_KERNEL_DTYPES)
+    hidden = weight.shape[-1] // 2
+    warm_message_gate_kernels(
+        weight.device, tuple(sorted(state_dtypes, key=str)), tuple(sorted(gate_dtypes, key=str)), hidden
+    )
+
+
 def apply_inkling2_patches() -> None:
     """Inkling 2's and Inkling-2-Mini's modules, each patched once."""
     register_kernel_warmup(warm_attention_residuals)
+    register_kernel_warmup(warm_message_gates)
     _patch_module(inkling2_modeling, "Inkling2", ("SlidingDecoderLayer", "FullDecoderLayer"))
     message_residual = inkling2_loop_modeling.Inkling2LoopMessageAttentionResidual
     message_gate = inkling2_loop_modeling.Inkling2LoopMessageGate
