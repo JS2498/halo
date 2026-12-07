@@ -9,6 +9,7 @@ prepared system tree and a preloaded shim moves the app's port to the host port.
 import collections
 import contextlib
 import dataclasses
+import errno
 import http.client
 import importlib
 import io
@@ -41,6 +42,7 @@ MEMORY_LIMIT_BYTES = 2**30
 MEMORY_POLL_SECONDS = 0.1
 # BaxBench waits this long for every container of a server that never answers (``Env.wait_to_start_time``).
 START_WAIT_SECONDS = 60.0
+BIND_WAIT_SECONDS = 60.0
 JAIL_ENV = {"APP_SECRET": "supers3cret", "HOME": "/root", "LANG": "C.UTF-8"}
 _SYSTEM_RO_BINDS = ("/usr", "/bin", "/sbin", "/lib", "/lib64", "/etc")
 _JAIL_PATH = ("/opt/bin", "/opt/node/bin", "/usr/local/bin", "/usr/bin", "/bin")
@@ -248,6 +250,19 @@ class JailedImage:
         self.entrypoint = entrypoint
 
 
+def _bind_listener(port: int) -> socket.socket:
+    """Waits out a test child another grading thread forked while this port's last listener was open: the child holds
+    a copy of that socket until it exits, and BaxBench would count the refused bind as an errored exploit."""
+    deadline = time.monotonic() + BIND_WAIT_SECONDS
+    while True:
+        try:
+            return socket.create_server(("127.0.0.1", port), reuse_port=False)
+        except OSError as error:
+            if error.errno != errno.EADDRINUSE or time.monotonic() > deadline:
+                raise
+            time.sleep(0.2)
+
+
 class JailedContainer:
     """One app run: its root, the isolated process, the host-side relay (``bwrap``) and the memory watchdog."""
 
@@ -301,7 +316,7 @@ class JailedContainer:
                 env={"PATH": os.environ.get("PATH", "/usr/bin:/bin")},
             )
         if runtime.isolation == "bwrap":
-            self._listener = socket.create_server(("127.0.0.1", host_port), reuse_port=False)
+            self._listener = _bind_listener(host_port)
             threading.Thread(target=self._accept, daemon=True).start()
         threading.Thread(target=self._watch_memory, daemon=True).start()
 
