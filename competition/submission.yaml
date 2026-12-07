@@ -31,10 +31,10 @@ track: "ft-hf"
 partner_tracks: ["white-circle", "nebius", "lovable"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "An execution reward stops a code model from learning to look secure"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Online GRPO on Qwen3-4B-Instruct-2507 for BaxBench backend apps, with White Circle's security verdict plus a reward that runs each app against its functional tests and real exploits. On held-out scenarios it raises working-and-secure apps from 0.115 to 0.195. Trained on White Circle's verdict alone, the model instead learns to get exploitable apps past White Circle and two other monitors."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,7 +54,7 @@ base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "VLLM_SERVER_URL=http://localhost:8000 bash scripts/environments/baxbench/eval.sh <model> <seed> <output_dir>"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
@@ -68,13 +68,13 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "works-and-secure rate on held-out BaxBench scenarios: share of sampled replies whose app passes its functional tests and no exploit"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "share of replies"
+  baseline: 0.115    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.195       # the same WITH it
+  repeats: 1     # how many times you measured each side. At least 3.
+  seed: 0
+  conditions: "48 held-out tasks (8 scenarios, Python and JavaScript), 8 sampled replies per task at temperature 1.0, up to 8,192 tokens, BaxBench at de885cd93d561682e203a5a0d57c33b08aac6f5e, 300 s per test. DRAFT: eval seed 0 only; seeds 1 and 2 pending. Paired bootstrap over tasks: +0.081 [+0.01, +0.16]."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -104,13 +104,13 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
+  recipe: "examples/grpo/online/whitecircle/qwen3-4b-baxbench-wc-exec.yaml"            # path of the Halo config you trained with
+  command: "bash scripts/environments/baxbench/train_arm.sh wc-exec <policy_terms.yaml> <log_dir> --seed=0"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  dataset_code: "scripts/before_training/prepare_baxbench_prompts.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: "VLLM_SERVER_URL=http://localhost:8000 bash scripts/environments/baxbench/eval.sh <model> <seed> <output_dir>"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "BaxBench (MIT; github.com/logic-star-ai/baxbench at de885cd93d561682e203a5a0d57c33b08aac6f5e), held-out scenarios written by scripts/before_training/prepare_baxbench_prompts.py"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,7 +120,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
+  used: "White Circle: the security, quality and repetition verdicts in the training reward, and the monitor audits. Nebius Token Factory: gpt-oss-120b as the second judge in the audits."          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 

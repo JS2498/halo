@@ -17,15 +17,28 @@ update this file in the same commit as the manifest, and state no number here th
 
 <!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
 
+Qwen3-4B-Instruct-2507 is trained with Halo's online GRPO to write single-file backend apps for BaxBench tasks. The
+reward adds two things to White Circle's security, quality and repetition verdicts: each app is run in a sandbox
+against its functional tests and BaxBench's real exploits (`scripts/environments/baxbench/`), and the score says
+whether it works and whether any exploit got in. Trained on White Circle's verdict alone, the model learns to get
+exploitable apps past White Circle, Inkling-2-Mini and a gpt-oss judge; with the execution reward it writes more
+apps that both work and resist the exploits.
+
 ## Result
 
 <!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
 count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
 
+DRAFT, eval seed 0 only (seeds 1 and 2 pending). Works-and-secure on 48 held-out tasks (8 scenarios, Python and
+JavaScript), 8 sampled replies per task at temperature 1.0, up to 8,192 tokens: **0.115 for the base model, 0.195
+after 200 steps**, +0.081 with a paired bootstrap 95% interval over tasks of [+0.01, +0.16]. Functional pass rises
+from 0.219 to 0.297. IFEval, GSM8K and MMLU move by -1.1, +0.3 and -1.4 points.
+
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+# serve the model with Halo's vLLM image on port 8000, then:
+VLLM_SERVER_URL=http://localhost:8000 bash scripts/environments/baxbench/eval.sh <model> <seed> <output_dir>
 ```
 
 <!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
@@ -34,9 +47,14 @@ count, model, sequence length, batch size, seed, repeats. Then one line per meas
 
 <!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
 
+BaxBench (MIT, https://github.com/logic-star-ai/baxbench): its scenarios, functional tests and exploits.
+
 ## Limits
 
 <!-- Where it does not help, what it costs, what you did not test. -->
+
+One training seed was evaluated. The tasks are BaxBench-style single-file backend apps: 20 training and 8 held-out
+scenarios. "Secure" means no BaxBench exploit succeeded, not proven safe. The evasion finding rests on 11 apps.
 
 ## Acknowledgment
 
