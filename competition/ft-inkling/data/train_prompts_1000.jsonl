@@ -1,0 +1,1000 @@
+{"source": "simpleqa-verified", "id": "5", "topic": "Politics", "prompt": "How much money, in euros, was the surgeon held responsible for Stella Obasanjo's death ordered to pay her son?", "reference": "120,000 euros"}
+{"source": "simpleqa-verified", "id": "9", "topic": "Politics", "prompt": "To whom did Mehbooba Mufti Sayed contest the 2019 Lok Sabha elections and lose?", "reference": "Hasnain Masoodi"}
+{"source": "simpleqa-verified", "id": "14", "topic": "Politics", "prompt": "Who requested the Federal Aviation Administration (FAA) implement a 900 sq mi (2,300 km2) temporary flight restriction zone over the operations areas of the Deepwater Horizon?", "reference": "The Coast Guard"}
+{"source": "simpleqa-verified", "id": "23", "topic": "TV shows", "prompt": "On which U.S. TV station did the Canadian reality series *To Serve and Protect* debut?", "reference": "KVOS-TV"}
+{"source": "simpleqa-verified", "id": "29", "topic": "History", "prompt": "The WWI Q-Ship \"Salvia\" was partially reconstructed with a false counter-stern to resemble what kind of ship?", "reference": "tramp steamer (or collier)"}
+{"source": "simpleqa-verified", "id": "32", "topic": "Music", "prompt": "What day, month, and year was Carrie Underwood's album \"Cry Pretty\" certified Gold by the RIAA?", "reference": "Oct 23, 2018"}
+{"source": "simpleqa-verified", "id": "37", "topic": "Other", "prompt": "What is the first and last name of the woman whom the British linguist Bernard Comrie married in 1985?", "reference": "Akiko Kumahira"}
+{"source": "simpleqa-verified", "id": "61", "topic": "Other", "prompt": "What was Beloit College's Center for the Sciences renamed in 2017?", "reference": "Marjorie and James Sanger Center for the Sciences."}
+{"source": "simpleqa-verified", "id": "69", "topic": "Sports", "prompt": "What position was Everton in when Rafael Ben\u00edtez was sacked in the 2021-22 Premier League season?", "reference": "15th place"}
+{"source": "simpleqa-verified", "id": "71", "topic": "Music", "prompt": "Who replaced Don Santos in the band group Immature?", "reference": "Kelton \"LDB\" Kessee"}
+{"source": "simpleqa-verified", "id": "73", "topic": "Geography", "prompt": "What is the length in meters of Abdullah Bridge in Srinagar including the fly-over and viaduct?", "reference": "390 metres (acceptable range: anything between 386 and 394 metres)"}
+{"source": "simpleqa-verified", "id": "76", "topic": "Politics", "prompt": "In which district of Uttarakhand was Ila Pant (an Indian politician) born?", "reference": "Nainital district"}
+{"source": "simpleqa-verified", "id": "79", "topic": "Sports", "prompt": "Who replaced Bradie Tennell in the 2021 Skate America?", "reference": "Starr Andrews"}
+{"source": "simpleqa-verified", "id": "81", "topic": "Politics", "prompt": "What company was Natasha Merle a civil rights fellow at from 2013 to 2015 in New York City?", "reference": " Fried, Frank, Harris, Shriver & Jacobson"}
+{"source": "simpleqa-verified", "id": "94", "topic": "Politics", "prompt": "On June 24, 2018, how many more votes did the winning candidate get in total than Muharrem \u0130nce?", "reference": "10,990,502 (acceptable range: anything between 10,440,976 and 11,540,028)"}
+{"source": "simpleqa-verified", "id": "104", "topic": "Geography", "prompt": "How many houses did the village of Bure Nangal in Batala have according to the 2011 Census of India?", "reference": "211 (acceptable range: anything between 208 and 214)"}
+{"source": "simpleqa-verified", "id": "109", "topic": "History", "prompt": "Who laid the foundation stone of Jamia Millia Islamia?", "reference": "Mahmud Hasan Deobandi."}
+{"source": "simpleqa-verified", "id": "131", "topic": "Politics", "prompt": "Which All India Rank (AIR) did Arvind Kejriwal achieve in 1985?", "reference": "563"}
+{"source": "simpleqa-verified", "id": "141", "topic": "Music", "prompt": "The \"Un'alma innamorata\" was written by what composer in 1707?", "reference": "George Frideric Handel"}
+{"source": "simpleqa-verified", "id": "158", "topic": "Art", "prompt": "For how many days was Frida Kahlo's first solo exhibit held?", "reference": "15"}
+{"source": "simpleqa-verified", "id": "179", "topic": "Science and technology", "prompt": "At what zoo did August Scherl demonstrate his gyro-monorail to the public?", "reference": "Berlin Zoological Gardens"}
+{"source": "simpleqa-verified", "id": "185", "topic": "Politics", "prompt": "In which year did Maharaj Kishan Bhan (an Indian pediatrician and clinical scientist) receive the Padma Bhushan for civil services?", "reference": "2013"}
+{"source": "simpleqa-verified", "id": "204", "topic": "Other", "prompt": "In which specific issue did Black Condor II perish?", "reference": "Infinite Crisis #1"}
+{"source": "simpleqa-verified", "id": "213", "topic": "TV shows", "prompt": "Which TV station did Belva Davis make her debut on?", "reference": "KTVU"}
+{"source": "simpleqa-verified", "id": "217", "topic": "History", "prompt": "After the War of 1812, Edward William McBride (1791-1834) worked as what for the king's printer, John Cameron, on the York Gazette until April 1815?", "reference": "Assistant"}
+{"source": "simpleqa-verified", "id": "219", "topic": "History", "prompt": "What day, month, and year did Emperor Xizong of Jin become the emperor of the Jin dynasty?", "reference": "10 February, 1135"}
+{"source": "simpleqa-verified", "id": "224", "topic": "Art", "prompt": "What prize did Jun Takahashi win in 1997?", "reference": "The New Face Prize"}
+{"source": "simpleqa-verified", "id": "231", "topic": "Other", "prompt": "Who is the god the Hawaiian name Kama\u02bbehuakanaloa refers to?", "reference": "Kanaloa"}
+{"source": "simpleqa-verified", "id": "236", "topic": "TV shows", "prompt": "What was the song for the lip sync in Episode 5, Season 1 of RPDR?", "reference": "\"Stronger\" by Britney Spears"}
+{"source": "simpleqa-verified", "id": "240", "topic": "Geography", "prompt": "Which peninsular plateau of India extends 900 km, with many peaks rising above 1,000 m?", "reference": "Satpura Range"}
+{"source": "simpleqa-verified", "id": "247", "topic": "Other", "prompt": "What was the name of the first elephant born in Valencia Bioparc?", "reference": "Makena"}
+{"source": "simpleqa-verified", "id": "252", "topic": "Sports", "prompt": "What was the nationality of the scientists who used lasers to measure Usain Bolt\u2019s performance in the different stages of a 100-meter race held in September 2011?", "reference": "Belgian"}
+{"source": "simpleqa-verified", "id": "262", "topic": "Geography", "prompt": "As of the 2020 Census, what was the population of Wheatland, Iowa?", "reference": "775 (acceptable range: anything between 767 and 783)"}
+{"source": "simpleqa-verified", "id": "279", "topic": "Science and technology", "prompt": "New Yorker Edward A. Tuttle's patent application was granted on October 11, 1881, for what kind of machine?", "reference": "Exercising Machine"}
+{"source": "simpleqa-verified", "id": "283", "topic": "Geography", "prompt": "According to the 2021 World Bank data, which country has the largest renewable freshwater resources per capita?", "reference": "Iceland"}
+{"source": "simpleqa-verified", "id": "285", "topic": "Music", "prompt": "After Bessie Smith's car accident, which arm was amputated?", "reference": "The right arm"}
+{"source": "simpleqa-verified", "id": "291", "topic": "Music", "prompt": "Which two instruments was John Cage's experimental piece *Two^5* written for?", "reference": "Tenor trombone and piano"}
+{"source": "simpleqa-verified", "id": "299", "topic": "Geography", "prompt": "Which specific ocean was the asteroid 224 Oceana named after?", "reference": "Pacific Ocean"}
+{"source": "simpleqa-verified", "id": "323", "topic": "Other", "prompt": "How many years was the attraction Horizons at EPCOT sponsored by General Electric?", "reference": "10"}
+{"source": "simpleqa-verified", "id": "325", "topic": "History", "prompt": "What item was found in a damaged wooden coffin in July 2018 by Ramadan Badry Hussein?", "reference": "Mask"}
+{"source": "simpleqa-verified", "id": "330", "topic": "Art", "prompt": "Who designed Buenos Aires's Palais de Glace?", "reference": "J. L. Ruiz Basadre"}
+{"source": "simpleqa-verified", "id": "342", "topic": "Art", "prompt": "What was the age gap between George Frederic Watts and his first wife, Ellen Terry?", "reference": "30 years."}
+{"source": "simpleqa-verified", "id": "360", "topic": "Sports", "prompt": "Into which Hall of Fame was Zippo Pine Bar inducted in 1992?", "reference": "National Snaffle Bit Association"}
+{"source": "simpleqa-verified", "id": "361", "topic": "Science and technology", "prompt": "What was the original scientific name given to *Calytrix acutifolia* by John Lindley in 1839?", "reference": "Lhotskya acutifolia"}
+{"source": "simpleqa-verified", "id": "386", "topic": "Science and technology", "prompt": "Which digits of the forefeet are vestigial and tiny on the Isoodon obesulus?", "reference": "the first digits"}
+{"source": "simpleqa-verified", "id": "395", "topic": "Sports", "prompt": "What two football teams were mentioned in the libel case against \"The Saturday Evening Post\" in 1963?", "reference": "University of Georgia and University of Alabama"}
+{"source": "simpleqa-verified", "id": "427", "topic": "Geography", "prompt": "Which was the second largest republic in the Soviet Union by area?", "reference": "Kazakh Soviet Socialist Republic"}
+{"source": "simpleqa-verified", "id": "442", "topic": "Music", "prompt": "What compilation did Machine Girl release in 2015?", "reference": "Phantom Tracks"}
+{"source": "simpleqa-verified", "id": "446", "topic": "History", "prompt": "On April 1, 1952, at which university did Hidegor\u00f4 Nakano become a professor?", "reference": "Hokkaido University"}
+{"source": "simpleqa-verified", "id": "455", "topic": "Science and technology", "prompt": "Who drew a map of 64 stars of the Pleiades from his observations in 1779 and then published it in 1786?", "reference": "Edme-S\u00e9bastien Jeaurat"}
+{"source": "simpleqa-verified", "id": "459", "topic": "Music", "prompt": "What day, month, and year was the \"Playlist: The Very Best of Heather Headley\" released?", "reference": "May 29, 2012"}
+{"source": "simpleqa-verified", "id": "466", "topic": "Music", "prompt": "Who is known as the first rock star of the Middle East?", "reference": "Lydia Canaan"}
+{"source": "simpleqa-verified", "id": "477", "topic": "Sports", "prompt": "How many shots did Inter attempt on target in the Champions League Final match between Bayern and Inter on May 23, 2010?", "reference": "7"}
+{"source": "simpleqa-verified", "id": "483", "topic": "Video games", "prompt": "Specify the month, and year in which Activision Blizzard announced the upcoming establishment of a new esports division.", "reference": "October, 2015"}
+{"source": "simpleqa-verified", "id": "487", "topic": "Music", "prompt": "Which was the first Indian album to have more than 1 billion streams on Spotify?", "reference": "Moosetape"}
+{"source": "simpleqa-verified", "id": "488", "topic": "Music", "prompt": "What was the name of the choir that performed at the 2019 Cape Town International Jazz Festival?", "reference": "Soweto Gospel Choir"}
+{"source": "simpleqa-verified", "id": "491", "topic": "Science and technology", "prompt": "In what year did the biochemist Mildred Cohn receive the Golden Plate Award from the American Academy of Achievement?", "reference": "1984"}
+{"source": "simpleqa-verified", "id": "509", "topic": "TV shows", "prompt": "Who joined Rose Matafeo in July 2020 on the comedy show Tiny Tour of Aotearoa, traveling across New Zealand?", "reference": "Guy Montgomery"}
+{"source": "simpleqa-verified", "id": "521", "topic": "TV shows", "prompt": "What university did Berlinda Tolbert major in theater at?", "reference": "North Carolina School of the Arts"}
+{"source": "simpleqa-verified", "id": "533", "topic": "Politics", "prompt": "What day, month, and year was Massimo Cacciari, an Italian philosopher and politician, born?", "reference": "June 5, 1944"}
+{"source": "simpleqa-verified", "id": "537", "topic": "Art", "prompt": "The Arvida Theatre, built in 1927 in Saguenay, Qu\u00e9bec, was built according to the plans of which architect?", "reference": "Alfred Lamontagne"}
+{"source": "simpleqa-verified", "id": "552", "topic": "Science and technology", "prompt": "Who won the Heinz Hopf Prize in 2019?", "reference": "Ehud Hrushovski"}
+{"source": "simpleqa-verified", "id": "554", "topic": "TV shows", "prompt": "What day, month, and year was the first Sazae-san strip run by the Asahi Shimbun published?", "reference": "November 30, 1949"}
+{"source": "simpleqa-verified", "id": "563", "topic": "Science and technology", "prompt": "What is the ChemSpider ID of diazepam?", "reference": "2908"}
+{"source": "simpleqa-verified", "id": "568", "topic": "Sports", "prompt": "When (day, month, year), where, and by whom was the central sports club organization IFK founded?", "reference": "1 February 1895, Stockholm, by Louis Zettersten and Pehr Ehnemark"}
+{"source": "simpleqa-verified", "id": "589", "topic": "Other", "prompt": "Which college in Srinagar was accredited as the College for Potential Excellence by the University Grants Commission (India) in April 2010?", "reference": "Islamia College of Science and Commerce"}
+{"source": "simpleqa-verified", "id": "597", "topic": "Science and technology", "prompt": "The Partial Solar Eclipse of January 1, 1805 was a part of which Saros series?", "reference": "Saros 109"}
+{"source": "simpleqa-verified", "id": "617", "topic": "Geography", "prompt": "What day, month, and year was the municipality of Tipacoque, Boyac\u00e1, Colombia, created?", "reference": "November 28th, 1968"}
+{"source": "simpleqa-verified", "id": "659", "topic": "TV shows", "prompt": "Other than being a choreographer for the TV series In Living Color, what other job did Rosie Perez do on the show?", "reference": "segment producer"}
+{"source": "simpleqa-verified", "id": "669", "topic": "Other", "prompt": "Which streamer won the \"Best Variety Streamer\" award at The Streamer Awards in 2022?", "reference": "moistcr1tikal"}
+{"source": "simpleqa-verified", "id": "692", "topic": "Other", "prompt": "In which month and year did American mathematics professor and blackjack researcher Edward Oakley Thorp first get married to his wife, Vivian?", "reference": "January 1956"}
+{"source": "simpleqa-verified", "id": "700", "topic": "Science and technology", "prompt": "In which year was the Kangri cancer effect first studied?", "reference": "1866"}
+{"source": "simpleqa-verified", "id": "704", "topic": "Music", "prompt": "Who was the Friday night headliner of ArcTanGent 2013 on the Arc stage?", "reference": "65daysofstatic"}
+{"source": "simpleqa-verified", "id": "710", "topic": "Art", "prompt": "What year did Cornelia Parker have her first solo museum exhibition?", "reference": "2000"}
+{"source": "simpleqa-verified", "id": "725", "topic": "Sports", "prompt": "Which football club won the inaugural Hessenpokal?", "reference": "Eintracht Frankfurt"}
+{"source": "simpleqa-verified", "id": "744", "topic": "Geography", "prompt": "What is the maximum depth of the Mediterranean Sea in meters?", "reference": "5109 m (acceptable range: anything between 5057 and 5161 m)"}
+{"source": "simpleqa-verified", "id": "745", "topic": "Science and technology", "prompt": "What is the name of the project that won the 2008 ACM Software System Award?", "reference": "Gamma Parallel Database System"}
+{"source": "simpleqa-verified", "id": "751", "topic": "Science and technology", "prompt": "What is the name of the drug previously known to treat bacterial infections that Dr. William Schwartz discovered also acts as a diuretic in people with congestive heart failure?", "reference": "Sulfanilamide (also know as para-aminobenzenesulfonamide)"}
+{"source": "simpleqa-verified", "id": "752", "topic": "Music", "prompt": "What is the name of the 11th song on \"The Last Unicorn\" soundtrack album?", "reference": "The Tree"}
+{"source": "simpleqa-verified", "id": "761", "topic": "History", "prompt": "What was Bindy Johal's age in years when he immigrated to Vancouver, British Columbia, with his parents during his childhood?", "reference": "4 years."}
+{"source": "simpleqa-verified", "id": "762", "topic": "TV shows", "prompt": "What month, date, and year was Sicily Sewell released from the TV show \"One on One\"?", "reference": "20 Jun 2005"}
+{"source": "simpleqa-verified", "id": "765", "topic": "Geography", "prompt": "What month, day, and year was the K\u00f6ln Frankfurter Stra\u00dfe station opened?", "reference": "13 June 2004"}
+{"source": "simpleqa-verified", "id": "768", "topic": "Art", "prompt": "What was the name of New York's National Academy of Design in 1825?", "reference": "The New York Drawing Association"}
+{"source": "simpleqa-verified", "id": "786", "topic": "Other", "prompt": "What was the name of the common-law husband of the Indian-Canadian serial killer Simmi Kahlon?", "reference": "Harnek Mahal"}
+{"source": "simpleqa-verified", "id": "799", "topic": "Politics", "prompt": "On what month, day, and year did Ketanji Brown Jackson's service as a circuit judge end?", "reference": "29 June 2022"}
+{"source": "simpleqa-verified", "id": "803", "topic": "Art", "prompt": "Which art dealership did Peter Arrell Browne Widener buy \"Portrait of Elena Grimaldi Cattaneo\" from in 1906?", "reference": "Knoedler"}
+{"source": "simpleqa-verified", "id": "813", "topic": "Sports", "prompt": "What two other events did Phanas of Pellene manage to win in the Olympics of 512 BCE, besides the race in armor, also known as the hoplitodromos?", "reference": "The stadion, and the double race (Diaulos)."}
+{"source": "simpleqa-verified", "id": "815", "topic": "Other", "prompt": "What school was Aleister Crowley first sent to at the age of 8?", "reference": "H. T. Habershon's evangelical Christian boarding school"}
+{"source": "simpleqa-verified", "id": "829", "topic": "Science and technology", "prompt": "What was the year when the Express Tribune (newspaper) reported, \"The Aga Khan University Hospital has become the first medical center to introduce the new advanced brain surgery technology, Neuro-Robotic Exoscope, in Pakistan\"?", "reference": "2016"}
+{"source": "simpleqa-verified", "id": "834", "topic": "TV shows", "prompt": "What was Darnell's occupation before he was a mechanic in the series \"Girlfriends\"?", "reference": "airport baggage handler"}
+{"source": "simpleqa-verified", "id": "849", "topic": "Science and technology", "prompt": "Which ward in Tokyo was the AT-1 phono cartridge created in?", "reference": "Shinjuku"}
+{"source": "simpleqa-verified", "id": "850", "topic": "TV shows", "prompt": "In what year did Welsh broadcaster Louise Elliott join Jamie Owen as host of a weekday morning show on BBC Radio Wales?", "reference": "2007"}
+{"source": "simpleqa-verified", "id": "862", "topic": "Geography", "prompt": "What is the name of the first Catholic church in The Woodlands, Texas?", "reference": "Sts. Simon and Jude"}
+{"source": "simpleqa-verified", "id": "868", "topic": "Other", "prompt": "What was the name of the NS Class 1311 train in the NS Class 1300 series?", "reference": "Best"}
+{"source": "simpleqa-verified", "id": "880", "topic": "Science and technology", "prompt": "What is the wheelbase of the 1969 Honda CL125 in millimeters?", "reference": "1270 mm (acceptable range: anything between 1257 and 1283 mm)"}
+{"source": "simpleqa-verified", "id": "894", "topic": "Politics", "prompt": "In which year did Julian Bradley, the first Black Republican to serve in the Wisconsin Senate and only the second Black Republican to serve in the Wisconsin Legislature, first move to La Crosse, Wisconsin, with his mother?", "reference": "1992"}
+{"source": "simpleqa-verified", "id": "897", "topic": "Art", "prompt": "Who started a \"Free Theatre\" at the Ferrer Center in late 1914?", "reference": "Moritz Jagendorf"}
+{"source": "simpleqa-verified", "id": "911", "topic": "Other", "prompt": "What is the name of the school where the Kaki Tree Project did its first planting?", "reference": "Ryuhoku Elementary School."}
+{"source": "simpleqa-verified", "id": "914", "topic": "Art", "prompt": "In what year did Swiss painter Benjamin Samuel Bolomey become a pupil of Joseph-Marie Vien?", "reference": "1758"}
+{"source": "simpleqa-verified", "id": "926", "topic": "Geography", "prompt": "Who served as the first Deputy Commissioner of the Pherzawl District, located in the southern part of Manipur, India?", "reference": "Shri A.Tombikanta Singh"}
+{"source": "simpleqa-verified", "id": "930", "topic": "Sports", "prompt": "What day, month, and year did the 7th All-Africa Games end?", "reference": "September 19, 1999"}
+{"source": "simpleqa-verified", "id": "952", "topic": "Art", "prompt": "Which year did Emmanuel Radnitzky, an American visual artist, enroll in the Ferrer School?", "reference": "1912"}
+{"source": "simpleqa-verified", "id": "958", "topic": "Sports", "prompt": "How many balls did Hardik Pandya play in the Indian Premier League 2019 final match between CSK and MI on May 12, 2019?", "reference": "10"}
+{"source": "simpleqa-verified", "id": "963", "topic": "Politics", "prompt": "In what year was Bonaya Adhi Godana first elected to the National Assembly of Kenya?", "reference": "1988"}
+{"source": "simpleqa-verified", "id": "969", "topic": "Politics", "prompt": "Which month and year was William Harrison Standley appointed as the American Ambassador to the USSR?", "reference": "February 1942"}
+{"source": "simpleqa-verified", "id": "983", "topic": "Video games", "prompt": "What are the stud dimensions of the LEGO part with ID 54093?", "reference": "20 x 56 in studs"}
+{"source": "simpleqa-verified", "id": "1000", "topic": "Science and technology", "prompt": "Specify the day, month, and year Canon introduced two new UHDgc 2/3-inch Portable Zoom Lenses designed for 4K UHD broadcast cameras.", "reference": "April 2, 2019"}
+{"source": "simpleqa-verified", "id": "1007", "topic": "Science and technology", "prompt": "What is the surname of the individual who won the Faraday Lectureship Prize, previously known as the Faraday Lectureship, in 1970?", "reference": "Herzberg"}
+{"source": "simpleqa-verified", "id": "1039", "topic": "Geography", "prompt": "Cylindrovertilla kingi is endemic to which country?", "reference": "Australia"}
+{"source": "simpleqa-verified", "id": "1044", "topic": "History", "prompt": "Who among the people who proposed the three-stage system in an article titled \"Stone Age Cultures of South Africa\" was a civil engineer?", "reference": "Clarence van Riet Lowe"}
+{"source": "simpleqa-verified", "id": "1047", "topic": "Other", "prompt": "At which university was Seiko Harumi affiliated when she published \"The Facilitative Use of Learner-Initiated Translanguaging in Japanese EFL Contexts\"?", "reference": "The School of Oriental and African Studies University of London"}
+{"source": "simpleqa-verified", "id": "1050", "topic": "Science and technology", "prompt": "What day, month, and year was the article \"An Electric Self-Sensing and Variable-Stiffness Artificial Muscle\" by Chen Liu, James J. C. Busfield, and Ketao Zhang first published?", "reference": "08 July 2023"}
+{"source": "simpleqa-verified", "id": "1054", "topic": "Science and technology", "prompt": "On which day, month, and year was the SROSS-C satellite launched from the Satish Dhawan Space Centre in India?", "reference": "20 May 1992"}
+{"source": "simpleqa-verified", "id": "1059", "topic": "Music", "prompt": "What was the name of the pre-2000s band with which the author of *Batman R.I.P.* toured and recorded?", "reference": "The Mixers"}
+{"source": "simpleqa-verified", "id": "1061", "topic": "Politics", "prompt": "Who was the 38th mayor of Toronto?", "reference": "Charles Alfred Maguire."}
+{"source": "simpleqa-verified", "id": "1073", "topic": "Art", "prompt": "At what age did Kichizo Yoshida start learning to craft fine bags?", "reference": "12"}
+{"source": "simpleqa-verified", "id": "1075", "topic": "Politics", "prompt": "What was P. V. Sanjay Kumar's position just before being appointed as a judge of the Supreme Court of India?", "reference": "chief justice of the Manipur High Court"}
+{"source": "simpleqa-verified", "id": "1081", "topic": "Sports", "prompt": "What was the halftime score between Liverpool and Leicester in the game from December 30, 2022?", "reference": "Liverpool 2 - 1 Leicester"}
+{"source": "simpleqa-verified", "id": "1095", "topic": "Geography", "prompt": "What was the former name of the Shastri Nagar Metro Station of the Delhi Metro in Delhi, India?", "reference": "Vivekanandapuri"}
+{"source": "simpleqa-verified", "id": "1105", "topic": "History", "prompt": "What is the first and last name of Margaret Bourchier, Countess of Bath's first husband?", "reference": "Thomas Kitson"}
+{"source": "simpleqa-verified", "id": "1108", "topic": "Science and technology", "prompt": "What was Granat, an X- and gamma-ray astronomical observatory studying high-energy emissions from galactic and extragalactic sources, originally called?", "reference": "Astron 2"}
+{"source": "simpleqa-verified", "id": "1111", "topic": "Other", "prompt": "Who won the ICA's Hall Medal in 2011?", "reference": "Olga Polverino"}
+{"source": "simpleqa-verified", "id": "1112", "topic": "Sports", "prompt": "On what day, month, and year did Kim Tae-young, a South Korean professional footballer, score the K-League's historic 10,000th goal against his own net?", "reference": "09 November 2008"}
+{"source": "simpleqa-verified", "id": "1131", "topic": "Science and technology", "prompt": "What is the DrugBank accession number of barium sulfate?", "reference": "DB11150"}
+{"source": "simpleqa-verified", "id": "1137", "topic": "Science and technology", "prompt": "At which university did the mathematician William Prager study civil engineering and receive his diploma in 1925?", "reference": "Technische Universit\u00e4t Darmstadt"}
+{"source": "simpleqa-verified", "id": "1145", "topic": "Other", "prompt": "Where did Adore Delano attend high school?", "reference": "Sierra High School."}
+{"source": "simpleqa-verified", "id": "1146", "topic": "Sports", "prompt": "What was the name of India's first-ever cricket team formed by the Parsi community in Mumbai?", "reference": "Oriental Cricket Club"}
+{"source": "simpleqa-verified", "id": "1149", "topic": "Art", "prompt": "Which architect designed the old post office at the corner of Jacques-Cartier and Saint-Jacques streets in Saint-Jean-sur-Richelieu, which was completed in 1909?", "reference": "J. E. H. Beno\u00eet"}
+{"source": "simpleqa-verified", "id": "1164", "topic": "Sports", "prompt": "Who were the runners-up for the 2000 doubles competition for the WTA Finals?", "reference": "Nicole Arendt and Manon Bollegraf."}
+{"source": "simpleqa-verified", "id": "1174", "topic": "Art", "prompt": "How many photographs comprise Isa Genzken's Der Spiegel?", "reference": "121 (acceptable range: anything between 119 and 123)"}
+{"source": "simpleqa-verified", "id": "1181", "topic": "History", "prompt": "In the spring of which year did Henry Martin Nevius join the law office of future U.S. Secretary of War Russell A. Alger?", "reference": "1861"}
+{"source": "simpleqa-verified", "id": "1190", "topic": "Art", "prompt": "In which year did Ranuccio Bianchi Bandinelli, an Italian archaeologist and art historian, found the Dialoghi di archeologia with his students?", "reference": "1967"}
+{"source": "simpleqa-verified", "id": "1199", "topic": "Science and technology", "prompt": "In which year did Pramod Kale (an Indian engineer) win the Shri Hari Om Ashram Prerit Vikram Sarabhai Award for System Analysis and Management Problems?", "reference": "1975"}
+{"source": "simpleqa-verified", "id": "1201", "topic": "Science and technology", "prompt": "What was Pioneer's first LaserDisc player made for consumers with a solid-state laser?", "reference": "LD-700"}
+{"source": "simpleqa-verified", "id": "1202", "topic": "Sports", "prompt": "Within plus or minus one minute, when did Jorge Miram\u00f3n score a goal in the La Liga match between Levante UD and Real Sociedad that happened on June 6, 2022?", "reference": "53rd minute (acceptable range: anything between 52nd and 54th minute)"}
+{"source": "simpleqa-verified", "id": "1205", "topic": "Art", "prompt": "What is the accession number given by the Metropolitan Museum of Art for Hendrick Goltzius' \"Farnese Hercules\"?", "reference": "17.37.59"}
+{"source": "simpleqa-verified", "id": "1212", "topic": "Geography", "prompt": "As of 2010, what was the population of the village of Manyazybash in Russia?", "reference": "30 (acceptable range: anything between 29 and 31)"}
+{"source": "simpleqa-verified", "id": "1221", "topic": "Sports", "prompt": "With what time to the nearest second did Joeri Adams end the race, ranking in first position, in the 2007 UCI Cyclo-cross World Championships \u2013 Men's junior race?", "reference": "41:18 (acceptable range: anything between 41:17 and 41:19)"}
+{"source": "simpleqa-verified", "id": "1232", "topic": "Geography", "prompt": "What was the population of Konaruiyeh, a village in Esfandaqeh Rural District, in the Central District of Jiroft County, Kerman Province, Iran, at the 2006 census?", "reference": "219 (acceptable range: anything between 216 and 222)"}
+{"source": "simpleqa-verified", "id": "1235", "topic": "Geography", "prompt": "What was the population of Spring Rock Township, Clinton County, Iowa, at the time of the 2000 Census?", "reference": "1142 (acceptable range: anything between 1129 and 1154)"}
+{"source": "simpleqa-verified", "id": "1239", "topic": "Politics", "prompt": "Who was the 18th Chief Minister of Karnataka?", "reference": "H. D. Kumaraswamy"}
+{"source": "simpleqa-verified", "id": "1257", "topic": "Politics", "prompt": "What is the name of the political unit where Abdul Bari, an Indian academic and social reformer who sought to bring about social reform in Indian society, served as president from 1946 until his death?", "reference": "Bihar Pradesh (or \"Provincial\") Congress Committee"}
+{"source": "simpleqa-verified", "id": "1258", "topic": "Sports", "prompt": "How many votes did Alisher Usmanov receive when he won the 2008 election for President of the F\u00e9d\u00e9ration Internationale d'Escrime?", "reference": "66 votes"}
+{"source": "simpleqa-verified", "id": "1259", "topic": "Video games", "prompt": "When holding the Crescent Axe from Demon's Souls (2009) in two hands, what is the physical damage reduction when blocking?", "reference": "55% (acceptable range: anything between 54% and 56%)"}
+{"source": "simpleqa-verified", "id": "1263", "topic": "Geography", "prompt": "On what month, day, and year was the cave known as Ursa Minor first discovered in Sequoia National Park, California, United States?", "reference": "August 19, 2006"}
+{"source": "simpleqa-verified", "id": "1268", "topic": "Politics", "prompt": "In what month and year did Theresa Kuffour (former First Lady of Ghana) die?", "reference": "October 2023"}
+{"source": "simpleqa-verified", "id": "1274", "topic": "Politics", "prompt": "On what date, month, and year was Patricio Echegaray, an Argentine politician born in San Jos\u00e9 de J\u00e1chal, born?", "reference": "October 17, 1946"}
+{"source": "simpleqa-verified", "id": "1290", "topic": "Other", "prompt": "Who crowned Reita Faria, the winner of Miss World 1966?", "reference": "Lesley Langley"}
+{"source": "simpleqa-verified", "id": "1296", "topic": "Geography", "prompt": "Which Indian agriculture is known as Golden Zest?", "reference": "Saffron Cultivation"}
+{"source": "simpleqa-verified", "id": "1297", "topic": "Science and technology", "prompt": "Who won the Chilean National Prize for Exact Sciences in 2019?", "reference": "Dora Altbir"}
+{"source": "simpleqa-verified", "id": "1301", "topic": "Science and technology", "prompt": "On which day, month, and year was the domain \"hindustantimes.com\" registered?", "reference": "August 14, 1996"}
+{"source": "simpleqa-verified", "id": "1315", "topic": "Geography", "prompt": "In which two countries is Anisotenes cacotechna found?", "reference": "Papua New Guinea and Indonesia"}
+{"source": "simpleqa-verified", "id": "1328", "topic": "Politics", "prompt": "How many children did gay rights activist Morris Kight have?", "reference": "2"}
+{"source": "simpleqa-verified", "id": "1337", "topic": "Science and technology", "prompt": "What is the name of the zoologist who formally described the brown cuckoo-dove in 1821?", "reference": "Coenraad Jacob Temminck"}
+{"source": "simpleqa-verified", "id": "1350", "topic": "Politics", "prompt": "What day, month, and year was Elisabeth Udolf-Strobl born?", "reference": "12 April 1956"}
+{"source": "simpleqa-verified", "id": "1355", "topic": "Music", "prompt": "In which month and year was Bob Rusay dismissed from Cannibal Corpse?", "reference": "February 1993"}
+{"source": "simpleqa-verified", "id": "1366", "topic": "Politics", "prompt": "From which university did the Surgeon General of California, Diana Ramos, earn her bachelor's degree?", "reference": "University of Southern California."}
+{"source": "simpleqa-verified", "id": "1367", "topic": "Politics", "prompt": "Which chief minister ordered the construction of a mosque at the site of a Hindu temple in Jammu in 1986?", "reference": "Gul Shah"}
+{"source": "simpleqa-verified", "id": "1368", "topic": "Science and technology", "prompt": "In what year did Galip Ulsoy receive the Charles Russ Richards Memorial Award from ASME and Pi Tau Sigma?", "reference": "2013"}
+{"source": "simpleqa-verified", "id": "1369", "topic": "Science and technology", "prompt": "Which American chemist was the first female president of the Electrochemical Society?", "reference": "Joan Berkowitz"}
+{"source": "simpleqa-verified", "id": "1390", "topic": "Politics", "prompt": "In what year was Elliott Fitch Shepard nominated for United States Attorney for the Southern District of New York by President Rutherford B. Hayes?", "reference": "1881"}
+{"source": "simpleqa-verified", "id": "1391", "topic": "Sports", "prompt": "What year was the first SoCal Sword Fight tournament held?", "reference": "2012"}
+{"source": "simpleqa-verified", "id": "1400", "topic": "Sports", "prompt": "What female disc jockey sued the Maryland Racing Commission for the right to be granted a license in 1968?", "reference": "Kathy Kusner"}
+{"source": "simpleqa-verified", "id": "1426", "topic": "Geography", "prompt": "What is the name of the small town near which the Douglas C-47A ZS-EJK, operated by Comair Ltd, crashed into a mountain in October 1982?", "reference": "Graskop"}
+{"source": "simpleqa-verified", "id": "1427", "topic": "Music", "prompt": "In which stadium did Die \u00c4rzte play on New Year's Eve 2006?", "reference": "RheinEnergieStadion"}
+{"source": "simpleqa-verified", "id": "1442", "topic": "Geography", "prompt": "What's the first typhoon of the 2019 Pacific typhoon season called?", "reference": "Wutip"}
+{"source": "simpleqa-verified", "id": "1443", "topic": "Science and technology", "prompt": "What year did the University of Michigan begin development of the MICRO Information Management System based on D.L. Childs' Set-Theoretic Data model?", "reference": "1970"}
+{"source": "simpleqa-verified", "id": "1484", "topic": "Other", "prompt": "How many children did Gilbert Hani and Mary Hani have?", "reference": "6"}
+{"source": "simpleqa-verified", "id": "1491", "topic": "Music", "prompt": "How many children did Hank Williams have?", "reference": "2"}
+{"source": "simpleqa-verified", "id": "1493", "topic": "Politics", "prompt": "Who formally approved the Jubilee Field Phase 1 Development Plan and Unitisation Agreement in July 2009? Just name the office of the person.", "reference": "Minister of Energy in Ghana"}
+{"source": "simpleqa-verified", "id": "1494", "topic": "Other", "prompt": "Who was awarded the Stampacchia Gold Medal in 2012?", "reference": "Ovidiu Savin"}
+{"source": "simpleqa-verified", "id": "1517", "topic": "Video games", "prompt": "Which Aseprite version had the patch note: \"Added option to enable the 'Snap to Grid' option for the brush preview #4137\"?", "reference": "v1.3-rc8"}
+{"source": "simpleqa-verified", "id": "1529", "topic": "Science and technology", "prompt": "Which company launched India\u2019s first commercial MCU chip?", "reference": "Mindgrove"}
+{"source": "simpleqa-verified", "id": "1531", "topic": "Music", "prompt": "Who was known for playing the trombone for The Jazzmen at the time of Kenny Ball's death?", "reference": "John Bennett"}
+{"source": "simpleqa-verified", "id": "1542", "topic": "Science and technology", "prompt": "What is the third ionization energy of molybdenum in kilojoules per mole?", "reference": "2618 (acceptable range: anything between 2591 and 2645)"}
+{"source": "simpleqa-verified", "id": "1556", "topic": "Art", "prompt": "Undercover's first Paris runway show was named what?", "reference": "Scab"}
+{"source": "simpleqa-verified", "id": "1579", "topic": "Geography", "prompt": "In 2022, what was the population of the K\u0131z\u0131la\u011fa\u00e7 district of Ka\u015f, Antalya Province, Turkey?", "reference": "221 (acceptable range: anything between 218 and 224)"}
+{"source": "simpleqa-verified", "id": "1587", "topic": "Geography", "prompt": "Name the largest doab in India.", "reference": "Ganges-Yamuna Doab"}
+{"source": "simpleqa-verified", "id": "1592", "topic": "Other", "prompt": "What is the name of the campus where Princess Shruti Rajya Lakshmi Devi Shah completed her bachelor's degree?", "reference": "Padma Kanya Campus"}
+{"source": "simpleqa-verified", "id": "1593", "topic": "Politics", "prompt": "Which soldier was conferred with the \"Points of Light Honour\" by British Prime Minister Rishi Sunak?", "reference": "Rajindar Singh Dhatt"}
+{"source": "simpleqa-verified", "id": "1601", "topic": "Other", "prompt": "What high school did RuPaul Charles attend in California?", "reference": "Patrick Henry High School"}
+{"source": "simpleqa-verified", "id": "1608", "topic": "Politics", "prompt": "How many birthdays did \"Granny D\" Haddock have during her famous cross-country walk that began in California in 1999?", "reference": "2"}
+{"source": "simpleqa-verified", "id": "1611", "topic": "History", "prompt": "What were the month, day, and year Anne Morgan was first styled Baroness Hunsdon?", "reference": "January 13, 1559"}
+{"source": "simpleqa-verified", "id": "1626", "topic": "Politics", "prompt": "Which high school did the former Archbishop of Cape Town, Njongonkulu Winston Hugh Ndungane, attend when he completed his schooling in December 1958?", "reference": "Lovedale High School"}
+{"source": "simpleqa-verified", "id": "1631", "topic": "Art", "prompt": "How many candidates entered their work in the Prix de Rome in the engraving category in 1805?", "reference": "1"}
+{"source": "simpleqa-verified", "id": "1640", "topic": "Politics", "prompt": "Which public relations expert of the Houston Chronicle made the statement \"There was never a question in anyone\u2019s mind as to who was really running things when Ma was governor\"?", "reference": "Patricia Bernstein"}
+{"source": "simpleqa-verified", "id": "1641", "topic": "Sports", "prompt": "Who holds the record for the fastest marathon dressed as an elf (male), with a time of 2 hours, 58 minutes, and 16 seconds, achieved at the 2017 Virgin Money London Marathon in London, UK, on April 23, 2017?", "reference": "Ashley Payne"}
+{"source": "simpleqa-verified", "id": "1660", "topic": "Other", "prompt": "Who is the father of J\u00e9r\u00f4me Sabourin, the Canadian cinematographer?", "reference": "Marcel Sabourin"}
+{"source": "simpleqa-verified", "id": "1671", "topic": "Sports", "prompt": "What was the final score between Olga Kharlan and Kim Ji-yeon at the 2013 World Championships?", "reference": "Olga Kharlan - Kim Ji-yeon: 15\u201314"}
+{"source": "simpleqa-verified", "id": "1674", "topic": "Art", "prompt": "In what country did Richard Serra create his first outdoor sculptures?", "reference": "Japan"}
+{"source": "simpleqa-verified", "id": "1682", "topic": "Politics", "prompt": "In which year did Albertina Sisulu retire from politics?", "reference": "1999"}
+{"source": "simpleqa-verified", "id": "1688", "topic": "Science and technology", "prompt": "What is the scientific name of the first reported sexually dichromatic snake from the Indian subcontinent?", "reference": "Ahaetulla anomala"}
+{"source": "simpleqa-verified", "id": "1691", "topic": "Art", "prompt": "At which art school was Will Hicok Low an instructor in 1890?", "reference": "National Academy of Design"}
+{"source": "simpleqa-verified", "id": "1695", "topic": "Art", "prompt": "What is the color of the boy's hair depicted in the illustration \"Backfence Graffiti\" by Norman Rockwell?", "reference": "Red / Auburn"}
+{"source": "simpleqa-verified", "id": "1698", "topic": "Geography", "prompt": "According to the 2012 municipal census, how many people live in Shawnee Slopes?", "reference": "1565 (acceptable range: anything between 1549 and 1581)"}
+{"source": "simpleqa-verified", "id": "1704", "topic": "Music", "prompt": "In which year was Stefan Parkman, the conductor, awarded the Order of the Dannebrog?", "reference": "1997"}
+{"source": "simpleqa-verified", "id": "1711", "topic": "Sports", "prompt": "When Donjuan Triumphant began his career as a breeding stallion in 2020, his stud fee was set at how many Euros?", "reference": "\u20ac4,000"}
+{"source": "simpleqa-verified", "id": "1722", "topic": "Science and technology", "prompt": "What was the title of the journal that Charles Raymond Perrault served as co-editor-in-chief of from 2001 to 2010?", "reference": "Artificial Intelligence"}
+{"source": "simpleqa-verified", "id": "1732", "topic": "Art", "prompt": "In what year did \"Drawings and Prints\" become its own department within the Pierpont Morgan Library?", "reference": "1945"}
+{"source": "simpleqa-verified", "id": "1734", "topic": "Other", "prompt": "Who was the first-ever personality to hoist the Indian National Flag in the Metaverse at the 'Azadi Ka Amrit Mahotsav' Metaverse event in 2022?", "reference": "Adil Hussain"}
+{"source": "simpleqa-verified", "id": "1737", "topic": "Science and technology", "prompt": "Which IIT (Indian Institute of Technology) in India installed the first supercomputer under the National Supercomputing Mission (NSM)?", "reference": "IIT (BHU)"}
+{"source": "simpleqa-verified", "id": "1740", "topic": "Art", "prompt": "Who did Richard Neutra design the Elkay Apartments for?", "reference": "Louis Kievman"}
+{"source": "simpleqa-verified", "id": "1742", "topic": "Music", "prompt": "What is the name of May Roosevelt's third album?", "reference": "Music to the poetry of Ntinos Christianopoulos"}
+{"source": "simpleqa-verified", "id": "1750", "topic": "Politics", "prompt": "Who was the first Tunisian president to be elected by universal suffrage after the 2011 revolution?", "reference": "Beji Caid Essebsi"}
+{"source": "simpleqa-verified", "id": "1755", "topic": "Geography", "prompt": "What is the altitude in meters above sea level of Tikti Mach'ay Mountain?", "reference": "5000 (acceptable range: anything between 4950 and 5050 meters above sea level)"}
+{"source": "simpleqa-verified", "id": "1756", "topic": "Sports", "prompt": "What was the gun time to the hour, minute, and second that Justin Kemboi Chesire finished in the Old Mutual 56km Ultra Two Oceans Marathon in 2019?", "reference": "3:11:22 (acceptable range: anything between 3:11:21 and 3:11:23)"}
+{"source": "simpleqa-verified", "id": "1762", "topic": "Music", "prompt": "Who was Savannah Churchill's second husband?", "reference": "Jesse Johnson"}
+{"source": "simpleqa-verified", "id": "1778", "topic": "Politics", "prompt": "Who was the 2nd chairman of the Senate of Pakistan?", "reference": "Ghulam Ishaq Khan"}
+{"source": "simpleqa-verified", "id": "1782", "topic": "History", "prompt": "What was the number of recorded fatalities in the Weesp train disaster of 1918 in the Netherlands?", "reference": "41"}
+{"source": "simpleqa-verified", "id": "1784", "topic": "Art", "prompt": "The Ch\u00e2teau style originated in Qu\u00e9bec in the early 1880s under which architect?", "reference": "Eug\u00e8ne-\u00c9tienne Tach\u00e9"}
+{"source": "simpleqa-verified", "id": "1791", "topic": "Music", "prompt": "In which year did Clint Ballard Jr. adopt the alias Buddy Clinton?", "reference": "1960"}
+{"source": "simpleqa-verified", "id": "1794", "topic": "Art", "prompt": "Kos of the Dorian Pentapolis produced coinage featuring variations of which two images?", "reference": "A crab and Heracles"}
+{"source": "simpleqa-verified", "id": "1805", "topic": "Sports", "prompt": "What Serbian player played in the quarterfinals of the 2018 Madrid Open men's singles?", "reference": "Du\u0161an Lajovi\u0107"}
+{"source": "simpleqa-verified", "id": "1807", "topic": "Politics", "prompt": "On what day, month, and year did President Gustavo Petro receive the President of Switzerland, Alain Berset, at the Casa de Nari\u00f1o, where they signed an agreement to safeguard the fund, a digital copy of the documentary collection of the Commission for the Clarification of the Truth, in Switzerland?", "reference": "10 August, 2023"}
+{"source": "simpleqa-verified", "id": "1809", "topic": "Science and technology", "prompt": "Who is credited with the binomial name of the yellowfin sole?", "reference": "Pallas"}
+{"source": "simpleqa-verified", "id": "1816", "topic": "Other", "prompt": "What is the month and year Kaitlin Armstrong pleaded not guilty to the murder charge of Moriah Wilson and was arraigned?", "reference": "July 2022"}
+{"source": "simpleqa-verified", "id": "1818", "topic": "Politics", "prompt": "What year did Nicholas Biwott, a Kenyan politician, return to the University of Melbourne to study for a master's degree in economics under a Commonwealth scholarship?", "reference": "1966"}
+{"source": "simpleqa-verified", "id": "1821", "topic": "Politics", "prompt": "Which day, month, and year did former Vice President of Ghana Kow Nkensen Arkaah die?", "reference": "25 April 2001"}
+{"source": "simpleqa-verified", "id": "1822", "topic": "History", "prompt": "In which city was Yevgeny Polivanov arrested on August 16, 1937, during the Great Purge?", "reference": "Bishkek"}
+{"source": "simpleqa-verified", "id": "1838", "topic": "Sports", "prompt": "What Liverpool player scored the most goals in the 2021-2022 season of the FA Cup?", "reference": "Takumi Minamino"}
+{"source": "simpleqa-verified", "id": "1842", "topic": "Video games", "prompt": "How many stages were in the original DS game's Pok\u00e9mon Diamond and Pearl Pok\u00e9mon contests?", "reference": "3"}
+{"source": "simpleqa-verified", "id": "1847", "topic": "Sports", "prompt": "On what day, month, and year was Noel Turner, a Maltese footballer, born?", "reference": "December 9, 1974"}
+{"source": "simpleqa-verified", "id": "1848", "topic": "Art", "prompt": "In what subject did photographer Kemka Ajoku attain a bachelor's degree in 2020?", "reference": "Mechanical Engineering"}
+{"source": "simpleqa-verified", "id": "1849", "topic": "Sports", "prompt": "Within plus or minus one minute, when was Marquinhos given a yellow card in the 2022 World Cup quarterfinals?", "reference": "77 (acceptable range: anything between 76 and 78)"}
+{"source": "simpleqa-verified", "id": "1851", "topic": "Science and technology", "prompt": "On what day, month, and year was the 2021 research paper titled \"Classification of Relaxation and Concentration Mental States with EEG\" by Shingchern D. You accepted for publication in the scientific journal \"Information\"?", "reference": "23 April 2021"}
+{"source": "simpleqa-verified", "id": "1854", "topic": "Art", "prompt": "In what borough of New York City did ballerina Georgia Hiden die?", "reference": "Manhattan"}
+{"source": "simpleqa-verified", "id": "1856", "topic": "Science and technology", "prompt": "In what year did T\u00fclay Adal\u0131 become a Fellow of the American Institute for Medical and Biological Engineering?", "reference": "2008"}
+{"source": "simpleqa-verified", "id": "1857", "topic": "Music", "prompt": "In what year were the first Zildjian cymbals created?", "reference": "1618"}
+{"source": "simpleqa-verified", "id": "1888", "topic": "Science and technology", "prompt": "Who was the recipient of the ISCB Accomplishment by a Senior Scientist Award in 2006?", "reference": "Michael Waterman"}
+{"source": "simpleqa-verified", "id": "1889", "topic": "Music", "prompt": "Where did the Third Day song \"Nothing at All\" peak on the Billboard rock charts?", "reference": "34"}
+{"source": "simpleqa-verified", "id": "1890", "topic": "Other", "prompt": "What was the name of the official newsletter of the Internal Foundation for Internal Freedom organization founded by Timothy Leary?", "reference": "The Psychedelic Review"}
+{"source": "simpleqa-verified", "id": "1910", "topic": "Geography", "prompt": "What is the name of the city where Whitt L. Moreland was born?", "reference": "Waco"}
+{"source": "simpleqa-verified", "id": "1937", "topic": "Other", "prompt": "In what city did Rachel Carson and Dorothy Freeman first meet in 1953?", "reference": "Southport Island"}
+{"source": "simpleqa-verified", "id": "1955", "topic": "Politics", "prompt": "What is the name of Daniel arap Moi's mother?", "reference": "Kabon"}
+{"source": "simpleqa-verified", "id": "1962", "topic": "Science and technology", "prompt": "In what year was the praying mantis species Eremiaphila aristidis described by Lucas?", "reference": "1880"}
+{"source": "simpleqa-verified", "id": "1971", "topic": "Geography", "prompt": "What is the list entry name for the National Heritage List entry number 1090695 in Stonehouse, Stroud, Gloucestershire?", "reference": "Bede Cottage"}
+{"source": "simpleqa-verified", "id": "1976", "topic": "Art", "prompt": "What was the name of the play in which entertainer/artist/actor Charles Marchand (1890-1930) made his first public appearance in Ottawa in 1910?", "reference": "Fleur d\u2019ajonc"}
+{"source": "simpleqa-verified", "id": "1989", "topic": "History", "prompt": "How many days was school out after the fire in 1961 at Tomball High School in Harris County, Texas?", "reference": "4"}
+{"source": "simpleqa-verified", "id": "1990", "topic": "Politics", "prompt": "Under what section of CRPC was Omar Abdullah placed under preventive detention by the Indian government on the 4th and 5th of August 2019?", "reference": "107"}
+{"source": "simpleqa-verified", "id": "2022", "topic": "Science and technology", "prompt": "What is the NASA Space Science Data Coordinated Archive (NSSDCA) ID of the spacecraft Foton-9?", "reference": "1994-033A"}
+{"source": "simpleqa-verified", "id": "2026", "topic": "Science and technology", "prompt": "What was the first-generation, four-speed manual transmission gearbox type of the Mazda R360 officially called in Japan?", "reference": "KRBB"}
+{"source": "simpleqa-verified", "id": "2035", "topic": "Music", "prompt": "In what month and year did Ronnie Milsap first move to Nashville?", "reference": "December 1972"}
+{"source": "simpleqa-verified", "id": "2036", "topic": "Other", "prompt": "Who served before Cora Sadosky as president of the Association for Women in Mathematics?", "reference": "Carol S. Wood"}
+{"source": "simpleqa-verified", "id": "2057", "topic": "Science and technology", "prompt": "What is the surname of the individual who won the De Gennes Prize (formerly known as the Prize for Materials Chemistry) in 2013?", "reference": "Kitagawa"}
+{"source": "simpleqa-verified", "id": "2067", "topic": "Video games", "prompt": "How many individual plastic Fimir miniatures were included in the original HeroQuest Game System board game (not including expansions) released in North America in 1990?", "reference": "3"}
+{"source": "simpleqa-verified", "id": "2070", "topic": "History", "prompt": "What did CSA Brigadier General James Lusk Alcorn denounce as \"a cancer upon the body of the nation\"?", "reference": "slavery"}
+{"source": "simpleqa-verified", "id": "2079", "topic": "Geography", "prompt": "What is the forest cover area of Sikkim in square kilometers according to the interpretation of IRS Resourcesat-2 LISS III satellite data from 2017?", "reference": "3,342.49 (acceptable range: anything between 3309.07 and 3375.91 square kilometers)"}
+{"source": "simpleqa-verified", "id": "2099", "topic": "Politics", "prompt": "Who graduated from McGill and was convicted in 2019 of espionage by Iranian authorities in a closed-door trial in Iran?", "reference": "Niloufar Bayan"}
+{"source": "simpleqa-verified", "id": "2103", "topic": "Politics", "prompt": "In which year was Dr. Abu Baker Asvat awarded the Order of Luthuli in Silver by President Cyril Ramaphosa?", "reference": "2021"}
+{"source": "simpleqa-verified", "id": "2119", "topic": "Art", "prompt": "In what year did artist Doris Lusk create a painting of the Tuai Power Station?", "reference": "1948"}
+{"source": "simpleqa-verified", "id": "2122", "topic": "Art", "prompt": "Which breed of pigs was featured on Maine's 2018 Common Ground Country Fair poster, painted by Arika von Edler?", "reference": "kunekune"}
+{"source": "simpleqa-verified", "id": "2145", "topic": "Politics", "prompt": "In which month and year was Durga Prasad Dhar (an Indian politician) appointed as the Union Minister for Planning?", "reference": "July, 1972"}
+{"source": "simpleqa-verified", "id": "2178", "topic": "Art", "prompt": "On what day, month, and year was the actor and singer Corbin Bleu's portrait added to the Broadway Wall of Fame at Tony's Di Napoli restaurant in New York?", "reference": "March 16, 2010"}
+{"source": "simpleqa-verified", "id": "2215", "topic": "Sports", "prompt": "What is the name of the individual known as \"The Horse\" who won eight running events over three Olympics between 81 and 89 CE?", "reference": "Hermogenes"}
+{"source": "simpleqa-verified", "id": "2218", "topic": "Art", "prompt": "What year was the bronze loincloth added to Michelangelo's \"Risen Christ\" sculpture to cover the genitals?", "reference": "1546"}
+{"source": "simpleqa-verified", "id": "2248", "topic": "Other", "prompt": "On what day, month, and year did the Winnipeg Free Press cease publishing its regular Sunday edition?", "reference": "1 November 2009"}
+{"source": "simpleqa-verified", "id": "2250", "topic": "Art", "prompt": "Name the village in Iran from which Tilla embroidery originated.", "reference": "Zari."}
+{"source": "simpleqa-verified", "id": "2257", "topic": "Sports", "prompt": "Which Denver team did Brodie Smith play for in 2014?", "reference": "Johnny Bravo"}
+{"source": "simpleqa-verified", "id": "2261", "topic": "Science and technology", "prompt": "From which database did the authors of \"Identifying Semantic Role Clusters and Alignment Types via Microrole Coexpression Tendencies\" obtain the 25 languages used in their paper?", "reference": "ValPaL (Valency Patterns Leipzig) database"}
+{"source": "simpleqa-verified", "id": "2268", "topic": "History", "prompt": "On what day, month, and year was Motonori Matuyama born?", "reference": "25 October 1884"}
+{"source": "simpleqa-verified", "id": "2269", "topic": "Politics", "prompt": "What year did Katia Bellillo become Minister for Regional Affairs?", "reference": "1998"}
+{"source": "simpleqa-verified", "id": "2283", "topic": "Politics", "prompt": "For how many years did Mohamed Abdelaziz Dja\u00eft serve as the Mufti of the Republic of Tunisia?", "reference": "3"}
+{"source": "simpleqa-verified", "id": "2300", "topic": "Art", "prompt": "As of 2022, what year did the Centro Bot\u00edn Centre in Spain have the exhibition named 'Amigos'?", "reference": "2019"}
+{"source": "simpleqa-verified", "id": "2309", "topic": "Music", "prompt": "Who replaced band member Carl Martin of the group Shai?", "reference": "Erik Willis"}
+{"source": "simpleqa-verified", "id": "2322", "topic": "Art", "prompt": "What is the first and last name of the sculptor who created the statue of Christopher Codrington at All Souls College?", "reference": "Henry Cheere"}
+{"source": "simpleqa-verified", "id": "2326", "topic": "History", "prompt": "At what age did Princess Bathildis of Anhalt-Dessau die?", "reference": "64"}
+{"source": "simpleqa-verified", "id": "2341", "topic": "Geography", "prompt": "What is the state highway road number of the Kancheepuram-Thiruvathipuram Road under the Cheyyar division of Tamil Nadu, India?", "reference": "SH 5A"}
+{"source": "simpleqa-verified", "id": "2359", "topic": "Science and technology", "prompt": "In which year did Edward Meyrick first describe Glyphipterix saurodonta, the species of sedge moth in the genus Glyphipterix?", "reference": "1913"}
+{"source": "simpleqa-verified", "id": "2391", "topic": "Politics", "prompt": "On what month, day, and year was the first meeting of the Palestinian National Council?", "reference": "May 28, 1964"}
+{"source": "simpleqa-verified", "id": "2403", "topic": "Politics", "prompt": "What day, month, and year did the Union Minister of Health and Family Welfare launch the \"MusQan\" initiative in India?", "reference": "17th September 2021"}
+{"source": "simpleqa-verified", "id": "2406", "topic": "History", "prompt": "What day, month, and year did Peter III of Aragon become King of Sicily?", "reference": "4 September 1282"}
+{"source": "simpleqa-verified", "id": "2407", "topic": "Art", "prompt": "In 2014, who took over development of the Brooding language for the Riddlesbrood Touring Theater Company?", "reference": "BenJamin P. Johnson"}
+{"source": "simpleqa-verified", "id": "2421", "topic": "Sports", "prompt": "In what position did Claudine Vita rank in the women's discus throw final event of the 2019 World Athletics Championships?", "reference": "9"}
+{"source": "simpleqa-verified", "id": "2429", "topic": "Other", "prompt": "What attraction was removed to make space for the Demon at Tivoli Gardens?", "reference": "The Snake"}
+{"source": "simpleqa-verified", "id": "2443", "topic": "Other", "prompt": "From what undergraduate college did Lt. Gen. (Ret.) Ronald Ray Blanck, D.O., graduate?", "reference": "Juniata College"}
+{"source": "simpleqa-verified", "id": "2444", "topic": "Politics", "prompt": "Which year was Leonard P. Zakim first involved in the reelection campaign of Michael Dukakis?", "reference": "1978"}
+{"source": "simpleqa-verified", "id": "2447", "topic": "Politics", "prompt": "What is the name of the man who became the third Black man to serve as a Portland city commissioner in Oregon?", "reference": "Mingus Ulysses Mapps"}
+{"source": "simpleqa-verified", "id": "2452", "topic": "Politics", "prompt": "Which school did Lyndon B. Johnson briefly teach in Pearsall?", "reference": "Pearsall High School"}
+{"source": "simpleqa-verified", "id": "2461", "topic": "Sports", "prompt": "In what city in England was James Brain, an English football manager and player born in 1900, born?", "reference": "Bristol"}
+{"source": "simpleqa-verified", "id": "2484", "topic": "Art", "prompt": "Three years after joining Comme des Gar\u00e7ons, Junya Watanabe started designing which CdG line?", "reference": "Tricot line"}
+{"source": "simpleqa-verified", "id": "2497", "topic": "Politics", "prompt": "Who was the person who spoke out against naming a new Imperial Lord Privy Seal, which put him in direct conflict with the regime's de facto prime minister, \u00c9mile Ollivier?", "reference": "L\u00e9on Gambetta"}
+{"source": "simpleqa-verified", "id": "2503", "topic": "Politics", "prompt": "Which Nassau County, NY, hospital did New York State Representative Tom Suozzi's mother work in as an operating room nurse?", "reference": "Glen Cove Hospital"}
+{"source": "simpleqa-verified", "id": "2523", "topic": "Other", "prompt": "What is the number of months that Kingda Ka was closed after being struck by lightning in 2009?", "reference": "3"}
+{"source": "simpleqa-verified", "id": "2538", "topic": "Science and technology", "prompt": "What is the name of India's first nano-satellite?", "reference": "Jugnu"}
+{"source": "simpleqa-verified", "id": "2542", "topic": "Art", "prompt": "What was the name of the younger brother of Mukul Chandra Dey who was a member of the Progressive Artists' Group and a prominent painter of the Bengal School of Art?", "reference": "Manishi Dey"}
+{"source": "simpleqa-verified", "id": "2543", "topic": "Politics", "prompt": "In which year was John B. Mortimer appointed a Judge of the High Court of Hong Kong?", "reference": "1985"}
+{"source": "simpleqa-verified", "id": "2559", "topic": "Music", "prompt": "In which Rhode Island town was Shaker musician Ruth Mildred Barker born?", "reference": "Providence"}
+{"source": "simpleqa-verified", "id": "2564", "topic": "Politics", "prompt": "What were the month and year when Obama rolled out the Priority Enforcement Program, an immigration enforcement program that had been pioneered by George W. Bush?", "reference": "July 2015"}
+{"source": "simpleqa-verified", "id": "2567", "topic": "Art", "prompt": "On the Bannerman family crest, what is the man holding in his right hand?", "reference": "A sword"}
+{"source": "simpleqa-verified", "id": "2586", "topic": "Art", "prompt": "What was the name of Helmut Lang's solo exhibition in New York in 2017?", "reference": "Helmut Lang: new work"}
+{"source": "simpleqa-verified", "id": "2590", "topic": "Science and technology", "prompt": "In what year did the Computer History Museum have its first exhibit?", "reference": "1975"}
+{"source": "simpleqa-verified", "id": "2591", "topic": "TV shows", "prompt": "In which episode of Season 5 does the British period drama Downton Abbey refer to the Jallianwala Bagh massacre?", "reference": "8"}
+{"source": "simpleqa-verified", "id": "2595", "topic": "Video games", "prompt": "On what day, month, and year was Cities: Skylines released for Google Stadia?", "reference": "May 17, 2022"}
+{"source": "simpleqa-verified", "id": "2608", "topic": "Music", "prompt": "How many songs did Narayan Gopal release during his lifetime?", "reference": "137 (acceptable range: anything between 135 and 139)"}
+{"source": "simpleqa-verified", "id": "2619", "topic": "Music", "prompt": "What are the notes of the bebop scale in Key A major?", "reference": "A, B, C\u266f, D, E, F (or E\u266f), F\u266f, G\u266f"}
+{"source": "simpleqa-verified", "id": "2629", "topic": "Sports", "prompt": "On what day, month, and year was Petra V\u0103ideanu (retired Romanian heptathlete) born?", "reference": "August 24, 1965"}
+{"source": "simpleqa-verified", "id": "2638", "topic": "Sports", "prompt": "What is the name of the tennis player who faced a disciplinary probe and was fined for walking off the court during the ATP 500 event at Acapulco, Mexico in March 2021?", "reference": "Damir Dzumhur"}
+{"source": "simpleqa-verified", "id": "2643", "topic": "Science and technology", "prompt": "Which university awarded Pieter Bleeker a Doctorate Honoris Causa first in 1846 for his work in ichthyology and tropical medicine?", "reference": "Leyden University"}
+{"source": "simpleqa-verified", "id": "2657", "topic": "Music", "prompt": "When was the album \"When the Sun Goes Down\" by Selena Gomez released in Japan (specific day, month, and year)?", "reference": "14 September 2011"}
+{"source": "simpleqa-verified", "id": "2666", "topic": "History", "prompt": "The Community Hall (23 Grenville Street), purchased in 1935 by a group of residents in Burritts Rapids, Ontario, was built as a general store by a man named what?", "reference": "John Strahan French"}
+{"source": "simpleqa-verified", "id": "2668", "topic": "Art", "prompt": "What did Norman Rockwell name his first assignment for \"Look\" magazine?", "reference": "The Problem We All Live With"}
+{"source": "simpleqa-verified", "id": "2670", "topic": "Art", "prompt": "For how many scudi did the Florentine authorities buy the \"Pitti Tondo\" from the dealer Fedele Acciai in 1823?", "reference": "200 (acceptable range: anything between 198 and 202)"}
+{"source": "simpleqa-verified", "id": "2686", "topic": "Video games", "prompt": "How many new subclasses were introduced in Tasha's Cauldron of Everything (not including reprints from previous books)?", "reference": "22"}
+{"source": "simpleqa-verified", "id": "2693", "topic": "Politics", "prompt": "On what day, month, and year did Olton Willem van Genderen, a Surinamese civil servant and politician, die?", "reference": "November 9, 1990"}
+{"source": "simpleqa-verified", "id": "2722", "topic": "Sports", "prompt": "On what day, month, and year was Ahmed Samir Farag, an Egyptian footballer, born?", "reference": "20 May 1986"}
+{"source": "simpleqa-verified", "id": "2730", "topic": "Other", "prompt": "What number of sets does the discontinued Lego part ID 4178 appear in?", "reference": "10"}
+{"source": "simpleqa-verified", "id": "2739", "topic": "Art", "prompt": "What is the name of the sculpture Louise Bourgeois created in 1955?", "reference": "One and Others"}
+{"source": "simpleqa-verified", "id": "2762", "topic": "Art", "prompt": "How many dollars did artist J.C. Leyendecker's painting \"Carousel Ride\" sell for in December 2020?", "reference": "516,100 dollars"}
+{"source": "simpleqa-verified", "id": "2783", "topic": "Geography", "prompt": "For how many years was the original Omsund Bridge in Kristiansund, Norway, in use?", "reference": "41"}
+{"source": "simpleqa-verified", "id": "2796", "topic": "History", "prompt": "What were the day, month, and year when Pakistan International Airlines Fokker 27 was hijacked en route to Karachi from Sukkur?", "reference": "20, January 1978"}
+{"source": "simpleqa-verified", "id": "2808", "topic": "Politics", "prompt": "From which date, month, and year to which date, month, and year did the Indian politician Anant Geete serve as the Minister of Power in the Indian government?", "reference": "August 26, 2002 \u2013 May 22, 2004"}
+{"source": "simpleqa-verified", "id": "2811", "topic": "Geography", "prompt": "In which city was John Gilbert Layton raised?", "reference": "Hudson"}
+{"source": "simpleqa-verified", "id": "2812", "topic": "Science and technology", "prompt": "What were the day, month, and year when Twitter tested a new homepage and phased out the \"Old Twitter\"?", "reference": "5 April 2011"}
+{"source": "simpleqa-verified", "id": "2813", "topic": "Other", "prompt": "Who parachuted off the 267 m high (876-ft) New River Gorge Bridge near Fayetteville, West Virginia, USA, on 19 October 2013, at the age of 84 years and 37 days?", "reference": "Donald Cripps"}
+{"source": "simpleqa-verified", "id": "2821", "topic": "Music", "prompt": "What day, month, and year did Carrie Underwood reveal the track listing for her album \"Storyteller\"?", "reference": "September 10, 2015"}
+{"source": "simpleqa-verified", "id": "2826", "topic": "Sports", "prompt": "In the 2007 Super 14 season, who were the two rugby teams that played in Ellis Park Stadium on February 2, 2007?", "reference": "Lions and Waratahs"}
+{"source": "simpleqa-verified", "id": "2827", "topic": "Other", "prompt": "What TTRPG won the 2016 Indie RPG of the Year award?", "reference": "Blades in the Dark"}
+{"source": "simpleqa-verified", "id": "2831", "topic": "Art", "prompt": "In which year did The MOI! Project (Museums of Impact), a part of the Creative Europe program, finish?", "reference": "2022"}
+{"source": "simpleqa-verified", "id": "2833", "topic": "Politics", "prompt": "What was the name of the act passed by Congress that allowed Puerto Rico to elect its own governor?", "reference": "Elective Governor Act"}
+{"source": "simpleqa-verified", "id": "2855", "topic": "Politics", "prompt": "What is the name of the town in which American politician Charles Allen Parker Bartlett was born in 1880?", "reference": "Concord, Massachusetts"}
+{"source": "simpleqa-verified", "id": "2856", "topic": "Sports", "prompt": "In what year was Edward Morris, the Welsh international footballer, born?", "reference": "1872"}
+{"source": "simpleqa-verified", "id": "2859", "topic": "Politics", "prompt": "In what month and year was Barry Goldwater's fourth child born?", "reference": "July 1944"}
+{"source": "simpleqa-verified", "id": "2863", "topic": "Politics", "prompt": "The 16th North East Region Commonwealth Parliamentary Association (NERCPA) conference started in which city?", "reference": "IMPHAL"}
+{"source": "simpleqa-verified", "id": "2885", "topic": "Geography", "prompt": "Which Indian state is also known as Veer Bhumi?", "reference": "Himachal Pradesh"}
+{"source": "simpleqa-verified", "id": "2892", "topic": "Music", "prompt": "In what year was Phillip Paul Bliss, famous Christian songwriter, appointed as a teacher in the Rome, Pennsylvania Academy?", "reference": "1858"}
+{"source": "simpleqa-verified", "id": "2897", "topic": "Sports", "prompt": "What was Tim Wakefield's ERA during the '04 World Series?", "reference": "12.27 (acceptable range: anything between 12.14 and 12.89)"}
+{"source": "simpleqa-verified", "id": "2918", "topic": "Science and technology", "prompt": "In what year was chemist Eduard Buchner promoted from assistant lecturer to lecturer at the University of Munich?", "reference": "1891"}
+{"source": "simpleqa-verified", "id": "2923", "topic": "Science and technology", "prompt": "In what year was Glipodes dietrichi described by Franciscolo?", "reference": "1962"}
+{"source": "simpleqa-verified", "id": "2928", "topic": "Science and technology", "prompt": "In what year did Danish mathematician and astronomer Niels Erik Norlund set up seismographic stations in Denmark and Greenland?", "reference": "1925"}
+{"source": "simpleqa-verified", "id": "2934", "topic": "Geography", "prompt": "In the 2020 census, what was the population of Boliney, Abra, Philippines?", "reference": "4551 (acceptable range: anything between 4505 and 4597)"}
+{"source": "simpleqa-verified", "id": "2966", "topic": "Science and technology", "prompt": "With which scientist did Vincent Joseph Schaefer issue the U.S. patent for the \"Electrical Indicator of Mechanical Expansion\" in 1947?", "reference": "Katharine B. Blodgett"}
+{"source": "simpleqa-verified", "id": "2967", "topic": "Politics", "prompt": "On what day, month, and year was Kommunistisk Forbund founded?", "reference": "21 January 1973"}
+{"source": "simpleqa-verified", "id": "2973", "topic": "Art", "prompt": "In what year did Etta Cone commission Henri Matisse to make a posthumous portrait of Claribel Cone?", "reference": "1930"}
+{"source": "simpleqa-verified", "id": "2975", "topic": "Politics", "prompt": "Who was Ra\u00fal Alfons\u00edn's first Minister of Health and Social Development?", "reference": "Aldo Carlos Neri"}
+{"source": "simpleqa-verified", "id": "2977", "topic": "Music", "prompt": "Who was Markus D\u00f6rk's original replacement as guitarist for Blind Guardian?", "reference": "Christof Thei\u00dfen"}
+{"source": "simpleqa-verified", "id": "3005", "topic": "Music", "prompt": "What is Donnie McClurkin's son's name?", "reference": "Matthew McClurkin"}
+{"source": "simpleqa-verified", "id": "3009", "topic": "Geography", "prompt": "From 1st January 2015 to 5th February 2019, how many hectares of forest land were diverted in Goa for non-forestry purposes under the Forest Conservation Act of 1980 (MoEF&CC, 2019)?", "reference": "42.75 (acceptable range: anything between 42.32 and 43.18 hectares)"}
+{"source": "simpleqa-verified", "id": "3010", "topic": "Other", "prompt": "From which university did Louise M. Antony (American philosopher) receive her bachelor's degree in philosophy?", "reference": "Syracuse University"}
+{"source": "simpleqa-verified", "id": "3017", "topic": "Music", "prompt": "What was the name of the composer of the opening theme song for the radio program \"The American Album of Familiar Music\"?", "reference": "Walter Gustave \"Gus\" Haenschen"}
+{"source": "simpleqa-verified", "id": "3037", "topic": "Sports", "prompt": "On what day, month, and year did Floro Garrido, a Spanish retired footballer, die?", "reference": "9 January 2012"}
+{"source": "simpleqa-verified", "id": "3078", "topic": "Other", "prompt": "What was the name of the elementary school where World Changers Ministries Christian Center held their first worship service?", "reference": "Kathleen Mitchell Elementary School"}
+{"source": "simpleqa-verified", "id": "3086", "topic": "Politics", "prompt": "In which year did Anil Biswas (an Indian communist politician) join the Krishnagar Government College, come under the influence of Marxist leaders like Harinarayan Adhikari and Dinesh Mazumdar, and also become an active member of the Students' Federation of India?", "reference": "1961"}
+{"source": "simpleqa-verified", "id": "3107", "topic": "Sports", "prompt": "In what round of the Nations Cup team competition at the FEI European Championships did a member of the jump crew interfere with Cian O'Connor and Good Luck?", "reference": "Second"}
+{"source": "simpleqa-verified", "id": "3111", "topic": "Politics", "prompt": "From which university in the District of Columbia did New York State Representative Andrew Garbarino earn a Bachelor of Arts degree in History and Classical Humanities?", "reference": "George Washington University"}
+{"source": "simpleqa-verified", "id": "3117", "topic": "Other", "prompt": "What was the name of the director of the Clayman Institute for Gender Research in 1994?", "reference": "Iris Litt"}
+{"source": "simpleqa-verified", "id": "3118", "topic": "Science and technology", "prompt": "What is the name of the botanist who first formally described *Chorizema dicksonii* in 1839?", "reference": "Robert Graham"}
+{"source": "simpleqa-verified", "id": "3120", "topic": "Sports", "prompt": "What is the full name of the Colombian soccer player Juan Guzm\u00e1n born in 1988?", "reference": "Juan Pablo Guzm\u00e1n Perdomo"}
+{"source": "simpleqa-verified", "id": "3137", "topic": "Other", "prompt": "What field was Rev. Dr. Lee B. Spitzer awarded a PhD in from Vrije Universiteit Amsterdam and the International Baptist Theological Study Centre?", "reference": "Theology"}
+{"source": "simpleqa-verified", "id": "3144", "topic": "Art", "prompt": "What was the name of Andrew Dickson White's cousin who became an artist of the Luminism style and Hudson River School?", "reference": "Edwin White"}
+{"source": "simpleqa-verified", "id": "3148", "topic": "Music", "prompt": "Which musician became Louis Armstrong's first teacher and chose him as the bandleader?", "reference": "Peter Davis."}
+{"source": "simpleqa-verified", "id": "3171", "topic": "Other", "prompt": "Which grammar school did Diane Marie Disney attend before moving to Immaculate Heart High School?", "reference": "Los Feliz Grammar School."}
+{"source": "simpleqa-verified", "id": "3181", "topic": "Sports", "prompt": "How many players on the Winnipeg Falcons hockey team died in WWI?", "reference": "2"}
+{"source": "simpleqa-verified", "id": "3192", "topic": "Music", "prompt": "What month and year was \"Welcome to Paradise\" first released?", "reference": "December 1991"}
+{"source": "simpleqa-verified", "id": "3193", "topic": "Geography", "prompt": "According to the 2011 census of India, after Hindi, which is the second fastest growing language of India, followed by Meitei (Manipuri) in third place and Bengali in fourth place?", "reference": "Kashmiri"}
+{"source": "simpleqa-verified", "id": "3195", "topic": "Geography", "prompt": "What river is the Kokosing River a tributary of?", "reference": "Walhonding River"}
+{"source": "simpleqa-verified", "id": "3202", "topic": "Geography", "prompt": "Which is the largest tributary of the Chenab River?", "reference": "Marusudar River"}
+{"source": "simpleqa-verified", "id": "3207", "topic": "Geography", "prompt": "How many households were there in Weston, Ohio, as of the 2000 census?", "reference": "638 (acceptable range: anything between 631 and 645)"}
+{"source": "simpleqa-verified", "id": "3211", "topic": "Music", "prompt": "How old was composer Miya Masaoka when she began studying classical music?", "reference": "8"}
+{"source": "simpleqa-verified", "id": "3212", "topic": "Music", "prompt": "What EP did Rosal\u00eda release in 2019?", "reference": "Fucking Money Man"}
+{"source": "simpleqa-verified", "id": "3236", "topic": "Sports", "prompt": "What is the name of the team that Filip Ha\u0161ek, the footballer, played against during his professional debut on July 22, 2018?", "reference": "Slov\u00e1cko"}
+{"source": "simpleqa-verified", "id": "3241", "topic": "Geography", "prompt": "In 2012, what country did the ICJ say had sovereignty over Bajo Nuevo?", "reference": "The Republic of Colombia"}
+{"source": "simpleqa-verified", "id": "3248", "topic": "Science and technology", "prompt": "In which year did William Hammon at the University of Pittsburgh purify the gamma globulin component of the blood plasma of polio survivors?", "reference": "1950"}
+{"source": "simpleqa-verified", "id": "3254", "topic": "Science and technology", "prompt": "Which scientist received the Gilbert Morgan Smith Medal in 2015?", "reference": "Takao Kondo"}
+{"source": "simpleqa-verified", "id": "3255", "topic": "Science and technology", "prompt": "Which version of Mozilla Firefox was released with this patch note: \"Smooth pinch-zooming using a touchpad is now supported on Linux\"?", "reference": "88"}
+{"source": "simpleqa-verified", "id": "3258", "topic": "Other", "prompt": "What day, month, and year was the Retlaw 1 combine car sold to the Carolwood Foundation?", "reference": "10 July 2010"}
+{"source": "simpleqa-verified", "id": "3265", "topic": "Science and technology", "prompt": "On what day, month, and year did Vinton Gray Cerf publish his work \"A View from the 21st Century\"?", "reference": "April 1, 1994"}
+{"source": "simpleqa-verified", "id": "3267", "topic": "Politics", "prompt": "In which year did the top religious body in Saudi Arabia give the green light for codification of Sharia law?", "reference": "2010"}
+{"source": "simpleqa-verified", "id": "3272", "topic": "Science and technology", "prompt": "What is the UNII of Nivolumab, an anti-cancer medication?", "reference": "31YO63LBSN"}
+{"source": "simpleqa-verified", "id": "3278", "topic": "Science and technology", "prompt": "What is the chemical formula of atogepant, a class of medications called calcitonin gene-related peptide receptor antagonists?", "reference": "C29H23F6N5O3"}
+{"source": "simpleqa-verified", "id": "3282", "topic": "Sports", "prompt": "What track did Jimmie Johnson record his only win at in 2001 as part of the NASCAR Xfinity Series?", "reference": "Chicagoland Speedway"}
+{"source": "simpleqa-verified", "id": "3288", "topic": "Music", "prompt": "On which day, month, and year did the Orchestra of the Age of Enlightenment celebrate the 21st anniversary of its founding?", "reference": "30 June 2007"}
+{"source": "simpleqa-verified", "id": "3289", "topic": "Politics", "prompt": "How many days was Dev Shumsher Jung Bahadur Rana prime minister?", "reference": "114 (acceptable range: anything between 113 and 115)"}
+{"source": "simpleqa-verified", "id": "3290", "topic": "Science and technology", "prompt": "In what year was the beetle species Glipa andamana described?", "reference": "1941"}
+{"source": "simpleqa-verified", "id": "3292", "topic": "Politics", "prompt": "What was the name of the CIA contractor whose documents for the \"UMBRAGE Component Library\" (UCL) project were published by WikiLeaks?", "reference": "Raytheon Blackbird Technologies"}
+{"source": "simpleqa-verified", "id": "3296", "topic": "Music", "prompt": "In what key was \"I Offer My Life\" by Don Moen composed?", "reference": "F Major"}
+{"source": "simpleqa-verified", "id": "3312", "topic": "Sports", "prompt": "How many competitors from 11 nations participated in Fencing at the 1908 Summer Olympics \u2013 Men's saber?", "reference": "76 (acceptable range: anything between 75 and 77)"}
+{"source": "simpleqa-verified", "id": "3328", "topic": "Art", "prompt": "What flowers were shown in artist J.C. Leyendecker's May 30, 1914, \"The Saturday Evening Post\" cover?", "reference": "Hyacinths"}
+{"source": "simpleqa-verified", "id": "3341", "topic": "Politics", "prompt": "Who was the father of the Indian journalist and political commentator Romesh Thapar?", "reference": "Daya Ram Thapar"}
+{"source": "simpleqa-verified", "id": "3344", "topic": "Science and technology", "prompt": "How many Cierva W.11 Air Horse rotorcraft were built in total?", "reference": "2"}
+{"source": "simpleqa-verified", "id": "3413", "topic": "Art", "prompt": "In which country was Robert \u201cBob\u201d Guy Walls, a painter born in 1927, born?", "reference": "New Zealand"}
+{"source": "simpleqa-verified", "id": "3422", "topic": "Art", "prompt": "In which Nebraska city was painter Kathleen Gemberling Adkison born in 1917?", "reference": "Beatrice"}
+{"source": "simpleqa-verified", "id": "3424", "topic": "Geography", "prompt": "What is the name of the city where Sangtarashan Cave is located?", "reference": "Jahrom"}
+{"source": "simpleqa-verified", "id": "3439", "topic": "Politics", "prompt": "What was the name of George T. Fulford's son-in-law who was sworn into the Privy Council on July 31, 1930?", "reference": "Arthur Charles Hardy"}
+{"source": "simpleqa-verified", "id": "3441", "topic": "Art", "prompt": "What was the Christian denomination to which Frank Lloyd Wright's father originally belonged?", "reference": "Baptist"}
+{"source": "simpleqa-verified", "id": "3442", "topic": "Science and technology", "prompt": "In which year did George Bentham change the name of *Hedaroma pinifolium* to *Pimelea pinifolia*?", "reference": "1865"}
+{"source": "simpleqa-verified", "id": "3452", "topic": "Art", "prompt": "What was the name of the architect who rebuilt Dalby Hall in Lincolnshire for J. W. Preston in 1856 after the home was destroyed by fire?", "reference": "James Fowler"}
+{"source": "simpleqa-verified", "id": "3462", "topic": "Politics", "prompt": "On what day, month, and year did Gopalaswami Parthasarathy assume the charge of Vice Chancellor of Jawaharlal Nehru University?", "reference": "April 28, 1969"}
+{"source": "simpleqa-verified", "id": "3463", "topic": "Geography", "prompt": "Which river of India is known as the Lion's Mouth in Tibet?", "reference": "Indus River"}
+{"source": "simpleqa-verified", "id": "3480", "topic": "Science and technology", "prompt": "Who was the sole winner of the Fulkerson Prize for outstanding papers in the area of discrete mathematics in 1997?", "reference": "Jeong Han Kim"}
+{"source": "simpleqa-verified", "id": "3484", "topic": "Sports", "prompt": "At what age in years and months did the American professional tennis player Coco Gauff win the title of \"USTA Clay Court National 12-and-under\"?", "reference": "10 years 3 months (acceptable range: 10 years and between 2-4 months)"}
+{"source": "simpleqa-verified", "id": "3514", "topic": "Politics", "prompt": "Who was the 60th Governor of North Carolina?", "reference": "J. Melville Broughton"}
+{"source": "simpleqa-verified", "id": "3515", "topic": "Politics", "prompt": "What did George Brown (1818-1880) refuse in 1875?", "reference": "The lieutenant governorship of Ontario"}
+{"source": "simpleqa-verified", "id": "3532", "topic": "Science and technology", "prompt": "According to the 14th report of the state entomologist on injurious and other insects of New York in 1898, Miss Ormerod, in her 15th report in 1893, recorded the serious and widespread injuries to raspberries from what insect in England? Use the scientific name.", "reference": "Byturus tomentosus"}
+{"source": "simpleqa-verified", "id": "3533", "topic": "Science and technology", "prompt": "During which year was NASA's Vehicle Assembly Building designated as a National Historic Civil Engineering Landmark by the American Society of Civil Engineers?", "reference": "2020"}
+{"source": "simpleqa-verified", "id": "3543", "topic": "Music", "prompt": "Which album by Die Toten Hosen was the first to reach number one on the German music charts?", "reference": "\"Auf dem Kreuzzug ins Gl\u00fcck\""}
+{"source": "simpleqa-verified", "id": "3564", "topic": "Politics", "prompt": "Which U.S. president was the last one to be born in the 18th century?", "reference": "James Buchanan"}
+{"source": "simpleqa-verified", "id": "3578", "topic": "Sports", "prompt": "In 1900, who broke the world record for consecutive chin-ups (39)?", "reference": "Alfred Carlton Gilbert"}
+{"source": "simpleqa-verified", "id": "3597", "topic": "Art", "prompt": "What is the name of the book Cindy Sherman published in 2007?", "reference": "A Play of Selves"}
+{"source": "simpleqa-verified", "id": "3598", "topic": "Music", "prompt": "Who composed the music for the song \"We Rollin\" by Punjabi singer Shubh?", "reference": "Anabolic Beatz."}
+{"source": "simpleqa-verified", "id": "3602", "topic": "Other", "prompt": "From what university did John P. Sall receive an honorary doctorate in 2003?", "reference": "North Carolina State University"}
+{"source": "simpleqa-verified", "id": "3609", "topic": "Other", "prompt": "What was the total number of homeless individuals counted in Downey, California, by the Los Angeles Homeless Services Authority's Greater Los Angeles Homeless Count in 2022?", "reference": "218 (acceptable range: anything between 215 and 221)"}
+{"source": "simpleqa-verified", "id": "3627", "topic": "Politics", "prompt": "From which Long Island high school did New York State Representative Nick LaLota graduate?", "reference": "St. Anthony's High School"}
+{"source": "simpleqa-verified", "id": "3635", "topic": "Politics", "prompt": "What is the number of the executive order that created the Federal Theatre Project?", "reference": "7034"}
+{"source": "simpleqa-verified", "id": "3637", "topic": "Sports", "prompt": "What was the rank of Oussama Mellouli at the 2000 Olympics for the men's 400-metre individual medley?", "reference": "43rd."}
+{"source": "simpleqa-verified", "id": "3644", "topic": "Music", "prompt": "What school did Gustav Holst attend between 1886 and 1891?", "reference": "Cheltenham Grammar School"}
+{"source": "simpleqa-verified", "id": "3647", "topic": "Geography", "prompt": "Within how many minutes of the initial earthquake was an aftershock of 6.6 Mw experienced during the April 2015 earthquake that happened in Nepal?", "reference": "34 (acceptable range: anything between 33 and 35)"}
+{"source": "simpleqa-verified", "id": "3667", "topic": "Sports", "prompt": "What Little League did Johnny Damon play baseball in as a child before junior high school?", "reference": "South Orange Little League"}
+{"source": "simpleqa-verified", "id": "3671", "topic": "Music", "prompt": "What year was Jerry Lee Lewis's 13th album released on Mercury Records?", "reference": "1970"}
+{"source": "simpleqa-verified", "id": "3681", "topic": "Art", "prompt": "What is the name of the primary performance by Marina Abramovi\u0107 and Uwe Laysiepen that was re-enacted in 2010?", "reference": "Imponderabilia"}
+{"source": "simpleqa-verified", "id": "3693", "topic": "Music", "prompt": "In which year was the ensemble officially named the A.V. Alexandrov Twice Red-bannered and Red-starred Song and Dance Ensemble of the Soviet Army?", "reference": "1949"}
+{"source": "simpleqa-verified", "id": "3698", "topic": "Politics", "prompt": "How many siblings did Pauline LaFon Gore have?", "reference": "5"}
+{"source": "simpleqa-verified", "id": "3712", "topic": "Sports", "prompt": "How many yellow cards did Arsenal get in the Champions League Final match between Barcelona and Arsenal on May 18, 2006?", "reference": "2"}
+{"source": "simpleqa-verified", "id": "3716", "topic": "Sports", "prompt": "What was the prize money, in British pounds, awarded to the loser of the chess match featuring Wilhelm Steinitz and Adolf Anderssen in 1866?", "reference": "\u00a320"}
+{"source": "simpleqa-verified", "id": "3719", "topic": "Art", "prompt": "What is the name of the Spring-Summer 1984 collection by Vivienne Westwood?", "reference": "Hypnos"}
+{"source": "simpleqa-verified", "id": "3737", "topic": "Politics", "prompt": "What is the name of the university where Michaela H\u00fcbschle (born as Michaela Kuntze), a Namibian politician and former Deputy Minister for Prisons and Correctional Services, first studied after attending school in her hometown?", "reference": "University of Pretoria"}
+{"source": "simpleqa-verified", "id": "3757", "topic": "Politics", "prompt": "Who did Manny Diaz Jr. lose to when he ran for the Miami-Dade County School Board in 2010?", "reference": "Perla Tabares Hantman"}
+{"source": "simpleqa-verified", "id": "3763", "topic": "Art", "prompt": "What's the painting by Munch called with a tired girl lying on a bed painted in 1894?", "reference": "The Day After"}
+{"source": "simpleqa-verified", "id": "3814", "topic": "TV shows", "prompt": "On what radio show was a laugh track first used?", "reference": "The Bing Crosby \u2013 Chesterfield Show"}
+{"source": "simpleqa-verified", "id": "3886", "topic": "Other", "prompt": "What is Step Nineteen of the funeral process called in Shinto tradition?", "reference": "Kotsuage"}
+{"source": "simpleqa-verified", "id": "3917", "topic": "Other", "prompt": "Who is the web and administrative assistant for the UNESCO Science Report: The Race Against Time for Smarter Development (2021)?", "reference": "Ali Barbash"}
+{"source": "simpleqa-verified", "id": "3923", "topic": "History", "prompt": "Who became the first Indian to be appointed as Professor of Mathematics and Natural Philosophy at Elphinstone College in Bombay?", "reference": "Dadabhai Naoroji"}
+{"source": "simpleqa-verified", "id": "3930", "topic": "Science and technology", "prompt": "What were the month and year when Telegram introduced animated emoji?", "reference": "August 2019"}
+{"source": "simpleqa-verified", "id": "3945", "topic": "Other", "prompt": "On what month, day, and year did Runaway Tram at Morey's Piers open?", "reference": "August 9, 2019"}
+{"source": "simpleqa-verified", "id": "3949", "topic": "Art", "prompt": "In the Boyd family crest, the dexter hand erect in pale has how many fingers bowed inward?", "reference": "2"}
+{"source": "simpleqa-verified", "id": "3959", "topic": "Science and technology", "prompt": "What is the boiling point of the element cerium in Fahrenheit?", "reference": "6229 \u00b0F (acceptable range: anything between 6166 and 6292 \u00b0F)"}
+{"source": "simpleqa-verified", "id": "3967", "topic": "Video games", "prompt": "What are the day, month, and year of release for the Spyro: Enter the Dragonfly Official Soundtrack?", "reference": "5 November 2002"}
+{"source": "simpleqa-verified", "id": "3968", "topic": "Sports", "prompt": "In what city and country was the 2003 Badminton Asia Championships held?", "reference": "Jakarta, Indonesia"}
+{"source": "simpleqa-verified", "id": "3980", "topic": "Art", "prompt": "What year did Yohji Yamamoto's mother sell her dressmaking shop?", "reference": "1972"}
+{"source": "simpleqa-verified", "id": "3986", "topic": "Politics", "prompt": "Who was the first openly bisexual state official in the USA?", "reference": "Evelyn Mantilla"}
+{"source": "simpleqa-verified", "id": "3998", "topic": "Music", "prompt": "How many children did Robert Moog and his first wife, Shirley May Leigh, have?", "reference": "4"}
+{"source": "simpleqa-verified", "id": "4013", "topic": "Art", "prompt": "What year was Nigerian artist Uzo Njoku born?", "reference": "1996"}
+{"source": "simpleqa-verified", "id": "4019", "topic": "Geography", "prompt": "What is the basin size of the Koshi River in square kilometers?", "reference": "74,500 km2 (acceptable range: anything between 70,775 and 78,225 km2)"}
+{"source": "simpleqa-verified", "id": "4021", "topic": "Politics", "prompt": "In what date, month, and year did Ronald Reagan nominate Jean Galloway Bissell, the U.S. circuit judge, to a new seat?", "reference": "24 May 1984"}
+{"source": "simpleqa-verified", "id": "4041", "topic": "Art", "prompt": "During whose papacy did Gian Lorenzo Bernini create the \"Ecstasy of Saint Teresa\"?", "reference": "Innocent X"}
+{"source": "simpleqa-verified", "id": "4063", "topic": "Politics", "prompt": "Where was the first \"All-India Ijtema of Jamaat-e-Islami\" held?", "reference": "Pathankot"}
+{"source": "simpleqa-verified", "id": "4070", "topic": "Politics", "prompt": "What former First Lady served as co-chair of the Met Gala from 1977 to 1978?", "reference": "Jackie Kennedy"}
+{"source": "simpleqa-verified", "id": "4110", "topic": "Politics", "prompt": "Who was the commencement speaker at Harvard in 2018?", "reference": "John Lewis"}
+{"source": "simpleqa-verified", "id": "4114", "topic": "History", "prompt": "Who gave the slogan \"Quit India\"?", "reference": "Yusuf Meherally"}
+{"source": "simpleqa-verified", "id": "4118", "topic": "Other", "prompt": "What was the name of the company that sponsored BraviSEAmo! at Tokyo DisneySea from 2004 to 2010?", "reference": "NTT DoCoMo"}
+{"source": "simpleqa-verified", "id": "4129", "topic": "Geography", "prompt": "In what city and state is Elizabeth Magie Phillips buried?", "reference": "Arlington, Virginia"}
+{"source": "simpleqa-verified", "id": "4141", "topic": "Geography", "prompt": "What was the original name of Forthton, Ontario, located north of Brockville on Highway 29 at the intersection of Hwy 42, before Postmaster E. H. Whitmarsh changed the original name to Unionville in 1831?", "reference": "Stone's Corner"}
+{"source": "simpleqa-verified", "id": "4145", "topic": "Art", "prompt": "What is the architectural style of the Odd Fellows Hall building in Eureka, California?", "reference": "Second Empire (also know as \"French Empire\" or \"2nd Empire/Italianate\")"}
+{"source": "simpleqa-verified", "id": "4149", "topic": "Music", "prompt": "What opera did Walt Whitman and Peter Doyle travel to New York to see in May of 1870?", "reference": "Poliuto"}
+{"source": "simpleqa-verified", "id": "4151", "topic": "Politics", "prompt": "At which college of the University of Cambridge did the 13th Chief Justice of India, S. M. Sikri, study law?", "reference": "Trinity College, Cambridge"}
+{"source": "simpleqa-verified", "id": "4155", "topic": "Art", "prompt": "Where did Johann Ignaz Ludwig Fischer die?", "reference": "In Berlin."}
+{"source": "simpleqa-verified", "id": "4157", "topic": "Geography", "prompt": "What is the name of the city and state where V\u00e1clav Hlavat\u00fd, a Czech-American mathematician, died?", "reference": "Bloomington, Indiana"}
+{"source": "simpleqa-verified", "id": "4165", "topic": "Other", "prompt": "What is the name of the Welsh nurse who specializes in palliative care and was elected Fellow of the Learned Society of Wales in 2011?", "reference": "Mari Lloyd-Williams"}
+{"source": "simpleqa-verified", "id": "4182", "topic": "Art", "prompt": "What is the current name of the first dressmaking school in Japan?", "reference": "The Bunka Fashion College"}
+{"source": "simpleqa-verified", "id": "4184", "topic": "History", "prompt": "What four health organizations wrote to President John F. Kennedy calling for a National Commission on Smoking?", "reference": "American Cancer Society, the American Public Health Association, the American Heart Association, and the National Tuberculosis Association"}
+{"source": "simpleqa-verified", "id": "4188", "topic": "History", "prompt": "While Henri d'Angoul\u00eame served as the governor of Provence, who was his secretary?", "reference": "Fran\u00e7ois de Malherbe."}
+{"source": "simpleqa-verified", "id": "4197", "topic": "Science and technology", "prompt": "What surname of a mathematician is engraved on the Eiffel Tower at location NW06?", "reference": "LAGRANGE"}
+{"source": "simpleqa-verified", "id": "4211", "topic": "History", "prompt": "What was the first and last name of the person who designed the historic Emil J. Oberhoffer House in Lakeville, Minnesota, United States?", "reference": "Paul Haugen"}
+{"source": "simpleqa-verified", "id": "4215", "topic": "Politics", "prompt": "On what day, month, and year (in A.D.) was the Rastriya Prajatantra Party, a constitutional monarchist and Hindu nationalist political party in Nepal, founded?", "reference": "29 May 1990"}
+{"source": "simpleqa-verified", "id": "4222", "topic": "Politics", "prompt": "On what day, month, and year was Manuleleua Paletasala Tovale appointed Associate Minister for the Prime Minister and Cabinet?", "reference": "28 July 2021"}
+{"source": "simpleqa-verified", "id": "4225", "topic": "TV shows", "prompt": "In 1999, who presented Susan Lucci with an Emmy?", "reference": "Shemar Moore"}
+{"source": "simpleqa-verified", "id": "4237", "topic": "Music", "prompt": "What were the first, middle, and last names of the second son of Amadeus Mozart?", "reference": "Karl Thomas Mozart."}
+{"source": "simpleqa-verified", "id": "4243", "topic": "Music", "prompt": "Who wrote the song \"Let's Do It Again\" performed by TLC?", "reference": "Babyface and Jon-John"}
+{"source": "simpleqa-verified", "id": "4245", "topic": "Art", "prompt": "Who lent Salvador Dal\u00ed a villa for several months in 1938 so he could work?", "reference": "Gabrielle Coco Chanel"}
+{"source": "simpleqa-verified", "id": "4248", "topic": "Politics", "prompt": "Which high school did former Assistant Secretary of Commerce and Labor Frank Bestow Wiborg attend?", "reference": "Chickering Scientific and Classical Institute"}
+{"source": "simpleqa-verified", "id": "4265", "topic": "Music", "prompt": "What is the title of the song after which Lady Annabel Goldsmith, the famous English socialite, was named?", "reference": "\"Miss Annabel Lee\""}
+{"source": "simpleqa-verified", "id": "4268", "topic": "Geography", "prompt": "Which tributary of the Jhelum originates in the central Pir Panjal range?", "reference": "Dudhganga"}
+{"source": "simpleqa-verified", "id": "4276", "topic": "Geography", "prompt": "How many countries border Nigeria?", "reference": "4"}
+{"source": "simpleqa-verified", "id": "4283", "topic": "Video games", "prompt": "In which month and year did Naughty Dog's technology head, Christian Gyrling, depart the company after 17 years and was replaced by Travis McIntosh?", "reference": "November 2023"}
+{"source": "simpleqa-verified", "id": "4287", "topic": "Music", "prompt": "Which English singer was a film and television critic for The Observer from 1965 to 1973?", "reference": "George Melly"}
+{"source": "simpleqa-verified", "id": "4319", "topic": "Geography", "prompt": "What is the name of the settler who selected the name of Aloha Township, Michigan?", "reference": "James B. Patterson"}
+{"source": "nq-open-train", "id": "nqt-17611", "topic": "nq", "prompt": "When did the beatles come to america for the first time?", "reference": "7 February 1964"}
+{"source": "nq-open-train", "id": "nqt-74606", "topic": "nq", "prompt": "What pittsburgh steelers great was the first wide receiver to be named super bowl mvp?", "reference": "Lynn Swann"}
+{"source": "nq-open-train", "id": "nqt-8271", "topic": "nq", "prompt": "What is the currency of papua new guinea?", "reference": "kina"}
+{"source": "nq-open-train", "id": "nqt-33432", "topic": "nq", "prompt": "When did the first portable phone come out?", "reference": "1924"}
+{"source": "nq-open-train", "id": "nqt-15455", "topic": "nq", "prompt": "When was the last time germany got knocked out in the group stages?", "reference": "2018"}
+{"source": "nq-open-train", "id": "nqt-64937", "topic": "nq", "prompt": "When did the taliban first take over afghanistan?", "reference": "September 1996"}
+{"source": "nq-open-train", "id": "nqt-85405", "topic": "nq", "prompt": "When was walk on the wild side released?", "reference": "November\u00a08,\u00a01972"}
+{"source": "nq-open-train", "id": "nqt-49756", "topic": "nq", "prompt": "Who sings the chorus in all i do is win?", "reference": "T-Pain | Young Cash"}
+{"source": "nq-open-train", "id": "nqt-27519", "topic": "nq", "prompt": "Who is the chief operating officer of facebook?", "reference": "Sheryl Kara Sandberg"}
+{"source": "nq-open-train", "id": "nqt-12302", "topic": "nq", "prompt": "Who plays the voice of bobby hill on king of the hill?", "reference": "Pamela Fionna Adlon"}
+{"source": "nq-open-train", "id": "nqt-56723", "topic": "nq", "prompt": "Who sang when i fall in love with you?", "reference": "Jeri Southern"}
+{"source": "nq-open-train", "id": "nqt-276", "topic": "nq", "prompt": "The first collaboration of richard rodgers and oscar hammerstein ii was?", "reference": "Oklahoma!"}
+{"source": "nq-open-train", "id": "nqt-34908", "topic": "nq", "prompt": "When did the drinking age change to 21 in wisconsin?", "reference": "September 1, 1986"}
+{"source": "nq-open-train", "id": "nqt-29984", "topic": "nq", "prompt": "How much of switzerland is covered by the alps?", "reference": "65%"}
+{"source": "nq-open-train", "id": "nqt-77483", "topic": "nq", "prompt": "Actor who plays chuck on better call saul?", "reference": "Michael John McKean"}
+{"source": "nq-open-train", "id": "nqt-41606", "topic": "nq", "prompt": "Where was the last 10 summer olympic games held?", "reference": "Seoul | Moscow | London | Beijing | Los Angeles | Atlanta | Sydney | Barcelona | Rio de Janeiro | Athens"}
+{"source": "nq-open-train", "id": "nqt-4009", "topic": "nq", "prompt": "Which asia community first brought buddhism to america during the gold rush of 1848?", "reference": "China"}
+{"source": "nq-open-train", "id": "nqt-2925", "topic": "nq", "prompt": "When will the captain underpants movie be released on dvd?", "reference": "September 12, 2017"}
+{"source": "nq-open-train", "id": "nqt-85137", "topic": "nq", "prompt": "List of chapters in a book is called?", "reference": "Table of contents"}
+{"source": "nq-open-train", "id": "nqt-70964", "topic": "nq", "prompt": "Who is running for michigan senate in 2018?", "reference": "Craig Allen Smith | Debbie Stabenow"}
+{"source": "nq-open-train", "id": "nqt-49965", "topic": "nq", "prompt": "What do you call a white german shepherd?", "reference": "White Shepherd"}
+{"source": "nq-open-train", "id": "nqt-28390", "topic": "nq", "prompt": "When was beijing made the capital of china?", "reference": "1279"}
+{"source": "nq-open-train", "id": "nqt-55327", "topic": "nq", "prompt": "What liquor does not have sugar in it?", "reference": "Absinthe"}
+{"source": "nq-open-train", "id": "nqt-3806", "topic": "nq", "prompt": "When does the space between us come out?", "reference": "February\u00a03,\u00a02017"}
+{"source": "nq-open-train", "id": "nqt-69157", "topic": "nq", "prompt": "When did the pittsburgh steelers win their first super bowl?", "reference": "1974"}
+{"source": "nq-open-train", "id": "nqt-64987", "topic": "nq", "prompt": "Who plays the most interesting man in the world?", "reference": "Jonathan Goldsmith"}
+{"source": "nq-open-train", "id": "nqt-72464", "topic": "nq", "prompt": "Who plays wilmas mom in the flintstones movie?", "reference": "Elizabeth Taylor"}
+{"source": "nq-open-train", "id": "nqt-30550", "topic": "nq", "prompt": "Who does steve's voice in american dad?", "reference": "Scott Grimes"}
+{"source": "nq-open-train", "id": "nqt-45311", "topic": "nq", "prompt": "Who plays chris on fear the walking dead?", "reference": "Lorenzo James Henrie"}
+{"source": "nq-open-train", "id": "nqt-30260", "topic": "nq", "prompt": "Who has won the most serie a titles?", "reference": "Juventus"}
+{"source": "nq-open-train", "id": "nqt-37982", "topic": "nq", "prompt": "Who played zed in legend of the seeker?", "reference": "Bruce Spence"}
+{"source": "nq-open-train", "id": "nqt-2816", "topic": "nq", "prompt": "Who is the new york yankees hitting coach?", "reference": "Marcus Thames"}
+{"source": "nq-open-train", "id": "nqt-54549", "topic": "nq", "prompt": "Who sings the country song light it up?", "reference": "Luke Bryan"}
+{"source": "nq-open-train", "id": "nqt-72935", "topic": "nq", "prompt": "How many rooms in the mirage las vegas?", "reference": "3,044"}
+{"source": "nq-open-train", "id": "nqt-84186", "topic": "nq", "prompt": "When did the first rocket go to the moon?", "reference": "13 September 1959"}
+{"source": "nq-open-train", "id": "nqt-13107", "topic": "nq", "prompt": "When does the regular season for nfl begin?", "reference": "September 7, 2017"}
+{"source": "nq-open-train", "id": "nqt-24367", "topic": "nq", "prompt": "Who is the general manager of the san diego padres?", "reference": "A. J. Preller"}
+{"source": "nq-open-train", "id": "nqt-82490", "topic": "nq", "prompt": "When is the last time mayon volcano erupted?", "reference": "January 25, 2018"}
+{"source": "nq-open-train", "id": "nqt-15845", "topic": "nq", "prompt": "Orange is the new black who plays piper?", "reference": "Taylor Schilling"}
+{"source": "nq-open-train", "id": "nqt-43607", "topic": "nq", "prompt": "What was the role of the states under the articles of confederation?", "reference": "independence and sovereignty"}
+{"source": "nq-open-train", "id": "nqt-65640", "topic": "nq", "prompt": "What is the meaning of rdw in medical terms?", "reference": "Red blood cell distribution width"}
+{"source": "nq-open-train", "id": "nqt-55326", "topic": "nq", "prompt": "Who plays pacman in pacman and the ghostly adventures?", "reference": "Erin Mathews"}
+{"source": "nq-open-train", "id": "nqt-66547", "topic": "nq", "prompt": "Who were the plebeians in the early roman republic?", "reference": "commoners"}
+{"source": "nq-open-train", "id": "nqt-87858", "topic": "nq", "prompt": "Who was involved in the bombing of pearl harbour?", "reference": "Imperial Japanese Navy Air Service | United States"}
+{"source": "nq-open-train", "id": "nqt-39763", "topic": "nq", "prompt": "What is the snipping tool used for in windows 7?", "reference": "Screenshot"}
+{"source": "nq-open-train", "id": "nqt-37245", "topic": "nq", "prompt": "What are the main functions of the control bus?", "reference": "carries commands from the CPU"}
+{"source": "nq-open-train", "id": "nqt-77015", "topic": "nq", "prompt": "Fatty acids that cannot be synthesized within an organism are referred to as?", "reference": "non-essential fatty acids"}
+{"source": "nq-open-train", "id": "nqt-65452", "topic": "nq", "prompt": "Who owns the member banks of the federal reserve?", "reference": "privately owned"}
+{"source": "nq-open-train", "id": "nqt-66228", "topic": "nq", "prompt": "Number of episodes in season 5 of the 100?", "reference": "13"}
+{"source": "nq-open-train", "id": "nqt-77201", "topic": "nq", "prompt": "Who plays little red riding hood in once upon a time?", "reference": "Meghan Ory"}
+{"source": "nq-open-train", "id": "nqt-4525", "topic": "nq", "prompt": "Who wins so you think you can dance season 15?", "reference": "Hannahlei Cabanilla"}
+{"source": "nq-open-train", "id": "nqt-62944", "topic": "nq", "prompt": "Who sang don't know what you got till it's gone?", "reference": "Cinderella"}
+{"source": "nq-open-train", "id": "nqt-52990", "topic": "nq", "prompt": "Who wrote drink a beer for luke bryan?", "reference": "Chris Stapleton | Jim Beavers"}
+{"source": "nq-open-train", "id": "nqt-22676", "topic": "nq", "prompt": "Who sings the theme song to malcolm in the middle?", "reference": "They Might Be Giants"}
+{"source": "nq-open-train", "id": "nqt-48119", "topic": "nq", "prompt": "Where does acid rain fall in the us?", "reference": "the eastern third"}
+{"source": "nq-open-train", "id": "nqt-71932", "topic": "nq", "prompt": "Which driver converts jdbc calls directly into the vendor-specific database protocol?", "reference": "JDBC type 3 driver | Pure Java driver"}
+{"source": "nq-open-train", "id": "nqt-11333", "topic": "nq", "prompt": "Who sings who's gonna drive you home?", "reference": "The Cars"}
+{"source": "nq-open-train", "id": "nqt-87000", "topic": "nq", "prompt": "Where is potassium located in the human body?", "reference": "all living cells"}
+{"source": "nq-open-train", "id": "nqt-66640", "topic": "nq", "prompt": "Who are the hosts of australian ninja warrior?", "reference": "Rebecca Maddern | Ben Fordham"}
+{"source": "nq-open-train", "id": "nqt-21456", "topic": "nq", "prompt": "How did rita's husband die in dexter?", "reference": "dies in a prison fight"}
+{"source": "nq-open-train", "id": "nqt-68280", "topic": "nq", "prompt": "First census in india was conducted under the rule of?", "reference": "the British Raj"}
+{"source": "nq-open-train", "id": "nqt-48565", "topic": "nq", "prompt": "What are the words of nessun dorma in english?", "reference": "None shall sleep"}
+{"source": "nq-open-train", "id": "nqt-64185", "topic": "nq", "prompt": "Who played brad's girlfriend on home improvement?", "reference": "Leigh Ann Orsi | Kristen Clayton"}
+{"source": "nq-open-train", "id": "nqt-3876", "topic": "nq", "prompt": "List the main political positions adopted by the federalist party?", "reference": "friendly relationships with Great Britain | opposition to revolutionary France"}
+{"source": "nq-open-train", "id": "nqt-5699", "topic": "nq", "prompt": "How many super bowls did green bay win?", "reference": "four"}
+{"source": "nq-open-train", "id": "nqt-40439", "topic": "nq", "prompt": "One pint is equal to how many ounces?", "reference": "16 US fluid ounces"}
+{"source": "nq-open-train", "id": "nqt-75782", "topic": "nq", "prompt": "Who sings the song a moment like this?", "reference": "Kelly Clarkson"}
+{"source": "nq-open-train", "id": "nqt-51589", "topic": "nq", "prompt": "Who sings never going to give you up never going to let you down?", "reference": "Rick Astley"}
+{"source": "nq-open-train", "id": "nqt-84824", "topic": "nq", "prompt": "Which city of pakistan is called manchester of pakistan?", "reference": "Faisalabad"}
+{"source": "nq-open-train", "id": "nqt-65829", "topic": "nq", "prompt": "When was the last time the 76ers went to the finals?", "reference": "2001"}
+{"source": "nq-open-train", "id": "nqt-1612", "topic": "nq", "prompt": "Who plays lucas in days of our lives?", "reference": "Bryan Ronald Dattilo"}
+{"source": "nq-open-train", "id": "nqt-70728", "topic": "nq", "prompt": "When does saturday night live return in 2017?", "reference": "September 30, 2017"}
+{"source": "nq-open-train", "id": "nqt-71871", "topic": "nq", "prompt": "How many seasons of my big fat american gypsy wedding?", "reference": "5"}
+{"source": "nq-open-train", "id": "nqt-45065", "topic": "nq", "prompt": "When did germany joined the league of nations?", "reference": "September 1926;"}
+{"source": "nq-open-train", "id": "nqt-75732", "topic": "nq", "prompt": "How many episodes in season 4 of rectify?", "reference": "8"}
+{"source": "nq-open-train", "id": "nqt-60179", "topic": "nq", "prompt": "How long can a vice president stay in office?", "reference": "Unlimited four-year terms"}
+{"source": "nq-open-train", "id": "nqt-35294", "topic": "nq", "prompt": "Where does us highway 40 begin and end?", "reference": "Silver Summit, UT | Atlantic City, NJ"}
+{"source": "nq-open-train", "id": "nqt-86404", "topic": "nq", "prompt": "Why was star wars episode iv released first?", "reference": "first film"}
+{"source": "nq-open-train", "id": "nqt-79815", "topic": "nq", "prompt": "How many air force bases are there in the usa?", "reference": "59"}
+{"source": "nq-open-train", "id": "nqt-748", "topic": "nq", "prompt": "Where is the movie cargo based out of?", "reference": "Australia"}
+{"source": "nq-open-train", "id": "nqt-50290", "topic": "nq", "prompt": "What region lies immediately to the north of the middle east and the persian gulf?", "reference": "Kingdom of Saudi Arabia"}
+{"source": "nq-open-train", "id": "nqt-67174", "topic": "nq", "prompt": "Who played lex luthor in lois and clark?", "reference": "John Shea"}
+{"source": "nq-open-train", "id": "nqt-16940", "topic": "nq", "prompt": "Who played the lion in the wizard of oz?", "reference": "Bert Lahr"}
+{"source": "nq-open-train", "id": "nqt-73578", "topic": "nq", "prompt": "Who plays pam macy on that 70s show?", "reference": "Jennifer Lyons"}
+{"source": "nq-open-train", "id": "nqt-26933", "topic": "nq", "prompt": "Who wrote when i get where im going?", "reference": "George Teren and Rivers Rutherford"}
+{"source": "nq-open-train", "id": "nqt-55848", "topic": "nq", "prompt": "What is the date of the academy awards?", "reference": "usual late-February date"}
+{"source": "nq-open-train", "id": "nqt-7356", "topic": "nq", "prompt": "Who does sansa stark marry in the book?", "reference": "Tyrion"}
+{"source": "nq-open-train", "id": "nqt-47806", "topic": "nq", "prompt": "What is the name of the russian fur hat?", "reference": "An ushanka"}
+{"source": "nq-open-train", "id": "nqt-72666", "topic": "nq", "prompt": "Who has the highest rebound average in nba history?", "reference": "Wilt Chamberlain"}
+{"source": "nq-open-train", "id": "nqt-66154", "topic": "nq", "prompt": "Who was the guiding force for the unification of england in 1707?", "reference": "Duke of Queensberry"}
+{"source": "nq-open-train", "id": "nqt-54185", "topic": "nq", "prompt": "Who developed a seed drill that planted seeds in straight rows?", "reference": "Camillo Torello"}
+{"source": "nq-open-train", "id": "nqt-63560", "topic": "nq", "prompt": "Minister of road transport and highways government of india?", "reference": "Nitin Gadkari"}
+{"source": "nq-open-train", "id": "nqt-46765", "topic": "nq", "prompt": "Who plays chris keller on one tree hill?", "reference": "Tyler James Hilton"}
+{"source": "nq-open-train", "id": "nqt-54319", "topic": "nq", "prompt": "Where did anakin live before he met qui-gon?", "reference": "Tatooine"}
+{"source": "nq-open-train", "id": "nqt-45361", "topic": "nq", "prompt": "Who sings i'll do anything for you?", "reference": "Denroy Morgan"}
+{"source": "nq-open-train", "id": "nqt-70579", "topic": "nq", "prompt": "Who passed the pure food and drug act?", "reference": "President Theodore Roosevelt"}
+{"source": "nq-open-train", "id": "nqt-81722", "topic": "nq", "prompt": "Where is the largest mall in the united states located?", "reference": "Philadelphia"}
+{"source": "nq-open-train", "id": "nqt-43402", "topic": "nq", "prompt": "What was made first disneyland or disney world?", "reference": "Disneyland"}
+{"source": "nq-open-train", "id": "nqt-78624", "topic": "nq", "prompt": "When does season two of unfortunate events come out?", "reference": "March 30, 2018"}
+{"source": "nq-open-train", "id": "nqt-30094", "topic": "nq", "prompt": "Who sang to the window to the wall?", "reference": "featuring Ying Yang Twins"}
+{"source": "nq-open-train", "id": "nqt-23227", "topic": "nq", "prompt": "Where does running with the bulls take place?", "reference": "Pamplona"}
+{"source": "nq-open-train", "id": "nqt-12006", "topic": "nq", "prompt": "When was the last minority government in canada?", "reference": "2011"}
+{"source": "nq-open-train", "id": "nqt-33461", "topic": "nq", "prompt": "Who is the writer of waiting for godot?", "reference": "Samuel Beckett"}
+{"source": "nq-open-train", "id": "nqt-4254", "topic": "nq", "prompt": "Where can barium be found in the world?", "reference": "never found in nature"}
+{"source": "nq-open-train", "id": "nqt-9234", "topic": "nq", "prompt": "Who wrote the letters to the 7 churches?", "reference": "John of Patmos"}
+{"source": "nq-open-train", "id": "nqt-10909", "topic": "nq", "prompt": "How many house of fraser stores are there?", "reference": "over 60"}
+{"source": "nq-open-train", "id": "nqt-2187", "topic": "nq", "prompt": "Which country is sponsoring the president of the un general assembly?", "reference": "Slovakia"}
+{"source": "nq-open-train", "id": "nqt-59375", "topic": "nq", "prompt": "When did the dallas cowboys last beat the denver broncos?", "reference": "1977"}
+{"source": "nq-open-train", "id": "nqt-1908", "topic": "nq", "prompt": "What was the 50th state in the united states?", "reference": "Hawaii"}
+{"source": "nq-open-train", "id": "nqt-36857", "topic": "nq", "prompt": "What is it called when you believe in a higher power but not god?", "reference": "Ietsism"}
+{"source": "nq-open-train", "id": "nqt-32710", "topic": "nq", "prompt": "Where does robin hood live in disney movie?", "reference": "Sherwood Forest"}
+{"source": "nq-open-train", "id": "nqt-35211", "topic": "nq", "prompt": "What was the codename given to the evacuation of dunkirk?", "reference": "Operation Dynamo"}
+{"source": "nq-open-train", "id": "nqt-14350", "topic": "nq", "prompt": "Who sings why does it always rain on me?", "reference": "Travis"}
+{"source": "nq-open-train", "id": "nqt-81894", "topic": "nq", "prompt": "When does a baby officially become a toddler?", "reference": "12 to 36 months old"}
+{"source": "nq-open-train", "id": "nqt-24197", "topic": "nq", "prompt": "Who played liesl in the sound of music movie?", "reference": "Charmian Carr"}
+{"source": "nq-open-train", "id": "nqt-21950", "topic": "nq", "prompt": "Who has the most world series wins in mlb?", "reference": "New York Yankees"}
+{"source": "nq-open-train", "id": "nqt-20922", "topic": "nq", "prompt": "Who has the most cups in the nhl?", "reference": "Montreal Canadiens"}
+{"source": "nq-open-train", "id": "nqt-33451", "topic": "nq", "prompt": "Who became a ceo of wipro in 2016?", "reference": "Abid Ali Neemuchwala"}
+{"source": "nq-open-train", "id": "nqt-69124", "topic": "nq", "prompt": "Who has the most points in an nba playoff game?", "reference": "Michael Jordan"}
+{"source": "nq-open-train", "id": "nqt-22039", "topic": "nq", "prompt": "What episode of house does wilson get cancer?", "reference": "Body and Soul"}
+{"source": "nq-open-train", "id": "nqt-86069", "topic": "nq", "prompt": "Who played cathy in the bbc mini series of wuthering heights?", "reference": "Charlotte Riley"}
+{"source": "nq-open-train", "id": "nqt-35771", "topic": "nq", "prompt": "Female country artist with most number one hits?", "reference": "Dolly Parton"}
+{"source": "nq-open-train", "id": "nqt-84961", "topic": "nq", "prompt": "Who is lily's mom on young and the restless?", "reference": "Drucilla Winters"}
+{"source": "nq-open-train", "id": "nqt-59598", "topic": "nq", "prompt": "Where was the first labor day celebration held?", "reference": "September 5 | 1882"}
+{"source": "nq-open-train", "id": "nqt-42205", "topic": "nq", "prompt": "What season of greys anatomy was in 2011?", "reference": "The eighth season"}
+{"source": "nq-open-train", "id": "nqt-65076", "topic": "nq", "prompt": "Which three religions have fought for control of jerusalem?", "reference": "Judaism | Christianity | Islam"}
+{"source": "nq-open-train", "id": "nqt-14967", "topic": "nq", "prompt": "Who has the most phd's in the world?", "reference": "Michael W. Nicholson"}
+{"source": "nq-open-train", "id": "nqt-40895", "topic": "nq", "prompt": "Most viewed youtube video in 24 hours youtube?", "reference": "\"Rings\" Prank"}
+{"source": "nq-open-train", "id": "nqt-33871", "topic": "nq", "prompt": "That 70's show cast jackie's mom?", "reference": "Eve Plumb in Season 1 | Brooke Shields in Season 6"}
+{"source": "nq-open-train", "id": "nqt-66861", "topic": "nq", "prompt": "Who scored the first ever goal at pride park?", "reference": "Vincenzo Montella"}
+{"source": "nq-open-train", "id": "nqt-56577", "topic": "nq", "prompt": "Who is the kid playing the banjo in deliverance?", "reference": "Billy Redden"}
+{"source": "nq-open-train", "id": "nqt-4630", "topic": "nq", "prompt": "When did the boy is mine come out?", "reference": "May\u00a019,\u00a01998"}
+{"source": "nq-open-train", "id": "nqt-21001", "topic": "nq", "prompt": "Who played minnie in the movie the help?", "reference": "Octavia Spencer"}
+{"source": "nq-open-train", "id": "nqt-58414", "topic": "nq", "prompt": "What movie has the song nights in white satin?", "reference": "Split Second | Shattered | House of Tolerance | Hounds of Love | A Bronx Tale | Halloween II | Casino | American Dreamz | Dark Shadows"}
+{"source": "nq-open-train", "id": "nqt-66362", "topic": "nq", "prompt": "Graphical presentation of the whole database is called?", "reference": "database schema"}
+{"source": "nq-open-train", "id": "nqt-55923", "topic": "nq", "prompt": "What european countries drive on the left side of the road?", "reference": "Jersey | Malta | Guernsey | United Kingdom | Ireland | Isle of Man"}
+{"source": "nq-open-train", "id": "nqt-71395", "topic": "nq", "prompt": "Who plays miss rosa on orange is the new black?", "reference": "Barbara Rosenblat"}
+{"source": "nq-open-train", "id": "nqt-82676", "topic": "nq", "prompt": "Who plays tracey in birds of a feather?", "reference": "Linda Robson"}
+{"source": "nq-open-train", "id": "nqt-67711", "topic": "nq", "prompt": "When did the civilian conservation corps start and end?", "reference": "1933 to 1942"}
+{"source": "nq-open-train", "id": "nqt-29254", "topic": "nq", "prompt": "Where does the funding for social security come from?", "reference": "payroll taxes"}
+{"source": "nq-open-train", "id": "nqt-85001", "topic": "nq", "prompt": "When did jose rizal wrote noli me tangere?", "reference": "1886"}
+{"source": "nq-open-train", "id": "nqt-4023", "topic": "nq", "prompt": "When was the last time china had the olympics?", "reference": "2008"}
+{"source": "nq-open-train", "id": "nqt-51760", "topic": "nq", "prompt": "When is the flash season 4 coming up?", "reference": "October 10, 2017"}
+{"source": "nq-open-train", "id": "nqt-75477", "topic": "nq", "prompt": "Who plays will's dad on will and grace?", "reference": "Sydney Pollack"}
+{"source": "nq-open-train", "id": "nqt-42106", "topic": "nq", "prompt": "Who wrote the song drunk on a plane?", "reference": "Chris Tompkins | Josh Kear | Dierks Bentley"}
+{"source": "nq-open-train", "id": "nqt-55875", "topic": "nq", "prompt": "Which is the latest version of corel draw?", "reference": "April 2017"}
+{"source": "nq-open-train", "id": "nqt-7705", "topic": "nq", "prompt": "Who played marian the librarian in the music man?", "reference": "Shirley Jones"}
+{"source": "nq-open-train", "id": "nqt-39138", "topic": "nq", "prompt": "Who plays the phantom of the opera 2004?", "reference": "Gerard Butler"}
+{"source": "nq-open-train", "id": "nqt-6218", "topic": "nq", "prompt": "Who invented the first telescope in the world?", "reference": "Hans Lippershey"}
+{"source": "nq-open-train", "id": "nqt-40158", "topic": "nq", "prompt": "How many episodes of paranoia agent are there?", "reference": "13"}
+{"source": "nq-open-train", "id": "nqt-9270", "topic": "nq", "prompt": "Valve responsible for preventing backflow of blood from the lungs into the heart?", "reference": "chordae tendineae"}
+{"source": "nq-open-train", "id": "nqt-10019", "topic": "nq", "prompt": "Who was the oldest man that lived in the bible?", "reference": "Methuselah"}
+{"source": "nq-open-train", "id": "nqt-40679", "topic": "nq", "prompt": "What did the killer do to susie in the lovely bones?", "reference": "rapes | murders | dismembers her body"}
+{"source": "nq-open-train", "id": "nqt-39043", "topic": "nq", "prompt": "What group is silicon (si) in?", "reference": "14"}
+{"source": "nq-open-train", "id": "nqt-20736", "topic": "nq", "prompt": "Who elects the vice president if the electoral college fails to do so?", "reference": "the Senate"}
+{"source": "nq-open-train", "id": "nqt-17090", "topic": "nq", "prompt": "The glacier from which the river yamuna originates?", "reference": "the Yamunotri Glacier"}
+{"source": "nq-open-train", "id": "nqt-1111", "topic": "nq", "prompt": "Who said no two objects can occupy the same space at the same time?", "reference": "Wolfgang Pauli"}
+{"source": "nq-open-train", "id": "nqt-77409", "topic": "nq", "prompt": "What is the ninth month in the jewish calendar?", "reference": "Kislev"}
+{"source": "nq-open-train", "id": "nqt-28520", "topic": "nq", "prompt": "When does season 3 of ncis new orleans start?", "reference": "September 20, 2016"}
+{"source": "nq-open-train", "id": "nqt-60404", "topic": "nq", "prompt": "When was the last time georgia had a tropical storm?", "reference": "2004"}
+{"source": "nq-open-train", "id": "nqt-81652", "topic": "nq", "prompt": "Qbasic is the extension of which programming language?", "reference": "QuickBASIC"}
+{"source": "nq-open-train", "id": "nqt-4905", "topic": "nq", "prompt": "Who plays sax on waiting for a friend?", "reference": "Sonny Rollins"}
+{"source": "nq-open-train", "id": "nqt-26267", "topic": "nq", "prompt": "Who is the defending coke zero sugar 400 champion?", "reference": "Erik Jones"}
+{"source": "nq-open-train", "id": "nqt-45472", "topic": "nq", "prompt": "Who played bonnie in the movie bonnie and clyde?", "reference": "Faye Dunaway"}
+{"source": "nq-open-train", "id": "nqt-12979", "topic": "nq", "prompt": "When did the young ones air on mtv?", "reference": "1985"}
+{"source": "nq-open-train", "id": "nqt-77517", "topic": "nq", "prompt": "When was the treaty of versailles signed by germany?", "reference": "28 June 1919"}
+{"source": "nq-open-train", "id": "nqt-25443", "topic": "nq", "prompt": "Who sings the song straight from the heart?", "reference": "Bryan Adams"}
+{"source": "nq-open-train", "id": "nqt-64533", "topic": "nq", "prompt": "Cooperation council for the arab states of the gulf website?", "reference": "http://www.gcc-sg.org"}
+{"source": "nq-open-train", "id": "nqt-13687", "topic": "nq", "prompt": "When did the fourth of july become a federal holiday?", "reference": "In 1938"}
+{"source": "nq-open-train", "id": "nqt-87288", "topic": "nq", "prompt": "What type of bridge is the pont du gard?", "reference": "Arch bridge"}
+{"source": "nq-open-train", "id": "nqt-51126", "topic": "nq", "prompt": "Where is the yunnan plateau located on a map?", "reference": "southwest China"}
+{"source": "nq-open-train", "id": "nqt-66074", "topic": "nq", "prompt": "When is the last maze runner movie coming out?", "reference": "January 26, 2018"}
+{"source": "nq-open-train", "id": "nqt-2254", "topic": "nq", "prompt": "Who won america's got talent in 2015?", "reference": "Paul Zerdin"}
+{"source": "nq-open-train", "id": "nqt-42643", "topic": "nq", "prompt": "Who played sgt schultz on hogan's heroes?", "reference": "John Banner"}
+{"source": "nq-open-train", "id": "nqt-52733", "topic": "nq", "prompt": "Who is the baby in the movie obsessed?", "reference": "Nathan and Nicolas Myers"}
+{"source": "nq-open-train", "id": "nqt-36877", "topic": "nq", "prompt": "Who is the director of tiger jinda hai?", "reference": "Ali Abbas Zafar"}
+{"source": "nq-open-train", "id": "nqt-2371", "topic": "nq", "prompt": "What's the name of the atlanta braves new stadium?", "reference": "SunTrust Park"}
+{"source": "nq-open-train", "id": "nqt-26326", "topic": "nq", "prompt": "Who does the voice of chef in south park?", "reference": "Isaac Hayes"}
+{"source": "nq-open-train", "id": "nqt-42957", "topic": "nq", "prompt": "Name the type of blood vessels which carry blood from organs to the heart?", "reference": "venous"}
+{"source": "nq-open-train", "id": "nqt-73838", "topic": "nq", "prompt": "Who won the battle of philippi civil war?", "reference": "Union"}
+{"source": "nq-open-train", "id": "nqt-44445", "topic": "nq", "prompt": "When did the magic school bus come out?", "reference": "September 10, 1994"}
+{"source": "nq-open-train", "id": "nqt-34935", "topic": "nq", "prompt": "Name of actor who plays mayhem in allstate commercials?", "reference": "Dean Gerard Winters"}
+{"source": "nq-open-train", "id": "nqt-71778", "topic": "nq", "prompt": "Who played the role of maria in the sound of music film?", "reference": "Julie Andrews"}
+{"source": "nq-open-train", "id": "nqt-45069", "topic": "nq", "prompt": "Who got relegated from the premier league 2018?", "reference": "Swansea City | Stoke City | West Bromwich Albion"}
+{"source": "nq-open-train", "id": "nqt-70035", "topic": "nq", "prompt": "What is the farthest point from the earth center?", "reference": "Chimborazo"}
+{"source": "nq-open-train", "id": "nqt-63504", "topic": "nq", "prompt": "The speed of sound wave in air depends on?", "reference": "composition | temperature"}
+{"source": "nq-open-train", "id": "nqt-69798", "topic": "nq", "prompt": "When did the us stop the military draft?", "reference": "June 1973"}
+{"source": "nq-open-train", "id": "nqt-30754", "topic": "nq", "prompt": "Who sang the original winnie the pooh theme song?", "reference": "unknown"}
+{"source": "nq-open-train", "id": "nqt-8561", "topic": "nq", "prompt": "Batman enemy within season 2 episode 4 release date?", "reference": "January\u00a023,\u00a02018"}
+{"source": "nq-open-train", "id": "nqt-5295", "topic": "nq", "prompt": "What is the population of oak ridge tn?", "reference": "29,330 at the 2010 census"}
+{"source": "nq-open-train", "id": "nqt-11099", "topic": "nq", "prompt": "When was the birds nest stadium built for beijing olympics?", "reference": "September 2007"}
+{"source": "nq-open-train", "id": "nqt-17434", "topic": "nq", "prompt": "List of world heritage sites in the philippines?", "reference": "Baroque Churches of the Philippines | Mount Hamiguitan Range Wildlife Sanctuary | Historic Town of Vigan | Tubbataha Reefs Natural Park"}
+{"source": "nq-open-train", "id": "nqt-21830", "topic": "nq", "prompt": "Who played the daughter in everybody loves raymond?", "reference": "Madylin Anne Michele Sweeten"}
+{"source": "nq-open-train", "id": "nqt-27914", "topic": "nq", "prompt": "The priminister of india is responsible to whom?", "reference": "Lok Sabha"}
+{"source": "nq-open-train", "id": "nqt-35128", "topic": "nq", "prompt": "Who is the little girl in gone baby gone?", "reference": "Madeline O'Brien"}
+{"source": "nq-open-train", "id": "nqt-43546", "topic": "nq", "prompt": "Who played the super bowl halftime show 2017?", "reference": "Lady Gaga"}
+{"source": "nq-open-train", "id": "nqt-78670", "topic": "nq", "prompt": "How many episodes will prison break season 5 have?", "reference": "9 episodes"}
+{"source": "nq-open-train", "id": "nqt-48248", "topic": "nq", "prompt": "Who recorded the song do you love me?", "reference": "The Contours"}
+{"source": "nq-open-train", "id": "nqt-44601", "topic": "nq", "prompt": "When is jane the virgin season 4 episode 9 coming out?", "reference": "February\u00a02,\u00a02018"}
+{"source": "nq-open-train", "id": "nqt-14930", "topic": "nq", "prompt": "When did the grandfather on pawn stars die?", "reference": "June 25, 2018"}
+{"source": "nq-open-train", "id": "nqt-38170", "topic": "nq", "prompt": "Who played nixon in days of future past?", "reference": "Mark Camacho"}
+{"source": "nq-open-train", "id": "nqt-17740", "topic": "nq", "prompt": "Which is a religious text of hinduism that means sitting near a teacher?", "reference": "Upani\u1e63ad"}
+{"source": "nq-open-train", "id": "nqt-72243", "topic": "nq", "prompt": "Who plays kelly on the drew carey show?", "reference": "Drew Allison Carey Sr."}
+{"source": "nq-open-train", "id": "nqt-42038", "topic": "nq", "prompt": "Who sings the male vocals in bring me to life?", "reference": "Paul McCoy"}
+{"source": "nq-open-train", "id": "nqt-5129", "topic": "nq", "prompt": "Who holds the record for the most olympic medals?", "reference": "Michael Phelps"}
+{"source": "nq-open-train", "id": "nqt-53293", "topic": "nq", "prompt": "Five australian prime ministers who governed during world war 2?", "reference": "Ben Chifley | Frank Forde | John Curtin | Arthur Fadden | Robert Menzies"}
+{"source": "nq-open-train", "id": "nqt-9593", "topic": "nq", "prompt": "When is ark survival evolved coming out for xbox one?", "reference": "August 2017"}
+{"source": "nq-open-train", "id": "nqt-49837", "topic": "nq", "prompt": "Who said all matter is made up of atoms?", "reference": "John Dalton"}
+{"source": "nq-open-train", "id": "nqt-44682", "topic": "nq", "prompt": "Keeping up with the kardashians season 15 episode 1 air date?", "reference": "August\u00a05,\u00a02018"}
+{"source": "nq-open-train", "id": "nqt-15032", "topic": "nq", "prompt": "Who played elrond in the lord of the rings?", "reference": "Hugo Wallace Weaving"}
+{"source": "nq-open-train", "id": "nqt-80633", "topic": "nq", "prompt": "Is the bubonic plague a bacteria or virus?", "reference": "bacteria"}
+{"source": "nq-open-train", "id": "nqt-76992", "topic": "nq", "prompt": "When was the last time clemson played georgia?", "reference": "August 30, 2014"}
+{"source": "nq-open-train", "id": "nqt-49550", "topic": "nq", "prompt": "Who sang more more more how do you like it?", "reference": "Andrea True"}
+{"source": "nq-open-train", "id": "nqt-10046", "topic": "nq", "prompt": "What is the first language bible was written?", "reference": "Koine Greek | Hebrew | Aramaic"}
+{"source": "nq-open-train", "id": "nqt-74813", "topic": "nq", "prompt": "Who does tom cruise play in the outsiders?", "reference": "Steve Randle"}
+{"source": "nq-open-train", "id": "nqt-29322", "topic": "nq", "prompt": "When was the last time the cowboys made the playoffs?", "reference": "2016"}
+{"source": "nq-open-train", "id": "nqt-10714", "topic": "nq", "prompt": "Who has the most golden gloves in baseball?", "reference": "Greg Maddux"}
+{"source": "nq-open-train", "id": "nqt-34960", "topic": "nq", "prompt": "When was the last time 5sos released music?", "reference": "22 February 2018"}
+{"source": "nq-open-train", "id": "nqt-38738", "topic": "nq", "prompt": "Who is the only athlete to play in both the super bowl and world series what teams did he play for?", "reference": "Deion Luywnn Sanders Sr."}
+{"source": "nq-open-train", "id": "nqt-60000", "topic": "nq", "prompt": "Who said one if by land two if by sea?", "reference": "Paul Revere"}
+{"source": "nq-open-train", "id": "nqt-14120", "topic": "nq", "prompt": "Who wrote the song to where you are?", "reference": "Linda Thompson | Richard Marx"}
+{"source": "nq-open-train", "id": "nqt-1622", "topic": "nq", "prompt": "Who is speaking in the sermon on the mount?", "reference": "Jesus"}
+{"source": "nq-open-train", "id": "nqt-80435", "topic": "nq", "prompt": "Who has the highest batting average in cricket?", "reference": "Don Bradman"}
+{"source": "nq-open-train", "id": "nqt-87872", "topic": "nq", "prompt": "Who is the queen right now of england?", "reference": "Elizabeth II"}
+{"source": "nq-open-train", "id": "nqt-12017", "topic": "nq", "prompt": "Which si unit is used to measure volume?", "reference": "the cubic metre"}
+{"source": "nq-open-train", "id": "nqt-54202", "topic": "nq", "prompt": "Who played jennifer in back to the future 2?", "reference": "Claudia Grace Wells"}
+{"source": "nq-open-train", "id": "nqt-15086", "topic": "nq", "prompt": "Who was involved in the yirrkala bark petition?", "reference": "Yolngu people"}
+{"source": "nq-open-train", "id": "nqt-5245", "topic": "nq", "prompt": "Where do the housewives of orange county live?", "reference": "Orange County, California"}
+{"source": "nq-open-train", "id": "nqt-24631", "topic": "nq", "prompt": "Who wrote the playboy of the western world?", "reference": "John Millington Synge"}
+{"source": "nq-open-train", "id": "nqt-76912", "topic": "nq", "prompt": "What protocol is used for setting up the administrative tunnel in ipsec?", "reference": "Layer 2 Tunneling Protocol"}
+{"source": "nq-open-train", "id": "nqt-55183", "topic": "nq", "prompt": "Where do the majority of canadian citizens live?", "reference": "Canada"}
+{"source": "nq-open-train", "id": "nqt-15146", "topic": "nq", "prompt": "Who were the leaders of the mauryan empire?", "reference": "Shalishuka | Devavarman | Dasharatha | Bindusara | Samprati | Chandragupta | Ashoka | Brihadratha | Shatadhanvan"}
+{"source": "nq-open-train", "id": "nqt-59101", "topic": "nq", "prompt": "The bad guy in alvin and the chipmunks?", "reference": "Ian"}
+{"source": "nq-open-train", "id": "nqt-21939", "topic": "nq", "prompt": "Who plays the vet on the ranch netflix?", "reference": "Barry Corbin"}
+{"source": "nq-open-train", "id": "nqt-31643", "topic": "nq", "prompt": "Where do the highest levels of marine primary productions occur?", "reference": "terrestrial ecoregions"}
+{"source": "nq-open-train", "id": "nqt-20833", "topic": "nq", "prompt": "When did i've got a feeling come out?", "reference": "June 23, 2009"}
+{"source": "nq-open-train", "id": "nqt-57029", "topic": "nq", "prompt": "How long is the first planet of the apes?", "reference": "112 minutes"}
+{"source": "nq-open-train", "id": "nqt-49581", "topic": "nq", "prompt": "Where was killing of the sacred deer filmed?", "reference": "Cincinnati"}
+{"source": "nq-open-train", "id": "nqt-71162", "topic": "nq", "prompt": "Who plays thor in the new thor movie?", "reference": "Christopher Hemsworth"}
+{"source": "nq-open-train", "id": "nqt-38538", "topic": "nq", "prompt": "Who wins season 7 of hell's kitchen?", "reference": "Holli Ugalde"}
+{"source": "nq-open-train", "id": "nqt-72117", "topic": "nq", "prompt": "Where are cannabinoid receptors located in the brain?", "reference": "central nervous system"}
+{"source": "nq-open-train", "id": "nqt-62522", "topic": "nq", "prompt": "Who wrote the music for the harry potter movies?", "reference": "Patrick Doyle | Alexandre Desplat | John Williams | Nicholas Hooper"}
+{"source": "nq-open-train", "id": "nqt-85465", "topic": "nq", "prompt": "Teams that have never played in the stanley cup?", "reference": "Columbus Blue | Arizona Coyotes | Minnesota Wild | Winnipeg Jets"}
+{"source": "nq-open-train", "id": "nqt-41604", "topic": "nq", "prompt": "How did john wick's wife die in the movie?", "reference": "a terminal illness"}
+{"source": "nq-open-train", "id": "nqt-1377", "topic": "nq", "prompt": "In what area of the lung does respiration occur?", "reference": "microscopic alveoli"}
+{"source": "nq-open-train", "id": "nqt-78193", "topic": "nq", "prompt": "Who wrote the night they drove old dixie down lyrics?", "reference": "Robbie Robertson"}
+{"source": "nq-open-train", "id": "nqt-41975", "topic": "nq", "prompt": "Who won the mvp for the all star game?", "reference": "LeBron James"}
+{"source": "nq-open-train", "id": "nqt-58962", "topic": "nq", "prompt": "When does the next episode of nanatsu no taizai come out?", "reference": "April 21, 2018"}
+{"source": "nq-open-train", "id": "nqt-51284", "topic": "nq", "prompt": "When did the national civil rights museum open?", "reference": "September 28, 1991"}
+{"source": "nq-open-train", "id": "nqt-41062", "topic": "nq", "prompt": "Time magazine person of the year 3 times?", "reference": "Franklin D. Roosevelt"}
+{"source": "nq-open-train", "id": "nqt-8252", "topic": "nq", "prompt": "When was nepali language included in 8th schedule?", "reference": "1992"}
+{"source": "nq-open-train", "id": "nqt-78832", "topic": "nq", "prompt": "What is the most played song ever on spotify?", "reference": "Shape of You"}
+{"source": "nq-open-train", "id": "nqt-59750", "topic": "nq", "prompt": "When does el senor de los cielos return?", "reference": "September 22, 2017"}
+{"source": "nq-open-train", "id": "nqt-14596", "topic": "nq", "prompt": "What is the longest name of a city in the us?", "reference": "Truth or Consequences"}
+{"source": "nq-open-train", "id": "nqt-32776", "topic": "nq", "prompt": "Where does the venous blood go after leaving the small intestine?", "reference": "the liver"}
+{"source": "nq-open-train", "id": "nqt-80977", "topic": "nq", "prompt": "Who has the most oscar wins for best actor?", "reference": "Daniel Day-Lewis"}
+{"source": "nq-open-train", "id": "nqt-71160", "topic": "nq", "prompt": "Who is the well spoken man on top gear?", "reference": "Hewitt"}
+{"source": "nq-open-train", "id": "nqt-61462", "topic": "nq", "prompt": "What is indian air force rank in the world?", "reference": "fourth"}
+{"source": "nq-open-train", "id": "nqt-86747", "topic": "nq", "prompt": "What is the name of the snowman in the disney movie frozen?", "reference": "Olaf"}
+{"source": "nq-open-train", "id": "nqt-46638", "topic": "nq", "prompt": "Who wrote the whitney houston song i will always love you?", "reference": "Dolly Parton"}
+{"source": "nq-open-train", "id": "nqt-33958", "topic": "nq", "prompt": "Who is highest paid government employee in india?", "reference": "President"}
+{"source": "nq-open-train", "id": "nqt-24015", "topic": "nq", "prompt": "When was the first ktm dirt bike made?", "reference": "late 1990s"}
+{"source": "nq-open-train", "id": "nqt-70988", "topic": "nq", "prompt": "Where in the constitution are civil liberties protected?", "reference": "the Bill of Rights"}
+{"source": "nq-open-train", "id": "nqt-27241", "topic": "nq", "prompt": "Who played maurice in beauty and the beast 2017?", "reference": "Jolyon Coy | Kevin Kline"}
+{"source": "nq-open-train", "id": "nqt-32293", "topic": "nq", "prompt": "Who played cindy in the brady bunch movie?", "reference": "Susan Marie Olsen"}
+{"source": "nq-open-train", "id": "nqt-47246", "topic": "nq", "prompt": "Who was the prime minister of pakistan during kargil war?", "reference": "Nawaz Sharif"}
+{"source": "nq-open-train", "id": "nqt-10665", "topic": "nq", "prompt": "Which end do you smoke a cigarette from?", "reference": "the filter"}
+{"source": "nq-open-train", "id": "nqt-36803", "topic": "nq", "prompt": "Who sings you're the one that i want in grease?", "reference": "John Travolta | Olivia Newton-John"}
+{"source": "nq-open-train", "id": "nqt-85460", "topic": "nq", "prompt": "When was the sound of music first performed?", "reference": "November 16, 1959"}
+{"source": "nq-open-train", "id": "nqt-75282", "topic": "nq", "prompt": "What is the population of phoenix metro area?", "reference": "4,574,351"}
+{"source": "nq-open-train", "id": "nqt-84340", "topic": "nq", "prompt": "Which category of food provides the most riboflavin?", "reference": "green vegetables | meat | eggs | milk"}
+{"source": "nq-open-train", "id": "nqt-44418", "topic": "nq", "prompt": "When did power rangers tv show come out?", "reference": "August 28, 1993"}
+{"source": "nq-open-train", "id": "nqt-29809", "topic": "nq", "prompt": "Who initiated the project of clean and green india?", "reference": "Narendra Modi"}
+{"source": "nq-open-train", "id": "nqt-51180", "topic": "nq", "prompt": "Which country is the most significant exporter of brazil nuts?", "reference": "Bolivia"}
+{"source": "nq-open-train", "id": "nqt-40210", "topic": "nq", "prompt": "When was the last japanese soldier found on guam?", "reference": "24 January 1972"}
+{"source": "nq-open-train", "id": "nqt-42892", "topic": "nq", "prompt": "Who won the queen's tennis tournament 2015?", "reference": "Andy Murray"}
+{"source": "nq-open-train", "id": "nqt-41515", "topic": "nq", "prompt": "How many hat tricks has messi scored in the champions league?", "reference": "7"}
+{"source": "nq-open-train", "id": "nqt-39689", "topic": "nq", "prompt": "Who's the actress that played murphy brown?", "reference": "Candice Patricia Bergen"}
+{"source": "nq-open-train", "id": "nqt-32223", "topic": "nq", "prompt": "Who played billie reed on days of our lives?", "reference": "Krista Allen | Julie Pinson | Lisa Rinna"}
+{"source": "nq-open-train", "id": "nqt-43821", "topic": "nq", "prompt": "Who was the last english winner of eurovision?", "reference": "Katrina and the Waves"}
+{"source": "nq-open-train", "id": "nqt-71332", "topic": "nq", "prompt": "When did the european settlers from france arrive on the east coast of canada?", "reference": "late 15th century"}
+{"source": "nq-open-train", "id": "nqt-80136", "topic": "nq", "prompt": "Who was the founder of the sons of liberty?", "reference": "colony of Virginia"}
+{"source": "nq-open-train", "id": "nqt-75888", "topic": "nq", "prompt": "What is the name of the two atomic bombs dropped on japan?", "reference": "Fat Man | Little Boy"}
+{"source": "nq-open-train", "id": "nqt-78114", "topic": "nq", "prompt": "What is the highest point on staten island?", "reference": "Todt Hill"}
+{"source": "nq-open-train", "id": "nqt-12064", "topic": "nq", "prompt": "When did the stockton to darlington railway open?", "reference": "1825"}
+{"source": "nq-open-train", "id": "nqt-32125", "topic": "nq", "prompt": "Who has the most sacks in a season?", "reference": "Michael Strahan"}
+{"source": "nq-open-train", "id": "nqt-28856", "topic": "nq", "prompt": "What is the method used to dig the metal ore from the ground called?", "reference": "Mining"}
+{"source": "nq-open-train", "id": "nqt-2670", "topic": "nq", "prompt": "Who has the most splash hits at at&t park?", "reference": "Barry Bonds"}
+{"source": "nq-open-train", "id": "nqt-31950", "topic": "nq", "prompt": "What famous author lived in key west florida?", "reference": "Ernest Hemingway"}
+{"source": "nq-open-train", "id": "nqt-35135", "topic": "nq", "prompt": "When does the show station 19 come on?", "reference": "March\u00a01,\u00a02018"}
+{"source": "nq-open-train", "id": "nqt-72247", "topic": "nq", "prompt": "Who wrote it is well with my soul?", "reference": "Philip Bliss | Horatio Spafford"}
+{"source": "nq-open-train", "id": "nqt-9295", "topic": "nq", "prompt": "Where does the last name montes de oca come from?", "reference": "Spanish"}
+{"source": "nq-open-train", "id": "nqt-2819", "topic": "nq", "prompt": "Trains from kings cross to central station sydney?", "reference": "NSW TrainLink South Coast Line"}
+{"source": "nq-open-train", "id": "nqt-1299", "topic": "nq", "prompt": "What is a type of mechanical wave motion in an elastic medium?", "reference": "Rayleigh waves | ground roll"}
+{"source": "nq-open-train", "id": "nqt-47079", "topic": "nq", "prompt": "What is the bow room in buckingham palace?", "reference": "Directly underneath the State Apartments"}
+{"source": "nq-open-train", "id": "nqt-64652", "topic": "nq", "prompt": "When does the new price is right start?", "reference": "September 17, 2018"}
+{"source": "nq-open-train", "id": "nqt-61451", "topic": "nq", "prompt": "What is the name of the currency used in new zealand?", "reference": "The New Zealand dollar"}
+{"source": "nq-open-train", "id": "nqt-20208", "topic": "nq", "prompt": "Who is the actor that plays stefan on days of our lives?", "reference": "Tyler Christopher"}
+{"source": "nq-open-train", "id": "nqt-13229", "topic": "nq", "prompt": "Where does the germ that causes bubonic plague normally live in nature?", "reference": "fleas from small animals"}
+{"source": "nq-open-train", "id": "nqt-65723", "topic": "nq", "prompt": "Who ends up with the money in prison break?", "reference": "Lincoln | Sara"}
+{"source": "nq-open-train", "id": "nqt-43003", "topic": "nq", "prompt": "How many season of breakout kings are there?", "reference": "two"}
+{"source": "nq-open-train", "id": "nqt-10106", "topic": "nq", "prompt": "What do you call a car without a roof?", "reference": "A convertible or cabriolet"}
+{"source": "nq-open-train", "id": "nqt-66751", "topic": "nq", "prompt": "Who plays christian grey on fifty shades of grey?", "reference": "James \"Jamie\" Dornan"}
+{"source": "nq-open-train", "id": "nqt-19603", "topic": "nq", "prompt": "How many episodes got season 7 of game of thrones?", "reference": "seven"}
+{"source": "nq-open-train", "id": "nqt-14008", "topic": "nq", "prompt": "Who is one of the following countries has won the 2017 fifa confederation cup?", "reference": "Germany"}
+{"source": "nq-open-train", "id": "nqt-38468", "topic": "nq", "prompt": "When did i can only imagine become popular?", "reference": "in late 2003"}
+{"source": "nq-open-train", "id": "nqt-16554", "topic": "nq", "prompt": "Where did british east india company set up its first factory in india?", "reference": "Bantam"}
+{"source": "nq-open-train", "id": "nqt-27097", "topic": "nq", "prompt": "Who coached the most games for st kilda?", "reference": "Allan Jeans"}
+{"source": "nq-open-train", "id": "nqt-18570", "topic": "nq", "prompt": "When do we meet hook in once upon a time?", "reference": "\"The Crocodile\""}
+{"source": "nq-open-train", "id": "nqt-71498", "topic": "nq", "prompt": "When did selena gomez first appear on tv?", "reference": "Barney & Friends"}
+{"source": "nq-open-train", "id": "nqt-41427", "topic": "nq", "prompt": "Who plays the son in how i met your mother?", "reference": "David Clayton Henrie"}
+{"source": "nq-open-train", "id": "nqt-72476", "topic": "nq", "prompt": "When does kevin probably saves the world come out?", "reference": "October 3, 2017"}
+{"source": "nq-open-train", "id": "nqt-26926", "topic": "nq", "prompt": "Ctrl + z is the keyboard shortcut for?", "reference": "Undo the last operation"}
+{"source": "nq-open-train", "id": "nqt-39180", "topic": "nq", "prompt": "Which country is the largest oil producer in the world?", "reference": "Russia"}
+{"source": "nq-open-train", "id": "nqt-56706", "topic": "nq", "prompt": "Who plays the blue fairy on once upon a time?", "reference": "Keegan Connor Tracy"}
+{"source": "nq-open-train", "id": "nqt-70450", "topic": "nq", "prompt": "Who played the title role in the film superman?", "reference": "Christopher Reeve"}
+{"source": "nq-open-train", "id": "nqt-20695", "topic": "nq", "prompt": "When is 13 reasons why season 2 released?", "reference": "May 18, 2018"}
+{"source": "nq-open-train", "id": "nqt-6364", "topic": "nq", "prompt": "How much did it cost to build old trafford?", "reference": "\u00a390,000 (1909)"}
+{"source": "nq-open-train", "id": "nqt-33107", "topic": "nq", "prompt": "Who wrote how far i'll go moana?", "reference": "Lin-Manuel Miranda"}
+{"source": "nq-open-train", "id": "nqt-58549", "topic": "nq", "prompt": "What is the stock symbol for nasdaq index?", "reference": "^IXIC"}
+{"source": "nq-open-train", "id": "nqt-71993", "topic": "nq", "prompt": "Who does simba daughter fall in love with?", "reference": "Kovu"}
+{"source": "nq-open-train", "id": "nqt-32796", "topic": "nq", "prompt": "What is the age limit for alcohol in spain?", "reference": "18"}
+{"source": "nq-open-train", "id": "nqt-70959", "topic": "nq", "prompt": "Who plays will's father on fresh prince?", "reference": "Ben Vereen"}
+{"source": "nq-open-train", "id": "nqt-57592", "topic": "nq", "prompt": "When did the united states officially become a country?", "reference": "1776"}
+{"source": "nq-open-train", "id": "nqt-59416", "topic": "nq", "prompt": "When is the championship game of the ncaa tournament?", "reference": "April 2"}
+{"source": "nq-open-train", "id": "nqt-1424", "topic": "nq", "prompt": "Who had the best batting average in baseball history?", "reference": "Ty Cobb"}
+{"source": "nq-open-train", "id": "nqt-51866", "topic": "nq", "prompt": "Who is playing the role of captain marvel?", "reference": "Brie Larson"}
+{"source": "nq-open-train", "id": "nqt-44390", "topic": "nq", "prompt": "What was the nickname of the atomic bomb dropped on hiroshima?", "reference": "\"Little Boy\""}
+{"source": "nq-open-train", "id": "nqt-63672", "topic": "nq", "prompt": "Which two district of nepal border on both india and china?", "reference": "Mechi | Mahakali Zone"}
+{"source": "nq-open-train", "id": "nqt-3199", "topic": "nq", "prompt": "What year was the future in back to the future?", "reference": "2015"}
+{"source": "nq-open-train", "id": "nqt-84730", "topic": "nq", "prompt": "Who plays the psychiatrist in kevin probably saves the world?", "reference": "Richard Masur"}
+{"source": "nq-open-train", "id": "nqt-54615", "topic": "nq", "prompt": "Central american republic that gained independance from spain?", "reference": "Guatemala"}
+{"source": "nq-open-train", "id": "nqt-74790", "topic": "nq", "prompt": "Who plays hans solo's son in the force awakens?", "reference": "Adam Driver"}
+{"source": "nq-open-train", "id": "nqt-2478", "topic": "nq", "prompt": "Who voices the tooth fairy in rise of the guardians?", "reference": "Isla Fisher"}
+{"source": "nq-open-train", "id": "nqt-46523", "topic": "nq", "prompt": "Where did the movie 10000 bc take place?", "reference": "in the Urals"}
+{"source": "nq-open-train", "id": "nqt-18125", "topic": "nq", "prompt": "Where did the rat pack play in vegas?", "reference": "The Sands Hotel and Casino"}
+{"source": "nq-open-train", "id": "nqt-77797", "topic": "nq", "prompt": "Who is the army chief of pakistan at the time of kargil war?", "reference": "Pervez Musharraf"}
+{"source": "nq-open-train", "id": "nqt-16400", "topic": "nq", "prompt": "What article in the u.s. constitution established the judicial branch?", "reference": "Article Three"}
+{"source": "nq-open-train", "id": "nqt-33962", "topic": "nq", "prompt": "Who provides the weather forecast for the bbc?", "reference": "MeteoGroup"}
+{"source": "nq-open-train", "id": "nqt-52140", "topic": "nq", "prompt": "Who did the nationalists and communists in china form an alliance against?", "reference": "the Japanese"}
+{"source": "nq-open-train", "id": "nqt-73934", "topic": "nq", "prompt": "Who wrote i wear my sunglasses at night?", "reference": "Corey Hart"}
+{"source": "nq-open-train", "id": "nqt-52570", "topic": "nq", "prompt": "When did wisconsin change drinking age to 21?", "reference": "September 1, 1986"}
+{"source": "nq-open-train", "id": "nqt-30609", "topic": "nq", "prompt": "What form of exercise does the muscle contract and does not lengthen nor shorten?", "reference": "isometric"}
+{"source": "nq-open-train", "id": "nqt-63700", "topic": "nq", "prompt": "When does dragon ball super episode 129 comes out?", "reference": "March 4, 2018"}
+{"source": "nq-open-train", "id": "nqt-69297", "topic": "nq", "prompt": "Who's the kid in the forever young video?", "reference": "Alex Zuckerman"}
+{"source": "nq-open-train", "id": "nqt-41581", "topic": "nq", "prompt": "When was the movie munster go home made?", "reference": "1966"}
+{"source": "nq-open-train", "id": "nqt-65653", "topic": "nq", "prompt": "Ooga chaka ooga ooga guardians of the galaxy?", "reference": "Hooked on a Feeling"}
+{"source": "nq-open-train", "id": "nqt-85044", "topic": "nq", "prompt": "How many planet are in our solar system?", "reference": "eight"}
+{"source": "nq-open-train", "id": "nqt-57451", "topic": "nq", "prompt": "When did the united states entered wwii in europe?", "reference": "7 December 1941"}
+{"source": "nq-open-train", "id": "nqt-31244", "topic": "nq", "prompt": "Where was the movie life of brian filmed?", "reference": "Monastir, Tunisia"}
+{"source": "nq-open-train", "id": "nqt-41023", "topic": "nq", "prompt": "La liga player of the month april 2018?", "reference": "Lionel Messi"}
+{"source": "nq-open-train", "id": "nqt-62760", "topic": "nq", "prompt": "When did the british hand-over sovereignty of hong kong back to china?", "reference": "1 July 1997"}
+{"source": "nq-open-train", "id": "nqt-29499", "topic": "nq", "prompt": "Who has the most discretion in the criminal justice system?", "reference": "Prosecutors"}
+{"source": "nq-open-train", "id": "nqt-44164", "topic": "nq", "prompt": "Who has the best internet in the world?", "reference": "South Korea"}
+{"source": "nq-open-train", "id": "nqt-73453", "topic": "nq", "prompt": "When did the song all night long come out?", "reference": "1983"}
+{"source": "nq-open-train", "id": "nqt-80122", "topic": "nq", "prompt": "Who are the heirs to the british throne?", "reference": "Prince Henry | Charles, Prince of Wales | Prince George"}
+{"source": "nq-open-train", "id": "nqt-84726", "topic": "nq", "prompt": "Who played bozo the clown in the 90s?", "reference": "Joey D'Auria"}
+{"source": "nq-open-train", "id": "nqt-6317", "topic": "nq", "prompt": "Who set up montana in blood in blood out?", "reference": "Paco"}
+{"source": "nq-open-train", "id": "nqt-84579", "topic": "nq", "prompt": "Which supporting heroes served as the new zealand high commissioner to india from 1985 to 1989?", "reference": "Sir Edmund Hillary"}
+{"source": "nq-open-train", "id": "nqt-48324", "topic": "nq", "prompt": "Who played the school teacher on little house on the prairie?", "reference": "Eva Beadle Simms"}
+{"source": "nq-open-train", "id": "nqt-40868", "topic": "nq", "prompt": "Who starred in the first make of a star is born?", "reference": "Janet Gaynor | May Robson | Adolphe Menjou | Andy Devine | Lionel Stander | Owen Moore | Fredric March"}
+{"source": "nq-open-train", "id": "nqt-39264", "topic": "nq", "prompt": "Who is the singer of taare zameen par?", "reference": "Shankar"}
+{"source": "nq-open-train", "id": "nqt-72393", "topic": "nq", "prompt": "Who won the most world series as a player?", "reference": "Yogi Berra"}
+{"source": "nq-open-train", "id": "nqt-48708", "topic": "nq", "prompt": "Who won the football world cup in south africa?", "reference": "Spain ("}
+{"source": "nq-open-train", "id": "nqt-21650", "topic": "nq", "prompt": "The colorado plateau covers northern new mexico and what other state?", "reference": "Arizona | Utah | Colorado"}
+{"source": "nq-open-train", "id": "nqt-60919", "topic": "nq", "prompt": "Who did ronnie barker play in open all hours?", "reference": "Arkwright"}
+{"source": "nq-open-train", "id": "nqt-77932", "topic": "nq", "prompt": "When was the last time red sox won world series?", "reference": "2013"}
+{"source": "nq-open-train", "id": "nqt-11137", "topic": "nq", "prompt": "Which industrialist set up hindustan aircraft limited in association with the state of mysore?", "reference": "Walchand Hirachand"}
+{"source": "nq-open-train", "id": "nqt-16153", "topic": "nq", "prompt": "Who plays the little girl in christopher robin?", "reference": "Elsa Minell Solak"}
+{"source": "nq-open-train", "id": "nqt-79443", "topic": "nq", "prompt": "Who plays stef's mother on the fosters?", "reference": "Annie Potts"}
+{"source": "nq-open-train", "id": "nqt-67364", "topic": "nq", "prompt": "Who sang one step forward two steps back?", "reference": "The Desert Rose Band"}
+{"source": "nq-open-train", "id": "nqt-49440", "topic": "nq", "prompt": "The first in a popular movie series was harry potter and the philosopher what?", "reference": "Stone"}
+{"source": "nq-open-train", "id": "nqt-23104", "topic": "nq", "prompt": "Aussie comedian who is as mad as hell?", "reference": "Shaun Micallef"}
+{"source": "nq-open-train", "id": "nqt-20418", "topic": "nq", "prompt": "Who won dance india dance season 6 2018?", "reference": "Sanket Gaonkar"}
+{"source": "nq-open-train", "id": "nqt-32846", "topic": "nq", "prompt": "What is the closest city to macon ga?", "reference": "Atlanta"}
+{"source": "nq-open-train", "id": "nqt-28523", "topic": "nq", "prompt": "Who sang climb every mountain in the sound of music?", "reference": "the Mother Abbess"}
+{"source": "nq-open-train", "id": "nqt-74647", "topic": "nq", "prompt": "When did bat out of hell get released?", "reference": "September 1977"}
+{"source": "nq-open-train", "id": "nqt-6833", "topic": "nq", "prompt": "When does becky tells jesse she's pregnant?", "reference": "94"}
+{"source": "nq-open-train", "id": "nqt-64884", "topic": "nq", "prompt": "Where is the first reading held for a bill?", "reference": "legislature"}
+{"source": "nq-open-train", "id": "nqt-51590", "topic": "nq", "prompt": "When was the best animated feature film oscar introduced?", "reference": "2002"}
+{"source": "nq-open-train", "id": "nqt-45610", "topic": "nq", "prompt": "A reference point from which all other measurements are made is called a(n)?", "reference": "base unit"}
+{"source": "nq-open-train", "id": "nqt-50328", "topic": "nq", "prompt": "When were the branches of the military founded?", "reference": "1775"}
+{"source": "nq-open-train", "id": "nqt-67509", "topic": "nq", "prompt": "Who wrote long day's journey into night?", "reference": "Eugene O'Neill"}
+{"source": "nq-open-train", "id": "nqt-21600", "topic": "nq", "prompt": "Where did the movie the wizard of oz premiere?", "reference": "Grauman's Chinese Theatre"}
+{"source": "nq-open-train", "id": "nqt-5335", "topic": "nq", "prompt": "A missouri slave who sued for his freedom?", "reference": "Dred Scott"}
+{"source": "nq-open-train", "id": "nqt-68704", "topic": "nq", "prompt": "Who plays young pt barnum in greatest showman?", "reference": "Ellis Rubin"}
+{"source": "nq-open-train", "id": "nqt-11849", "topic": "nq", "prompt": "What point of view is the book monster written in?", "reference": "first-person diary | third-person screenplay"}
+{"source": "nq-open-train", "id": "nqt-33447", "topic": "nq", "prompt": "Who set up the asiatic society of bengal?", "reference": "Sir William Jones"}
+{"source": "nq-open-train", "id": "nqt-82372", "topic": "nq", "prompt": "Who wrote rock me like a wagon wheel?", "reference": "Bob Dylan | Ketch Secor"}
+{"source": "nq-open-train", "id": "nqt-18235", "topic": "nq", "prompt": "Winners of dancing with the stars ireland 2018?", "reference": "Karen Byrne | Jake Carter"}
+{"source": "nq-open-train", "id": "nqt-10748", "topic": "nq", "prompt": "Pianist fr\u00e9d\u00e9ric chopin was a composer of which musical era?", "reference": "Romantic era"}
+{"source": "nq-open-train", "id": "nqt-31587", "topic": "nq", "prompt": "What is mean by casting lots in the bible?", "reference": "determining God's will"}
+{"source": "nq-open-train", "id": "nqt-56743", "topic": "nq", "prompt": "When did the u.s. begin fighting in afghanistan?", "reference": "September 26, 2001"}
+{"source": "nq-open-train", "id": "nqt-52067", "topic": "nq", "prompt": "Who won the most states in a presidential election?", "reference": "Ronald Reagan"}
+{"source": "nq-open-train", "id": "nqt-21594", "topic": "nq", "prompt": "How long do orangutans live with their mothers?", "reference": "for the first two years"}
+{"source": "nq-open-train", "id": "nqt-42659", "topic": "nq", "prompt": "Where do the amazons live in wonder woman?", "reference": "Themyscira"}
+{"source": "nq-open-train", "id": "nqt-16558", "topic": "nq", "prompt": "What is the traditional third year wedding anniversary gift?", "reference": "Leather"}
+{"source": "nq-open-train", "id": "nqt-63958", "topic": "nq", "prompt": "What is the most famous sport in mexico?", "reference": "soccer"}
+{"source": "nq-open-train", "id": "nqt-27789", "topic": "nq", "prompt": "Where is ross university school of veterinary medicine located?", "reference": "Basseterre, St. Kitts"}
+{"source": "nq-open-train", "id": "nqt-15622", "topic": "nq", "prompt": "Who wrote the song joy to the world?", "reference": "Isaac Watts"}
+{"source": "nq-open-train", "id": "nqt-56526", "topic": "nq", "prompt": "When did they stop making the honda element?", "reference": "April 2011"}
+{"source": "nq-open-train", "id": "nqt-69999", "topic": "nq", "prompt": "Who has the most championships in women's tennis?", "reference": "Margaret Court"}
+{"source": "nq-open-train", "id": "nqt-53506", "topic": "nq", "prompt": "What happened to ferdinand's dad in the movie?", "reference": "died in the bullfights"}
+{"source": "nq-open-train", "id": "nqt-15478", "topic": "nq", "prompt": "Where do the puppies for the puppy bowl come from?", "reference": "shelters"}
+{"source": "nq-open-train", "id": "nqt-36395", "topic": "nq", "prompt": "Who was ariel winter in cloudy with a chance of meatballs?", "reference": "Various characters"}
+{"source": "nq-open-train", "id": "nqt-32534", "topic": "nq", "prompt": "Where does the ghost of future take scrooge?", "reference": "churchyard"}
+{"source": "nq-open-train", "id": "nqt-73318", "topic": "nq", "prompt": "Flag black red green with a shield on it?", "reference": "flag of Kenya"}
+{"source": "nq-open-train", "id": "nqt-525", "topic": "nq", "prompt": "Where does the rio grande start and finish?", "reference": "Gulf of Mexico"}
+{"source": "nq-open-train", "id": "nqt-24882", "topic": "nq", "prompt": "Who played bernie in the movie weekend at bernie's?", "reference": "Terry Kiser"}
+{"source": "nq-open-train", "id": "nqt-69253", "topic": "nq", "prompt": "Where do axon terminals of olfactory receptor cells synapse?", "reference": "glomerulus"}
+{"source": "nq-open-train", "id": "nqt-75901", "topic": "nq", "prompt": "How many nba games in a season per team?", "reference": "82"}
+{"source": "nq-open-train", "id": "nqt-2757", "topic": "nq", "prompt": "Who wrote i wandered lonely as a cloud?", "reference": "William Wordsworth"}
+{"source": "nq-open-train", "id": "nqt-4038", "topic": "nq", "prompt": "Which non-british company owns both the famous british rolls- royce and mini brands?", "reference": "BMW"}
+{"source": "nq-open-train", "id": "nqt-31750", "topic": "nq", "prompt": "When did the first winnie the pooh book come out?", "reference": "1926"}
+{"source": "nq-open-train", "id": "nqt-27080", "topic": "nq", "prompt": "When was the first coin in britain made?", "reference": "AD 886"}
+{"source": "nq-open-train", "id": "nqt-22656", "topic": "nq", "prompt": "When did louisiana become part of the united states?", "reference": "1803"}
+{"source": "nq-open-train", "id": "nqt-37326", "topic": "nq", "prompt": "When is america got talent 2017 live shows?", "reference": "beginning August 15, 2017"}
+{"source": "nq-open-train", "id": "nqt-19452", "topic": "nq", "prompt": "How many times bigger is saturn than earth?", "reference": "over 95 times"}
+{"source": "nq-open-train", "id": "nqt-71085", "topic": "nq", "prompt": "Imperial russian edict or decree that had the force of law?", "reference": "ukase"}
+{"source": "nq-open-train", "id": "nqt-26273", "topic": "nq", "prompt": "Who won the golden boot in 2014 fifa world cup?", "reference": "James Rodr\u00edguez"}
+{"source": "nq-open-train", "id": "nqt-35812", "topic": "nq", "prompt": "The practice of marrying only one person and getting married only once during a lifetime is called?", "reference": "Monogamy"}
+{"source": "nq-open-train", "id": "nqt-40781", "topic": "nq", "prompt": "The guy who plays josh in girl meets world?", "reference": "Uriah Shelton"}
+{"source": "nq-open-train", "id": "nqt-76773", "topic": "nq", "prompt": "Indian has the largest higher education system in the world after?", "reference": "the United States and China"}
+{"source": "nq-open-train", "id": "nqt-71483", "topic": "nq", "prompt": "When is episode 14 of riverdale coming out?", "reference": "October\u00a011,\u00a02017"}
+{"source": "nq-open-train", "id": "nqt-46786", "topic": "nq", "prompt": "Who won best actor award in filmfare 2018?", "reference": "Irfan Khan"}
+{"source": "nq-open-train", "id": "nqt-64331", "topic": "nq", "prompt": "What is the largest country in europe by area?", "reference": "Russia"}
+{"source": "nq-open-train", "id": "nqt-55045", "topic": "nq", "prompt": "Who ran 50 marathons in 50 days in 50 states?", "reference": "Karnazes"}
+{"source": "nq-open-train", "id": "nqt-15964", "topic": "nq", "prompt": "When was the star spangled banner made our national anthem?", "reference": "March 3, 1931"}
+{"source": "nq-open-train", "id": "nqt-27386", "topic": "nq", "prompt": "World trade center new york how many floors?", "reference": "more than 100 stories"}
+{"source": "nq-open-train", "id": "nqt-50234", "topic": "nq", "prompt": "How entrapped bubbles of gases are removed from steel?", "reference": "Deoxidization"}
+{"source": "nq-open-train", "id": "nqt-37230", "topic": "nq", "prompt": "Where does the bbc get their weather from?", "reference": "MeteoGroup"}
+{"source": "nq-open-train", "id": "nqt-3165", "topic": "nq", "prompt": "Who plays the voice of jim in trollhunters?", "reference": "Anton Yelchin | Emile Hirsch"}
+{"source": "nq-open-train", "id": "nqt-15475", "topic": "nq", "prompt": "When did brooklyn and bailey start their youtube channel?", "reference": "2013"}
+{"source": "nq-open-train", "id": "nqt-74620", "topic": "nq", "prompt": "What was the name of the plantation in gone with the wind?", "reference": "Tara"}
+{"source": "nq-open-train", "id": "nqt-1732", "topic": "nq", "prompt": "The south carolina exposition and protest was published in response to the?", "reference": "Tariff of 1828"}
+{"source": "nq-open-train", "id": "nqt-38851", "topic": "nq", "prompt": "One of the first signs of the onset of tetanus is trismus also referred to as?", "reference": "lockjaw"}
+{"source": "nq-open-train", "id": "nqt-85116", "topic": "nq", "prompt": "More than you know who is the girl?", "reference": "Romi Van Renterghem"}
+{"source": "nq-open-train", "id": "nqt-17903", "topic": "nq", "prompt": "When was the first semi automatic pistol invented?", "reference": "1892"}
+{"source": "nq-open-train", "id": "nqt-48985", "topic": "nq", "prompt": "Who was the prime minister of bulgaria from 1950 to 1956?", "reference": "Valko Chervenkov"}
+{"source": "nq-open-train", "id": "nqt-75048", "topic": "nq", "prompt": "Who were the two teams that played in the first super bowl?", "reference": "Kansas City Chiefs | Green Bay Packers"}
+{"source": "nq-open-train", "id": "nqt-40796", "topic": "nq", "prompt": "Who has won more clasicos america vs chivas?", "reference": "Am\u00e9rica"}
+{"source": "nq-open-train", "id": "nqt-65933", "topic": "nq", "prompt": "Who presided over the philadelphia convention of 1787?", "reference": "George Washington"}
+{"source": "nq-open-train", "id": "nqt-46768", "topic": "nq", "prompt": "Who was the actor that played the incredible hulk?", "reference": "Lou Ferrigno"}
+{"source": "nq-open-train", "id": "nqt-69257", "topic": "nq", "prompt": "What is the highest mountain in the us?", "reference": "Denali"}
+{"source": "nq-open-train", "id": "nqt-42426", "topic": "nq", "prompt": "What is the meaning of yang in chinese?", "reference": "willow | Aspen"}
+{"source": "nq-open-train", "id": "nqt-110", "topic": "nq", "prompt": "Where did the song santa claus is coming to town come from?", "reference": "Eddie Cantor's radio show"}
+{"source": "nq-open-train", "id": "nqt-16239", "topic": "nq", "prompt": "Is the governor of california democrat or republican?", "reference": "Democratic"}
+{"source": "nq-open-train", "id": "nqt-58923", "topic": "nq", "prompt": "Where is portia from in merchant of venice?", "reference": "Venice"}
+{"source": "nq-open-train", "id": "nqt-39950", "topic": "nq", "prompt": "How many episodes in quantum leap season 1?", "reference": "9"}
+{"source": "nq-open-train", "id": "nqt-70686", "topic": "nq", "prompt": "Who does hugh jackman play in night at the museum 3?", "reference": "Himself"}
+{"source": "nq-open-train", "id": "nqt-74896", "topic": "nq", "prompt": "When was cross country skiing added to the olympics?", "reference": "1924"}
+{"source": "nq-open-train", "id": "nqt-64526", "topic": "nq", "prompt": "Who sings it don't matter to me drake?", "reference": "Drake | Michael Jackson"}
+{"source": "nq-open-train", "id": "nqt-14823", "topic": "nq", "prompt": "How many episodes in season 1 of billions?", "reference": "12"}
+{"source": "nq-open-train", "id": "nqt-84891", "topic": "nq", "prompt": "Mlb record for homeruns in a season by a team?", "reference": "Seattle Mariners"}
+{"source": "nq-open-train", "id": "nqt-49487", "topic": "nq", "prompt": "When did the movie benjamin button come out?", "reference": "December 25, 2008"}
+{"source": "nq-open-train", "id": "nqt-26727", "topic": "nq", "prompt": "Who are the characters in how the grinch stole christmas?", "reference": "The Grinch | dog, Max"}
+{"source": "nq-open-train", "id": "nqt-507", "topic": "nq", "prompt": "Who's won the league cup the most?", "reference": "Liverpool"}
+{"source": "nq-open-train", "id": "nqt-66972", "topic": "nq", "prompt": "Which british statesman became synonymous with british liberalism?", "reference": "William Ewart Gladstone"}
+{"source": "nq-open-train", "id": "nqt-60500", "topic": "nq", "prompt": "What was the point of the skinner box?", "reference": "to study animal behavior"}
+{"source": "nq-open-train", "id": "nqt-67752", "topic": "nq", "prompt": "Who was placed in charge of the philadelphia constitutional meeting in 1787?", "reference": "George Washington"}
+{"source": "nq-open-train", "id": "nqt-53603", "topic": "nq", "prompt": "What killed james parents in james and the giant peach?", "reference": "escaped rhinoceros"}
+{"source": "nq-open-train", "id": "nqt-40021", "topic": "nq", "prompt": "When is episode 7 season 2 of andi mack coming out?", "reference": "November\u00a03,\u00a02017"}
+{"source": "nq-open-train", "id": "nqt-22323", "topic": "nq", "prompt": "Who played bud on the bill cosby show?", "reference": "Deon Richmond"}
+{"source": "nq-open-train", "id": "nqt-81269", "topic": "nq", "prompt": "What is a continuous series of underwater mountains called?", "reference": "Ocean Ridges"}
+{"source": "nq-open-train", "id": "nqt-69593", "topic": "nq", "prompt": "Who lost their strength when their hair was cut?", "reference": "Samson"}
+{"source": "nq-open-train", "id": "nqt-47110", "topic": "nq", "prompt": "Where is the oldest oceanic crust found in the atlantic?", "reference": "north-west Atlantic"}
+{"source": "nq-open-train", "id": "nqt-68968", "topic": "nq", "prompt": "Name of six seasons in india in english?", "reference": "Fall | Summer | Spring | Monsoon | Winter | Autumn"}
+{"source": "nq-open-train", "id": "nqt-51008", "topic": "nq", "prompt": "Who has propounded the two factor theory of motivation?", "reference": "Frederick Herzberg"}
+{"source": "nq-open-train", "id": "nqt-75936", "topic": "nq", "prompt": "When is the last time the flyers won a stanley cup?", "reference": "1974\u201375"}
+{"source": "nq-open-train", "id": "nqt-53117", "topic": "nq", "prompt": "When does fear of the walking dead season 3 start?", "reference": "June 4, 2017"}
+{"source": "nq-open-train", "id": "nqt-44041", "topic": "nq", "prompt": "Who has won the most conn smythe trophies?", "reference": "Patrick Roy"}
+{"source": "nq-open-train", "id": "nqt-81477", "topic": "nq", "prompt": "What type of radiation is used in x rays?", "reference": "electromagnetic radiation"}
+{"source": "nq-open-train", "id": "nqt-76602", "topic": "nq", "prompt": "When is the new call of duty game coming out?", "reference": "October 12, 2018"}
+{"source": "nq-open-train", "id": "nqt-8879", "topic": "nq", "prompt": "Where is the brisket on a cow located?", "reference": "the breast or lower chest"}
+{"source": "nq-open-train", "id": "nqt-64579", "topic": "nq", "prompt": "When is the last time england got to the semi final?", "reference": "1990"}
+{"source": "nq-open-train", "id": "nqt-32457", "topic": "nq", "prompt": "What time does life is strange come out?", "reference": "20 October 2015 | January 2015 | 28 July 2015 | March 2015"}
+{"source": "nq-open-train", "id": "nqt-83932", "topic": "nq", "prompt": "Who was the guy who shot up the movie theater?", "reference": "James Eagan Holmes"}
+{"source": "nq-open-train", "id": "nqt-38127", "topic": "nq", "prompt": "Who is petra's mother in jane the virgin?", "reference": "Magda"}
+{"source": "nq-open-train", "id": "nqt-82532", "topic": "nq", "prompt": "Who directed the famous tv serial tandoori nights?", "reference": "Jon Amiel"}
+{"source": "nq-open-train", "id": "nqt-2723", "topic": "nq", "prompt": "When did cardi b get on love and hip hop?", "reference": "2015"}
+{"source": "nq-open-train", "id": "nqt-53346", "topic": "nq", "prompt": "What country had the us put missiles in before the crisis?", "reference": "Italy and Turkey"}
+{"source": "nq-open-train", "id": "nqt-83064", "topic": "nq", "prompt": "Who replaced alex ferguson as manager of manchester united?", "reference": "Everton manager David Moyes"}
+{"source": "nq-open-train", "id": "nqt-35423", "topic": "nq", "prompt": "What is lil wayne's new album called?", "reference": "Tha Carter V"}
+{"source": "nq-open-train", "id": "nqt-23350", "topic": "nq", "prompt": "Khatron ke khiladi season 8 monica full name?", "reference": "Monica Dogra"}
+{"source": "nq-open-train", "id": "nqt-79359", "topic": "nq", "prompt": "Who dies in season 4 of grace and frankie?", "reference": "a friend"}
+{"source": "nq-open-train", "id": "nqt-53888", "topic": "nq", "prompt": "What percentage of the united states labor force is currently unionized?", "reference": "10.7%"}
+{"source": "nq-open-train", "id": "nqt-71335", "topic": "nq", "prompt": "When do they release the nfl schedule 2018?", "reference": "April 19, 2018"}
+{"source": "nq-open-train", "id": "nqt-39802", "topic": "nq", "prompt": "How many provinces and territories are in canada?", "reference": "ten provinces | three territories"}
+{"source": "nq-open-train", "id": "nqt-60564", "topic": "nq", "prompt": "Of what type are the oldest surviving rocks on earth?", "reference": "felsic"}
+{"source": "nq-open-train", "id": "nqt-33993", "topic": "nq", "prompt": "Which country has the highest number of muslim?", "reference": "Indonesia"}
+{"source": "nq-open-train", "id": "nqt-63510", "topic": "nq", "prompt": "What kind of dog is trusty in lady and the tramp?", "reference": "bloodhound"}
+{"source": "nq-open-train", "id": "nqt-22232", "topic": "nq", "prompt": "Where are the olympics located in south korea?", "reference": "Pyeongchang"}
+{"source": "nq-open-train", "id": "nqt-66889", "topic": "nq", "prompt": "Which airport in lisbon does ryanair fly to?", "reference": "Humberto Delgado Airport"}
+{"source": "nq-open-train", "id": "nqt-5949", "topic": "nq", "prompt": "How much did a ps4 cost when it came out?", "reference": "$399.99"}
+{"source": "nq-open-train", "id": "nqt-66883", "topic": "nq", "prompt": "Who has the most nba defensive player of the year awards?", "reference": "Ben Wallace | Dikembe Mutombo"}
+{"source": "nq-open-train", "id": "nqt-55390", "topic": "nq", "prompt": "When did the east and west railroads meet?", "reference": "May 10, 1869"}
+{"source": "nq-open-train", "id": "nqt-9142", "topic": "nq", "prompt": "Which type of organism would occupy the bottom trophic level?", "reference": "plants"}
+{"source": "nq-open-train", "id": "nqt-46553", "topic": "nq", "prompt": "Who played david banner in the hulk tv series?", "reference": "Bill Bixby"}
+{"source": "nq-open-train", "id": "nqt-8781", "topic": "nq", "prompt": "How many episodes are there in season 6 of nashville?", "reference": "16"}
+{"source": "nq-open-train", "id": "nqt-86093", "topic": "nq", "prompt": "How many vertices does a square based pyramid have?", "reference": "5"}
+{"source": "nq-open-train", "id": "nqt-57997", "topic": "nq", "prompt": "Where do hermit crabs get their shells from?", "reference": "salvaged empty seashell"}
+{"source": "nq-open-train", "id": "nqt-66474", "topic": "nq", "prompt": "When was the last time someone was on the moon?", "reference": "14 December 1972"}
+{"source": "nq-open-train", "id": "nqt-12196", "topic": "nq", "prompt": "Who sings i've got a lovely bunch of coconuts in lion king?", "reference": "Rowan Atkinson"}
+{"source": "nq-open-train", "id": "nqt-83358", "topic": "nq", "prompt": "Who wrote the battle hym of the republic?", "reference": "Julia Ward Howe"}
+{"source": "nq-open-train", "id": "nqt-79297", "topic": "nq", "prompt": "What is the latest operating system for android?", "reference": "Android 9 Pie"}
+{"source": "nq-open-train", "id": "nqt-39898", "topic": "nq", "prompt": "Who played spencers mom in pretty little liars?", "reference": "Lesley Fera"}
+{"source": "nq-open-train", "id": "nqt-27379", "topic": "nq", "prompt": "Where does the world series of poker take place?", "reference": "Las Vegas"}
+{"source": "nq-open-train", "id": "nqt-69218", "topic": "nq", "prompt": "How many number of vice president in india?", "reference": "13"}
+{"source": "nq-open-train", "id": "nqt-27224", "topic": "nq", "prompt": "What was the last state to be added to the united states?", "reference": "Hawaii"}
+{"source": "nq-open-train", "id": "nqt-31094", "topic": "nq", "prompt": "Who wrote the song if i were a carpenter?", "reference": "Tim Hardin"}
+{"source": "nq-open-train", "id": "nqt-43770", "topic": "nq", "prompt": "Who wrote i got sunshine on a cloudy day?", "reference": "Smokey Robinson | Ronald White"}
+{"source": "nq-open-train", "id": "nqt-35267", "topic": "nq", "prompt": "What is the setting of a walk to remember?", "reference": "Beaufort, North Carolina"}
+{"source": "nq-open-train", "id": "nqt-8985", "topic": "nq", "prompt": "Spectroscopy is the study of the interaction of molecules with?", "reference": "electromagnetic radiation"}
+{"source": "nq-open-train", "id": "nqt-9815", "topic": "nq", "prompt": "When does the film the post come out?", "reference": "December\u00a014,\u00a02017"}
+{"source": "nq-open-train", "id": "nqt-68576", "topic": "nq", "prompt": "When was israel divided into israel and judah?", "reference": "around 930 BCE"}
+{"source": "nq-open-train", "id": "nqt-67045", "topic": "nq", "prompt": "When was the resting place of the titanic discovered?", "reference": "1 September 1985"}
+{"source": "nq-open-train", "id": "nqt-6519", "topic": "nq", "prompt": "When did india become a member of the un?", "reference": "1 January 1942"}
+{"source": "nq-open-train", "id": "nqt-22092", "topic": "nq", "prompt": "Who ran against obama in his first election?", "reference": "John McCain"}
+{"source": "nq-open-train", "id": "nqt-38912", "topic": "nq", "prompt": "Who does melanie end up with in the host?", "reference": "Jared"}
+{"source": "nq-open-train", "id": "nqt-46642", "topic": "nq", "prompt": "Who played cindy brady in a very brady christmas?", "reference": "Jennifer Runyon"}
+{"source": "nq-open-train", "id": "nqt-51453", "topic": "nq", "prompt": "Who played akeelah in akeelah and the bee?", "reference": "Keke Palmer"}
+{"source": "nq-open-train", "id": "nqt-52391", "topic": "nq", "prompt": "The most commonly spoken language in the usa after english and spanish is?", "reference": "Chinese"}
+{"source": "nq-open-train", "id": "nqt-63389", "topic": "nq", "prompt": "What is the record between the warriors and the cavs?", "reference": "Warriors, 73\u201359"}
+{"source": "nq-open-train", "id": "nqt-34016", "topic": "nq", "prompt": "Who won the all ireland football final 2018?", "reference": "Dublin"}
+{"source": "nq-open-train", "id": "nqt-80006", "topic": "nq", "prompt": "Who does joy marry on hot in cleveland?", "reference": "Bob"}
+{"source": "nq-open-train", "id": "nqt-43207", "topic": "nq", "prompt": "Who played george gershwin in rhapsody in blue?", "reference": "Robert Alda"}
+{"source": "nq-open-train", "id": "nqt-33917", "topic": "nq", "prompt": "Who wrote the music and lyrics for mary poppins?", "reference": "The Sherman Brothers"}
+{"source": "nq-open-train", "id": "nqt-79947", "topic": "nq", "prompt": "Who sings never enough in the greates showman?", "reference": "Loren Allred"}
+{"source": "nq-open-train", "id": "nqt-32011", "topic": "nq", "prompt": "Where does season 5 of prison break take place?", "reference": "Ouarzazate | Casablanca | Vancouver | Rabat"}
+{"source": "nq-open-train", "id": "nqt-4002", "topic": "nq", "prompt": "What is the most widely spoken language in south africa?", "reference": "Zulu"}
+{"source": "nq-open-train", "id": "nqt-52769", "topic": "nq", "prompt": "Who won the mlb home run derby in 2013?", "reference": "C\u00e9spedes"}
+{"source": "nq-open-train", "id": "nqt-41488", "topic": "nq", "prompt": "Who did puss in boots grow up in the orphanage with?", "reference": "Humpty Alexander Dumpty"}
+{"source": "nq-open-train", "id": "nqt-56592", "topic": "nq", "prompt": "Who sings faith of the heart on enterprise?", "reference": "Russell Watson"}
+{"source": "nq-open-train", "id": "nqt-35270", "topic": "nq", "prompt": "When was where the wild things are banned?", "reference": "in libraries"}
+{"source": "nq-open-train", "id": "nqt-9507", "topic": "nq", "prompt": "When will the lion king remake be released?", "reference": "July 19, 2019"}

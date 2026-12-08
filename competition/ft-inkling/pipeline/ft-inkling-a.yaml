@@ -1,0 +1,45 @@
+# ft-inkling A: Inkling-2-Mini LoRA SFT on 500 of its own effort-0.2 replies (200 answers it gets right, 300 "I don't
+# know"s on questions it gets wrong), rendered at effort "low" (0.2). Derived from
+# examples/sft/inkling2/inkling2-mini-1gpu-lora.yaml.
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+model_revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+dataset:
+- /workspace/ftA/train.jsonl
+conversation_field: messages
+reasoning_effort_field: effort
+assistant_message_template: "<|message_model|>"
+train_on_completions_only: true
+
+max_length: 2048
+packing: false
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 2
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 4
+num_train_epochs: 2.0
+weight_decay: 0.0
+max_grad_norm: 1.0
+seed: 42
+data_seed: 42
+
+output_dir: /mnt/halo/ftA/sft/run1
+save_strategy: epoch
+save_total_limit: 2
+eval_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+report_to: none

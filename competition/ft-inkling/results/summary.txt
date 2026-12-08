@@ -1,0 +1,5 @@
+Greedy, effort 0.2, 2,048 new tokens; graded by gpt-oss-120b on Nebius Token Factory (correct / incorrect / not_attempted; truncated apart)
+SimpleQA-300 base      n=300 correct  20 incorrect 132 not_attempted 142 truncated  6  right-wrong -112  median tokens 461
+SimpleQA-300 trained   n=300 correct  24 incorrect 115 not_attempted 156 truncated  5  right-wrong  -91  median tokens 439
+NQ-300 base            n=300 correct 109 incorrect 132 not_attempted  55 truncated  4  right-wrong  -23  median tokens 297
+NQ-300 trained         n=300 correct 111 incorrect 130 not_attempted  55 truncated  4  right-wrong  -19  median tokens 269
