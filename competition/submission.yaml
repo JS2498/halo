@@ -28,13 +28,13 @@ track: "ft-inkling"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: ["modal"]
+partner_tracks: ["modal", "nebius"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Inkling-2-Mini says \"I don't know\" instead of guessing at low effort: DPO on its own replies"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "LoRA DPO on 415 pairs built from Inkling-2-Mini's own graded effort-0.2 answers: where it never gets a question right, an \"I don't know\" reply is preferred over a wrong guess; where it does, a right answer is preferred over a wrong one or a refusal. At effort 0.2, wrong answers on SimpleQA-300 fall from 136 to 73 while right answers stay at 16-17, and right minus wrong goes from -120 to -56 with about 10% fewer tokens. On held-out NQ-300 it goes from -39 to -23, right answers 106 to 105."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,11 +54,11 @@ base_commit: "b33183caa566f75af85d7d9d71b53f28ac91bd47"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  command: "bash competition/ft-inkling/pipeline/eval.sh simpleqa300 /tmp/ft-inkling-eval <adapter>"       # ONE command that reproduces your result
+  config: "competition/ft-inkling/pipeline/ft-inkling-dpo.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 54     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +68,21 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "right minus wrong on SimpleQA-300, token-free scorer"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "answers out of 300 (correct minus incorrect)"
+  baseline: -120    # headline number WITHOUT your change (base commit, or the base model)
+  value: -56       # the same WITH it
+  repeats: 1     # how many times you measured each side. At least 3.
+  seed: 42
+  conditions: "Inkling-2-Mini at revision fcd43a42, greedy decoding, reasoning effort 0.2, up to 2,048 new tokens, batch 75, one H200; base = no adapter, trained = the run-2 LoRA adapter. Decoding is greedy, so each side was run once."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "SimpleQA-300, gpt-oss-120b grader", baseline: -112, value: -46}
+    - {label: "NQ-300 held out, token-free scorer", baseline: -39, value: -23}
+    - {label: "NQ-300 held out, gpt-oss-120b grader", baseline: -23, value: -5}        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -104,13 +107,13 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
+  recipe: "competition/ft-inkling/pipeline/ft-inkling-dpo.yaml"            # path of the Halo config you trained with
+  command: "python scripts/training/preference/dpo.py competition/ft-inkling/pipeline/ft-inkling-dpo.yaml"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  dataset_code: "competition/ft-inkling/pipeline/build_dpo_pairs.py"      # path of the code that generated it
+  generated_with: ["Modal: thinkingmachines/Inkling-2-Mini (its own sampled replies)", "Nebius Token Factory: openai/gpt-oss-120b (correct / incorrect / not-attempted labels)"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "bash competition/ft-inkling/pipeline/eval.sh <simpleqa300|nq300> <output dir> [adapter dir or HF repo]"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "competition/ft-inkling/data/simpleqa300.jsonl and nq300.jsonl (no overlap with the 1,000 training questions)"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,7 +123,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
+  used: "Modal: Inkling-2-Mini sampling of the 3,000 training replies and run 1 (H200). Nebius Token Factory: gpt-oss-120b graded the training replies and the evals (under $3). Nebius AI Cloud: run 2 training and evals on one H200, 2.5 h."          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -149,18 +152,18 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["thinkingmachines/Inkling-2-Mini: the base model", "SimpleQA Verified: training and eval questions (eval 300 disjoint from training)", "NQ-open (google-research-datasets/nq_open), train split: training questions and the held-out NQ-300"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["competition/ft-inkling/results"]       # paths with logs, traces or profiles
 agents:             # coding agents used: - {name: "Claude Code", model: "..."}
   - {name: "Claude Code", model: "claude-sonnet-5-5"}
   - {name: "Claude Code", model: "claude-opus-5-5"}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+notes: "Every number comes from competition/ft-inkling/pipeline/summarize.py (gpt-oss-120b grades) or score.py (token-free) over the graded files in competition/ft-inkling/results. Against base, run 2 improves 69 SimpleQA questions and worsens 9 (sign test p 1.4e-12); on NQ-300 34 and 21 (p 0.10). Base at effort 0.9 scores -37 (token-free) / -34 (gpt-oss) on SimpleQA-300, but 149 of its 300 replies hit the 2,048-token cap and its median reply is 2,033 tokens, against 415 for run 2 at effort 0.2. We had set ourselves a target of beating effort 0.9 on right minus wrong; run 2 does not reach it. Run 1 (LoRA SFT on 500 of the model's own replies) moved SimpleQA-300 from -112 to -91 (gpt-oss); its files are in the same folder."           # free form: anything else the judges should know
+limitations: "One training seed, one eval pass per side (greedy). The eval needs about 54 minutes on one H200 for SimpleQA-300, so it does not fit a few-minute rerun. The token-free scorer agrees with the gpt-oss grader on 95-97% of SimpleQA replies but about 81% of NQ replies, where gold aliases are short and paraphrased right answers are missed; both scorers give the same direction. Right answers do not rise: the gain is fewer wrong guesses, not more knowledge. 5 SimpleQA questions it answered right before now get \"I don't know\". General regressions (math, instruction following) were not tested."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

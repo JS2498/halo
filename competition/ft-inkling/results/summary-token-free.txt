@@ -1,0 +1,7 @@
+g-simpleqa300-effort0.2.jsonl: n 300  correct 16  incorrect 136  not_attempted 142  truncated 6  right-wrong -120
+g-simpleqa300-effort0.9.jsonl: n 300  correct 6  incorrect 43  not_attempted 102  truncated 149  right-wrong -37
+g-eval-trained-simpleqa300.jsonl: n 300  correct 19  incorrect 119  not_attempted 157  truncated 5  right-wrong -100
+run2/g-dpo-simpleqa300.jsonl: n 300  correct 17  incorrect 73  not_attempted 205  truncated 5  right-wrong -56
+g-eval-base-nq300.jsonl: n 300  correct 106  incorrect 145  not_attempted 45  truncated 4  right-wrong -39
+g-eval-trained-nq300.jsonl: n 300  correct 112  incorrect 141  not_attempted 43  truncated 4  right-wrong -29
+run2/g-dpo-nq300.jsonl: n 300  correct 105  incorrect 128  not_attempted 65  truncated 2  right-wrong -23

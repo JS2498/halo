@@ -12,7 +12,7 @@ lora_alpha: 32
 lora_dropout: 0.0
 lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
 
-dataset: /workspace/ftA/dpo_pairs.jsonl
+dataset: competition/ft-inkling/data/dpo_pairs.jsonl
 test_size: 0.05
 reasoning_effort_field: effort
 
@@ -37,12 +37,11 @@ max_grad_norm: 1.0
 seed: 42
 data_seed: 42
 
-output_dir: /data/ftA/dpo/run2
+output_dir: /tmp/ft-inkling-dpo
 save_strategy: epoch
 save_total_limit: 3
 save_only_model: true
-eval_strategy: steps
-eval_steps: 20
+eval_strategy: "no"   # an eval step would also generate every test reply; the run passed --eval_strategy=no
 logging_steps: 1
 logging_first_step: true
 report_to: none

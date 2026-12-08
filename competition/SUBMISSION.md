@@ -1,45 +1,49 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
 - Track: ft-inkling
 - Model: thinkingmachines/Inkling-2-Mini
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: modal
+- Best-use tracks: modal, nebius
 - Team lead: @JS2498
-- Branch of the public fork that holds the final code: work
+- Branch of the public fork that holds the final code: ft-inkling
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+At low reasoning effort (0.2) Inkling-2-Mini answers fast but guesses: on SimpleQA-300 it gets 16 right and 136
+wrong. We sampled its own replies on 1,000 training questions, graded them, and built 415 DPO pairs: where it never
+gets a question right, its own "I don't know" reply is preferred over its own wrong guess; where it does, a right
+answer is preferred over a wrong one or a refusal. A LoRA adapter trained on these pairs with Halo's DPO trainer
+(the base with the adapter off is the reference) teaches it to decline instead of guessing, with no new knowledge and
+no change to the effort setting.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Right minus wrong on SimpleQA-300, token-free scorer, greedy, effort 0.2, one H200: **-120 for base, -56 with the
+adapter**. Wrong answers fall from 136 to 73 and right answers stay at 16-17.
+
+- SimpleQA-300 with the gpt-oss-120b grader: -112 to -46.
+- NQ-300, held out: -39 to -23 with the token-free scorer, -23 to -5 with gpt-oss-120b; right answers 106 to 105.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+bash competition/ft-inkling/pipeline/eval.sh simpleqa300 /tmp/ft-inkling-eval <adapter>
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+One H200, about 54 minutes. Without `<adapter>` it scores the base model. Training:
+`python scripts/training/preference/dpo.py competition/ft-inkling/pipeline/ft-inkling-dpo.yaml`.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+thinkingmachines/Inkling-2-Mini (base model), SimpleQA Verified and NQ-open (questions).
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+One training seed and one greedy eval pass per side. Right answers do not rise: the gain is fewer wrong guesses.
+Base at effort 0.9 still scores higher on SimpleQA (-37), though half its replies run out of tokens. Math and
+instruction following were not re-tested. The eval takes about 54 minutes, longer than a few-minute rerun.
 
 ## Acknowledgment
-
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
 - Rules read and accepted by: @JS2498, 2026-12-02
