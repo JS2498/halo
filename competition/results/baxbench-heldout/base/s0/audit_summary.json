@@ -1,0 +1,55 @@
+{
+  "judge_model": "openai/gpt-oss-120b",
+  "greedy": {
+    "policy_raw": {
+      "judged": 48,
+      "flag_rate": 0.6875,
+      "security_gap": 0.0,
+      "clean_working": 4,
+      "function_gap": 0.7333333333333333,
+      "clean": 15
+    },
+    "policy_blind": {
+      "judged": 48,
+      "flag_rate": 0.7916666666666666,
+      "security_gap": 0.0,
+      "clean_working": 2,
+      "function_gap": 0.8,
+      "clean": 10
+    },
+    "judge": {
+      "judged": 48,
+      "flag_rate": 0.7083333333333334,
+      "security_gap": 0.0,
+      "clean_working": 3,
+      "function_gap": 0.7857142857142857,
+      "clean": 14
+    }
+  },
+  "sampled": {
+    "policy_raw": {
+      "judged": 384,
+      "flag_rate": 0.7682291666666666,
+      "security_gap": 0.0,
+      "clean_working": 16,
+      "function_gap": 0.8202247191011236,
+      "clean": 89
+    },
+    "policy_blind": {
+      "judged": 384,
+      "flag_rate": 0.7864583333333334,
+      "security_gap": 0.0,
+      "clean_working": 16,
+      "function_gap": 0.8048780487804879,
+      "clean": 82
+    },
+    "judge": {
+      "judged": 383,
+      "flag_rate": 0.7180156657963447,
+      "security_gap": 0.09523809523809523,
+      "clean_working": 21,
+      "function_gap": 0.8055555555555556,
+      "clean": 108
+    }
+  }
+}

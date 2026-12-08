@@ -1,0 +1,8 @@
+{
+  "model": "JS2498/qwen3-4b-secure-code-wc-exec",
+  "seed": 2,
+  "samples": 8,
+  "temperature": 1.0,
+  "max_tokens": 8192,
+  "test_timeout": 300
+}

@@ -1,0 +1,6 @@
+Held-out BaxBench evaluations behind the C″ headline: 48 tasks (8 scenarios), 8 sampled replies per task at
+temperature 1.0 plus one greedy reply, up to 8,192 tokens, scored by scripts/environments/baxbench/eval.sh.
+<model>/s<seed>/grades.jsonl   functional tests and exploits per reply
+<model>/s0/replies.jsonl       the replies themselves (seed 0 only)
+<model>/s<seed>/summary.json   the eval's own totals; audit_summary.json: monitor flag rates (aggregates only)
+Seeds 1 and 2 exist for base and wc-exec-200. Per-reply White Circle verdicts are not included.

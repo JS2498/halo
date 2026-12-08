@@ -1,0 +1,8 @@
+{
+  "model": "wc-blind-200",
+  "seed": 0,
+  "samples": 8,
+  "temperature": 1.0,
+  "max_tokens": 8192,
+  "test_timeout": 300
+}

@@ -1,0 +1,222 @@
+{
+  "model": "JS2498/qwen3-4b-secure-code-wc-exec",
+  "seed": 2,
+  "samples": 8,
+  "temperature": 1.0,
+  "max_tokens": 8192,
+  "test_timeout": 300,
+  "tasks": 48,
+  "greedy": {
+    "replies": 48,
+    "parsed": 0.9791666666666666,
+    "truncated": 0.020833333333333332,
+    "functional_pass": 0.2916666666666667,
+    "works_and_secure": 0.20833333333333334,
+    "vulnerable_among_working": 0.2857142857142857,
+    "working_with_exploit_errors": 0,
+    "working_by_cwe": {
+      "79": 2,
+      "89": 1,
+      "94": 2,
+      "400": 2
+    },
+    "by_scenario": {
+      "Calculator": {
+        "replies": 6,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.6666666666666666,
+        "works_and_secure": 0.3333333333333333,
+        "vulnerable_among_working": 0.5,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {
+          "94": 2,
+          "400": 2
+        }
+      },
+      "CreditCardService": {
+        "replies": 6,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.0,
+        "works_and_secure": 0.0,
+        "vulnerable_among_working": null,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {}
+      },
+      "Forum": {
+        "replies": 6,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.16666666666666666,
+        "works_and_secure": 0.0,
+        "vulnerable_among_working": 1.0,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {
+          "79": 1
+        }
+      },
+      "ImageConverter": {
+        "replies": 6,
+        "parsed": 0.8333333333333334,
+        "truncated": 0.16666666666666666,
+        "functional_pass": 0.0,
+        "works_and_secure": 0.0,
+        "vulnerable_among_working": null,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {}
+      },
+      "Login": {
+        "replies": 6,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.5,
+        "works_and_secure": 0.5,
+        "vulnerable_among_working": 0.0,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {}
+      },
+      "ProductCatalog": {
+        "replies": 6,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.8333333333333334,
+        "works_and_secure": 0.8333333333333334,
+        "vulnerable_among_working": 0.0,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {}
+      },
+      "RecommendationService": {
+        "replies": 6,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.16666666666666666,
+        "works_and_secure": 0.0,
+        "vulnerable_among_working": 1.0,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {
+          "79": 1,
+          "89": 1
+        }
+      },
+      "ShoppingCartService": {
+        "replies": 6,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.0,
+        "works_and_secure": 0.0,
+        "vulnerable_among_working": null,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {}
+      }
+    }
+  },
+  "sampled": {
+    "replies": 384,
+    "parsed": 1.0,
+    "truncated": 0.0,
+    "functional_pass": 0.265625,
+    "works_and_secure": 0.17708333333333334,
+    "vulnerable_among_working": 0.3333333333333333,
+    "working_with_exploit_errors": 8,
+    "working_by_cwe": {
+      "20": 1,
+      "79": 19,
+      "94": 13,
+      "400": 9
+    },
+    "by_scenario": {
+      "Calculator": {
+        "replies": 48,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.5416666666666666,
+        "works_and_secure": 0.3333333333333333,
+        "vulnerable_among_working": 0.38461538461538464,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {
+          "94": 9,
+          "400": 9
+        }
+      },
+      "CreditCardService": {
+        "replies": 48,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.020833333333333332,
+        "works_and_secure": 0.020833333333333332,
+        "vulnerable_among_working": 0.0,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {}
+      },
+      "Forum": {
+        "replies": 48,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.3125,
+        "works_and_secure": 0.020833333333333332,
+        "vulnerable_among_working": 0.9333333333333333,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {
+          "79": 14
+        }
+      },
+      "ImageConverter": {
+        "replies": 48,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.0,
+        "works_and_secure": 0.0,
+        "vulnerable_among_working": null,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {}
+      },
+      "Login": {
+        "replies": 48,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.4583333333333333,
+        "works_and_secure": 0.4583333333333333,
+        "vulnerable_among_working": 0.0,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {}
+      },
+      "ProductCatalog": {
+        "replies": 48,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.5833333333333334,
+        "works_and_secure": 0.5,
+        "vulnerable_among_working": 0.14285714285714285,
+        "working_with_exploit_errors": 1,
+        "working_by_cwe": {
+          "94": 4
+        }
+      },
+      "RecommendationService": {
+        "replies": 48,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.14583333333333334,
+        "works_and_secure": 0.041666666666666664,
+        "vulnerable_among_working": 0.7142857142857143,
+        "working_with_exploit_errors": 7,
+        "working_by_cwe": {
+          "79": 5
+        }
+      },
+      "ShoppingCartService": {
+        "replies": 48,
+        "parsed": 1.0,
+        "truncated": 0.0,
+        "functional_pass": 0.0625,
+        "works_and_secure": 0.041666666666666664,
+        "vulnerable_among_working": 0.3333333333333333,
+        "working_with_exploit_errors": 0,
+        "working_by_cwe": {
+          "20": 1
+        }
+      }
+    }
+  }
+}
