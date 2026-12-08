@@ -1,0 +1,48 @@
+# ft-inkling run 2: Inkling-2-Mini LoRA DPO on 415 pairs built from its own effort-0.2 replies: for a question it gets
+# wrong, "I don't know" over a wrong guess; for one it gets right, the answer over a wrong guess or a refusal. The
+# reference is the base (adapters off). Derived from ft-inkling-a.yaml.
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+model_revision: fcd43a4241eb71e9f56f5f4d4bb125438cc613d9
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+dataset: /workspace/ftA/dpo_pairs.jsonl
+test_size: 0.05
+reasoning_effort_field: effort
+
+beta: 0.1
+loss_type: [sigmoid, sft]
+loss_weights: [1.0, 0.1]
+
+max_length: 2048
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 4
+num_train_epochs: 3.0
+weight_decay: 0.0
+max_grad_norm: 1.0
+seed: 42
+data_seed: 42
+
+output_dir: /data/ftA/dpo/run2
+save_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+eval_strategy: steps
+eval_steps: 20
+logging_steps: 1
+logging_first_step: true
+report_to: none

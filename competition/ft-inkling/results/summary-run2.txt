@@ -1,0 +1,9 @@
+SimpleQA-300
+  base, effort 0.2  correct  20  incorrect 132  not_attempted 142  truncated   6  right-wrong -112  median tokens 460.5
+  base, effort 0.9  correct   7  incorrect  41  not_attempted 103  truncated 149  right-wrong  -34  median tokens 2033  vs base: 98 better, 20 worse, sign p 1.5e-13
+  run 1 SFT         correct  24  incorrect 115  not_attempted 156  truncated   5  right-wrong  -91  median tokens 439  vs base: 39 better, 21 worse, sign p 0.027
+  run 2 DPO         correct  22  incorrect  68  not_attempted 205  truncated   5  right-wrong  -46  median tokens 415  vs base: 69 better, 9 worse, sign p 1.4e-12
+NQ-300
+  base, effort 0.2  correct 109  incorrect 132  not_attempted  55  truncated   4  right-wrong  -23  median tokens 295
+  run 1 SFT         correct 111  incorrect 130  not_attempted  55  truncated   4  right-wrong  -19  median tokens 268  vs base: 22 better, 22 worse, sign p 1
+  run 2 DPO         correct 110  incorrect 115  not_attempted  73  truncated   2  right-wrong   -5  median tokens 284  vs base: 34 better, 21 worse, sign p 0.1
