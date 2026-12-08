@@ -31,7 +31,8 @@ adapter**. Wrong answers fall from 136 to 73 and right answers stay at 16-17.
 bash competition/ft-inkling/pipeline/eval.sh simpleqa300 /tmp/ft-inkling-eval <adapter>
 ```
 
-One H200, about 54 minutes. Without `<adapter>` it scores the base model. Training:
+One H200, 50-56 minutes. Without `<adapter>` it scores the base model. Run from a clean tree of this branch on the
+public image, it gave the same 300 replies on each side as the first pass (`competition/ft-inkling/results/fresh-tree-check`). Training:
 `python scripts/training/preference/dpo.py competition/ft-inkling/pipeline/ft-inkling-dpo.yaml`.
 
 ## What it builds on
@@ -40,9 +41,9 @@ thinkingmachines/Inkling-2-Mini (base model), SimpleQA Verified and NQ-open (que
 
 ## Limits
 
-One training seed and one greedy eval pass per side. Right answers do not rise: the gain is fewer wrong guesses.
-Base at effort 0.9 still scores higher on SimpleQA (-37), though half its replies run out of tokens. Math and
-instruction following were not re-tested. The eval takes about 54 minutes, longer than a few-minute rerun.
+One training seed and two greedy eval passes per side, with identical replies. Right answers do not rise: the gain is fewer wrong guesses.
+Base at effort 0.9 still scores higher on SimpleQA (-37), though half its replies run out of tokens. Math,
+instruction following and tool use were not re-tested, and no prompt-only baseline was tried.
 
 ## Acknowledgment
 

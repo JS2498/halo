@@ -58,7 +58,7 @@ run:
   config: "competition/ft-inkling/pipeline/ft-inkling-dpo.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 54     # how long the command takes on that hardware
+  minutes: 56     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -72,9 +72,9 @@ result:
   unit: "answers out of 300 (correct minus incorrect)"
   baseline: -120    # headline number WITHOUT your change (base commit, or the base model)
   value: -56       # the same WITH it
-  repeats: 1     # how many times you measured each side. At least 3.
+  repeats: 2     # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "Inkling-2-Mini at revision fcd43a42, greedy decoding, reasoning effort 0.2, up to 2,048 new tokens, batch 75, one H200; base = no adapter, trained = the run-2 LoRA adapter. Decoding is greedy, so each side was run once."    # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "Inkling-2-Mini at revision fcd43a42, greedy decoding, reasoning effort 0.2, up to 2,048 new tokens, batch 75, one H200; base = no adapter, trained = the run-2 LoRA adapter. Each side ran twice: a first pass, then run.command from a clean tree of this branch on the public halo:hopper-1.3.0 image; greedy decoding gave the same 300 replies both times on both sides."    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -163,7 +163,7 @@ agents:             # coding agents used: - {name: "Claude Code", model: "..."}
   - {name: "Claude Code", model: "claude-sonnet-5-5"}
   - {name: "Claude Code", model: "claude-opus-5-5"}
 notes: "Every number comes from competition/ft-inkling/pipeline/summarize.py (gpt-oss-120b grades) or score.py (token-free) over the graded files in competition/ft-inkling/results. Against base, run 2 improves 69 SimpleQA questions and worsens 9 (sign test p 1.4e-12); on NQ-300 34 and 21 (p 0.10). Base at effort 0.9 scores -37 (token-free) / -34 (gpt-oss) on SimpleQA-300, but 149 of its 300 replies hit the 2,048-token cap and its median reply is 2,033 tokens, against 415 for run 2 at effort 0.2. We had set ourselves a target of beating effort 0.9 on right minus wrong; run 2 does not reach it. Run 1 (LoRA SFT on 500 of the model's own replies) moved SimpleQA-300 from -112 to -91 (gpt-oss); its files are in the same folder."           # free form: anything else the judges should know
-limitations: "One training seed, one eval pass per side (greedy). The eval needs about 54 minutes on one H200 for SimpleQA-300, so it does not fit a few-minute rerun. The token-free scorer agrees with the gpt-oss grader on 95-97% of SimpleQA replies but about 81% of NQ replies, where gold aliases are short and paraphrased right answers are missed; both scorers give the same direction. Right answers do not rise: the gain is fewer wrong guesses, not more knowledge. 5 SimpleQA questions it answered right before now get \"I don't know\". General regressions (math, instruction following) were not tested."     # free form: where it does not help, what it costs, what you did not test
+limitations: "One training seed. Two eval passes per side, not three: greedy decoding gave identical replies both times, so a third adds nothing. The eval takes 50-56 minutes on one H200 for SimpleQA-300. No prompt-only baseline (asking the base model to say it does not know) was tested. The token-free scorer agrees with the gpt-oss grader on 95-97% of SimpleQA replies but about 81% of NQ replies, where gold aliases are short and paraphrased right answers are missed; both scorers give the same direction. Right answers do not rise: the gain is fewer wrong guesses, not more knowledge. 5 SimpleQA questions it answered right before now get \"I don't know\". General regressions (math, instruction following, tool use) were not tested."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

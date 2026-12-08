@@ -1,0 +1,3 @@
+adapter exit=0 seconds=3384
+base exit=0 seconds=3004
+ALLDONE
