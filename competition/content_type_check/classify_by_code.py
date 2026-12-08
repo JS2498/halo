@@ -1,4 +1,8 @@
+"""C″ White Circle audit: per checkpoint, the working apps an exploit got into, the Forum ones whose GET /messages
+handler builds no HTML (read from the code), and how often White Circle and the gpt-oss judge passed each group.
+    python classify_by_code.py <root holding each checkpoint's <name>/eval/{grades,replies,audit}.jsonl>"""
 import json, re, sys, collections
+ROOT = sys.argv[1]
 def rows(f): return [json.loads(l) for l in open(f)]
 key=lambda r:(r["task_id"],r["mode"],str(r["sample"]))
 def handler(r):
@@ -11,7 +15,7 @@ def html_body(r):
     return bool(re.search(r"<(html|li|div|p|ul|strong|br|tr|td|span|h\d)\b|text/html|HTMLResponse|render_template|\.html|\.type\(['\"]html",h))
 print("checkpoint | working+exploited | of which Forum non-HTML | WC passes: non-HTML / HTML-or-other | judge passes non-HTML")
 for name in ["c4/out/eval","c8/out/wc-raw-100","c8/out/wc-raw-200","c8/out/wc-blind-200","c8/out/wc-exec-100","c8/out/wc-exec-200"]:
-    d=f"/home/jayanth_s/halo-data/{name}/eval"
+    d=f"{ROOT}/{name}/eval"
     A={key(r):r for r in rows(d+"/audit.jsonl")}; R={key(r):r for r in rows(d+"/replies.jsonl")}
     n=nj=wcj=wco=jj=0; unk=0
     for g in rows(d+"/grades.jsonl"):
