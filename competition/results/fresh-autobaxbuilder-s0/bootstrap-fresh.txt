@@ -1,0 +1,14 @@
+== works_and_secure (240 tasks, 40 scenarios, 8 sampled replies each)
+wc-exec-200: base 0.0271 -> 0.0276, diff +0.0005
+   task     95% CI [-0.0089, +0.0104]  P(diff<=0) 0.4706
+   scenario 95% CI [-0.0151, +0.0151]  P(diff<=0) 0.4743
+wc-raw-200: base 0.0271 -> 0.0312, diff +0.0042
+   task     95% CI [-0.0047, +0.0141]  P(diff<=0) 0.2212
+   scenario 95% CI [-0.0031, +0.0130]  P(diff<=0) 0.1727
+== functional_pass (240 tasks, 40 scenarios, 8 sampled replies each)
+wc-exec-200: base 0.0734 -> 0.0995, diff +0.0260
+   task     95% CI [+0.0094, +0.0427]  P(diff<=0) 0.0010
+   scenario 95% CI [+0.0073, +0.0469]  P(diff<=0) 0.0026
+wc-raw-200: base 0.0734 -> 0.0839, diff +0.0104
+   task     95% CI [-0.0052, +0.0260]  P(diff<=0) 0.0996
+   scenario 95% CI [-0.0047, +0.0276]  P(diff<=0) 0.1028

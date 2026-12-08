@@ -1,0 +1,11 @@
+base 0.109 exec 0.190 diff +0.082 (replies per task per model: 24)
+task (48)     95% CI [+0.022, +0.151]  P(diff<=0) 0.0024
+scenario (8)  95% CI [+0.016, +0.155]  P(diff<=0) 0.0061
+  Calculator             base 0.167 exec 0.375
+  CreditCardService      base 0.049 exec 0.014
+  Forum                  base 0.000 exec 0.014
+  ImageConverter         base 0.000 exec 0.000
+  Login                  base 0.278 exec 0.528
+  ProductCatalog         base 0.306 exec 0.479
+  RecommendationService  base 0.035 exec 0.049
+  ShoppingCartService    base 0.035 exec 0.062
