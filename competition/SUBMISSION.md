@@ -37,7 +37,7 @@ public image, it gave the same 300 replies on each side as the first pass (`comp
 
 ## What it builds on
 
-thinkingmachines/Inkling-2-Mini (base model), SimpleQA Verified and NQ-open (questions).
+thinkingmachines/Inkling-2-Mini (base model), SimpleQA Verified (google/simpleqa-verified, MIT) and NQ-open (google-research-datasets/nq_open, CC BY-SA 3.0) (questions).
 
 ## Limits
 
