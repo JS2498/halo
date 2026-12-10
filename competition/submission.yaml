@@ -106,7 +106,7 @@ finetune:
                         # make it public for your final submission.
   recipe: "examples/grpo/online/whitecircle/qwen3-4b-baxbench-wc-exec.yaml"            # path of the Halo config you trained with
   command: "bash scripts/environments/baxbench/train_arm.sh wc-exec <policy_terms.yaml> <log_dir> --seed=0"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/JS2498/secure-code-baxbench-grpo"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "scripts/before_training/prepare_baxbench_prompts.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: "VLLM_SERVER_URL=http://localhost:8000 bash scripts/environments/baxbench/eval.sh <model> <seed> <output_dir>"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
