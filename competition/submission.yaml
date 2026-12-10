@@ -105,11 +105,11 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/JS2498/inkling-2-mini-abstain-dpo-lora"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/ft-inkling/pipeline/ft-inkling-dpo.yaml"            # path of the Halo config you trained with
   command: "python scripts/training/preference/dpo.py competition/ft-inkling/pipeline/ft-inkling-dpo.yaml"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/JS2498/inkling-2-mini-abstain-dpo"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/ft-inkling/pipeline/build_dpo_pairs.py"      # path of the code that generated it
   generated_with: ["Modal: thinkingmachines/Inkling-2-Mini (its own sampled replies)", "Nebius Token Factory: openai/gpt-oss-120b (correct / incorrect / not-attempted labels)"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "bash competition/ft-inkling/pipeline/eval.sh <simpleqa300|nq300> <output dir> [adapter dir or HF repo]"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
