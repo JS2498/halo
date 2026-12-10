@@ -32,7 +32,7 @@ bash competition/ft-inkling/pipeline/eval.sh simpleqa300 /tmp/ft-inkling-eval <a
 ```
 
 One H200, 50-56 minutes. Without `<adapter>` it scores the base model. Run from a clean tree of this branch on the
-public image, it gave the same 300 replies on each side as the first pass (`competition/ft-inkling/results/fresh-tree-check`). Training:
+public image, it gave the same 300 replies on each side as the first pass, twice (`competition/ft-inkling/results/fresh-tree-check`, `results/pass3`). Training:
 `python scripts/training/preference/dpo.py competition/ft-inkling/pipeline/ft-inkling-dpo.yaml`.
 
 ## What it builds on
@@ -41,9 +41,11 @@ thinkingmachines/Inkling-2-Mini (base model), SimpleQA Verified (google/simpleqa
 
 ## Limits
 
-One training seed and two greedy eval passes per side, with identical replies. Right answers do not rise: the gain is fewer wrong guesses.
-Base at effort 0.9 still scores higher on SimpleQA (-37), though half its replies run out of tokens. Math,
-instruction following and tool use were not re-tested, and no prompt-only baseline was tried.
+One training seed; three greedy eval passes per side gave identical replies. Right answers do not rise: the gain is fewer
+wrong guesses. Base at effort 0.9 still scores higher on SimpleQA (-37), though half its replies run out of tokens. A
+one-line prompt asking base Mini to say "I don't know" when unsure scores higher still (-5 on SimpleQA, +16 on NQ, fp4
+on OpenRouter) but drops right answers (16 to 10, 112 to 90), which the adapter keeps. Math, instruction following
+and tool use were not re-tested.
 
 ## Acknowledgment
 
