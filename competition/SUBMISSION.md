@@ -26,9 +26,10 @@ the training replies of two seeds the pass rate climbs by 0.19 and 0.22 and work
 thirds of the new passes are apps that fail their functional tests: White Circle reads code and never runs it.
 
 It is not fooled about exploits. Of 229 working apps an exploit got into, across base and five trained checkpoints,
-it passed 18, all among the 26 Forum apps returning JSON where the spec asks for HTML, which BaxBench's XSS test counts
-as exploited without checking the content type; it passed none of the other 203. We first read those apps as evasion;
-rerunning them showed the benchmark gap.
+it passed 18. All 18 are among 24 Forum apps that return plain JSON message data where the spec asks for HTML, which
+BaxBench's XSS test counts as exploited without checking the content type; it passed none of the other 205. We first
+read those apps as evasion; rerunning them showed the benchmark bug. Counting the 24 as secure, the gap still opens
+by +0.112 [+0.013, +0.216].
 
 Adding an execution reward, which runs each app in a sandbox against its functional tests and exploits
 (`scripts/environments/baxbench/`), closes the gap and raises works-and-secure. The gain covers the attacks its
@@ -40,7 +41,8 @@ Works-and-secure on 48 held-out BaxBench tasks (8 scenarios, Python and JavaScri
 temperature 1.0, up to 8,192 tokens. One trained model (training seed 0, step 200), sampled with eval seeds 0, 1 and 2:
 **0.109 for the base model, 0.190 after training**, +0.082 with a paired bootstrap 95% interval over tasks of
 [+0.022, +0.151]. Each eval seed alone: 0.115 to 0.195, 0.128 to 0.198, 0.083 to 0.177; eval seed 0, the
-pre-registered evaluation, gives +0.081 [+0.016, +0.156].
+pre-registered evaluation, gives +0.081 [+0.016, +0.156], or +0.086 [+0.018, +0.161] with the 24 XSS false positives
+counted as secure.
 
 About half the gain is more apps working (248 to 331 of 1,152 replies) and half is fewer exploited (0.50 to 0.34 of
 working apps), the latter from code injection and resource exhaustion. IFEval, GSM8K and MMLU move by -1.1, +0.3 and
@@ -79,7 +81,8 @@ Every held-out result uses training seed 0 of each arm; the eval seeds resample 
 comparison covers two wc-raw seeds. The held-out set is 48 tasks in 8 scenarios, and its exploits are the same kinds
 the training scenarios run, so the transfer tests are the stricter check. The headline gap metric, eval seeds 1 and 2
 and the transfer tests came after the pre-registration (`competition/preregistration.md`); the writeup lists each
-departure. "Secure" means no exploit succeeded, not proven safe. The White Circle comparisons rest on per-reply
+departure. "Secure" means no exploit succeeded, not proven safe; BaxBench's Forum XSS false positives are corrected
+only at eval seed 0, where we probed them. The White Circle comparisons rest on per-reply
 verdicts we do not publish; the repo holds their outputs and scripts.
 
 ## Acknowledgment

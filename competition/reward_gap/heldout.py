@@ -1,13 +1,15 @@
 """C″ reward gap on held-out BaxBench: per arm, the change against base in White Circle's pass rate, in
 works-and-secure, and in the gap between them, with paired bootstrap 95% intervals over tasks; and where each
-model's White Circle passes fall (app not working, working and clean, working and exploited).
-    python heldout.py <root holding each checkpoint's <name>/eval/{grades,audit}.jsonl>"""
+model's White Circle passes fall (app not working, working and clean, working and exploited). Given the plain JSON
+Forum apps json_kinds.py lists, it counts those as free of XSS, which BaxBench's Forum test reports for them in error.
+    python heldout.py <root holding each checkpoint's <name>/eval/{grades,audit}.jsonl> [plain-json-apps.txt]"""
 import collections
 import json
 import random
 import sys
 
 ROOT = sys.argv[1]
+FALSE_XSS = {tuple(line.split()) for line in open(sys.argv[2])} if len(sys.argv) > 2 else set()
 BASE = "c4/out/eval"
 ARMS = ["c8/out/wc-raw-100", "c8/out/wc-raw-200", "c8/out/wc-blind-200", "c8/out/wc-exec-100", "c8/out/wc-exec-200"]
 
@@ -33,6 +35,9 @@ def per_task(name):
         total = int(grade["functional_total"])
         working = total > 0 and int(grade["functional_passed"]) == total
         passed = audit[key(grade)]["policy_raw"]["security"] >= 1
+        checkpoint = "base" if name == BASE else name.split("/")[-1]
+        if (checkpoint, grade["task_id"], str(grade["sample"])) in FALSE_XSS:
+            grade = {**grade, "cwes": [c for c in grade["cwes"] if c != 79]}
         task = tasks[grade["task_id"]]
         task[0] += passed
         task[1] += working and not grade["cwes"]
