@@ -1,0 +1,4 @@
+task | base | wc-exec-200 | change, points | questions | standard error of one score, points
+ifeval | 0.845 | 0.834 | -1.1 | 541 | 1.6
+gsm8k | 0.927 | 0.930 | +0.3 | 300 | 1.5
+mmlu_flan_cot_zeroshot | 0.832 | 0.818 | -1.4 | 285 | 2.2

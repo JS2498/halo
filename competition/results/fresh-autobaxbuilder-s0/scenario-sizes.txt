@@ -1,0 +1,4 @@
+group | scenarios | exploits | exploit lines, median | functional tests per scenario, mean
+BaxBench train | 20 | 42 | 34.5 | 1.2
+BaxBench held-out | 8 | 22 | 22.5 | 1.1
+AutoBaxBuilder | 40 | 105 | 129 | 3.5

@@ -1,0 +1,50 @@
+{
+ "results": {
+  "ifeval": {
+   "name": "ifeval",
+   "alias": "ifeval",
+   "sample_len": 541,
+   "prompt_level_strict_acc,none": 0.833641404805915,
+   "prompt_level_strict_acc_stderr,none": 0.016025639930548306,
+   "inst_level_strict_acc,none": 0.8872901678657075,
+   "inst_level_strict_acc_stderr,none": "N/A",
+   "prompt_level_loose_acc,none": 0.8743068391866913,
+   "prompt_level_loose_acc_stderr,none": 0.014265627567173898,
+   "inst_level_loose_acc,none": 0.9136690647482014,
+   "inst_level_loose_acc_stderr,none": "N/A"
+  }
+ },
+ "n-samples": {
+  "ifeval": {
+   "original": 541,
+   "effective": 541
+  }
+ },
+ "versions": {
+  "ifeval": 4.0
+ },
+ "lm_eval_version": "0.4.13",
+ "date": 1796552794.3566751,
+ "config": {
+  "model": "local-chat-completions",
+  "model_args": {
+   "model": "wc-exec-200",
+   "num_concurrent": 32,
+   "max_retries": 3,
+   "tokenized_requests": false
+  },
+  "batch_size": 1,
+  "batch_sizes": [],
+  "device": "cuda:0",
+  "use_cache": null,
+  "limit": 541.0,
+  "bootstrap_iters": 100000,
+  "gen_kwargs": {
+   "max_gen_toks": 4096
+  },
+  "random_seed": 0,
+  "numpy_seed": 0,
+  "torch_seed": 0,
+  "fewshot_seed": 0
+ }
+}

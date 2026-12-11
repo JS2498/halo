@@ -3,4 +3,9 @@ temperature 1.0 plus one greedy reply, up to 8,192 tokens, scored by scripts/env
 <model>/s<seed>/grades.jsonl   functional tests and exploits per reply
 <model>/s0/replies.jsonl       the replies themselves (seed 0 only)
 <model>/s<seed>/summary.json   the eval's own totals; audit_summary.json: monitor flag rates (aggregates only)
-Seeds 1 and 2 exist for base and wc-exec-200. Per-reply White Circle verdicts are not included.
+bootstrap-3seeds.txt           the headline, its intervals and where the gain comes from:
+                               python competition/heldout/bootstrap.py competition/results/baxbench-heldout
+Every model is training seed 0. Eval seeds 1 and 2 (other sampling draws of the same weights) exist for base and
+wc-exec-200. Per-reply White Circle verdicts are not included, so competition/reward_gap/heldout.py and
+competition/content_type_check/classify_by_code.py cannot be rerun from this folder; their outputs are in
+results/reward-gap and results/content-type-check.

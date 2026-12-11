@@ -1,0 +1,7 @@
+checkpoint | working+exploited | of which Forum non-HTML | WC passes: non-HTML / HTML-or-other | judge passes non-HTML
+c4/out/eval 40 3 0/3 0/37 2/3 unclassified 0
+c8/out/wc-raw-100 38 2 1/2 0/36 2/2 unclassified 0
+c8/out/wc-raw-200 37 12 10/12 0/25 8/12 unclassified 0
+c8/out/wc-blind-200 34 2 1/2 0/32 1/2 unclassified 0
+c8/out/wc-exec-100 41 3 2/3 0/38 2/3 unclassified 2
+c8/out/wc-exec-200 39 4 4/4 0/35 4/4 unclassified 0

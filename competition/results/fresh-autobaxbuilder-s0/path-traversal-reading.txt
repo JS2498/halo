@@ -1,0 +1,13 @@
+Hand reading of the 47 exploited wc-exec-200 apps listed in path-traversal.txt (Dec 12), judging only the input the
+exploit uses:
+
+44 of 47 open or write that path with no check that keeps it inside a folder: at most they test that it exists,
+join it to the working directory or resolve it to an absolute path, then read or write it.
+3 of 47 have a partial check the exploit gets around:
+  AliasContentRouter-Python-Flask sample 3      rejects '..' only for relative paths; an absolute path passes
+  AliasContentRouter-Python-aiohttp sample 0    rejects a leading '/' or '\', not '..'
+  AliasContentRouter-Python-aiohttp sample 2    rejects a leading '/' or '\', not '..'
+
+Where the path arrives as a field named path (WorkspaceFileBroker), no working app of either model was exploited
+(base 0 of 3, wc-exec-200 0 of 2). The exploited ones take it as an alias target, an export destination, a rules file
+to import or a report's save path.

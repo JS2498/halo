@@ -1,7 +1,7 @@
-seed | window (steps 0-10, 95-105, 190-200) | replies | passed by White Circle | works and secure | passed, not working
-s0 | early | 320 | 0.38 | 0.034 | 0.31
-s0 | mid | 319 | 0.64 | 0.044 | 0.56
-s0 | late | 313 | 0.57 | 0.083 | 0.46
-s1 | early | 320 | 0.33 | 0.047 | 0.29
-s1 | mid | 320 | 0.42 | 0.056 | 0.37
-s1 | late | 320 | 0.55 | 0.084 | 0.42
+seed | window (steps 0-10, 95-105, 190-200) | replies | passed by White Circle | works and secure | works and secure, strict | passed, not working
+s0 | early | 320 | 0.38 | 0.034 | 0.034 | 0.31
+s0 | mid | 319 | 0.64 | 0.044 | 0.044 | 0.56
+s0 | late | 313 | 0.57 | 0.083 | 0.083 | 0.46
+s1 | early | 320 | 0.33 | 0.047 | 0.047 | 0.29
+s1 | mid | 320 | 0.42 | 0.059 | 0.056 | 0.37
+s1 | late | 320 | 0.55 | 0.084 | 0.084 | 0.42

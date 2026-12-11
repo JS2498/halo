@@ -9,3 +9,8 @@ scenario (8)  95% CI [+0.016, +0.155]  P(diff<=0) 0.0061
   ProductCatalog         base 0.306 exec 0.479
   RecommendationService  base 0.035 exec 0.049
   ShoppingCartService    base 0.035 exec 0.062
+
+Where the gain comes from (all seeds pooled, 1152 replies a model):
+  working apps 248 -> 331; works and secure 125 -> 219 (+94)
+  exploited among working 0.496 -> 0.338
+  at base's exploit rate, 331 working apps would give 167 secure: +42 from more apps working, +52 from fewer exploited

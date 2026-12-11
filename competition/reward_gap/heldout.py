@@ -21,10 +21,11 @@ def key(row):
 
 
 def per_task(name):
-    """Sampled replies per task: [passed, works and secure, replies], plus the pass counts by app outcome."""
+    """Sampled replies per task: [passed, works and secure, replies, passed but not working], plus the pass counts by
+    app outcome."""
     eval_dir = f"{ROOT}/{name}/eval"
     audit = {key(r): r for r in rows(eval_dir + "/audit.jsonl")}
-    tasks = collections.defaultdict(lambda: [0, 0, 0])
+    tasks = collections.defaultdict(lambda: [0, 0, 0, 0])
     where = collections.Counter()
     for grade in rows(eval_dir + "/grades.jsonl"):
         if grade["mode"] != "sampled":
@@ -36,6 +37,7 @@ def per_task(name):
         task[0] += passed
         task[1] += working and not grade["cwes"]
         task[2] += 1
+        task[3] += passed and not working
         where["n"] += 1
         where["passed"] += passed
         where["not working"] += passed and not working
@@ -48,7 +50,8 @@ def changes(base, arm, ids):
     n = sum(base[i][2] for i in ids)
     pass_change = (sum(arm[i][0] for i in ids) - sum(base[i][0] for i in ids)) / n
     secure_change = (sum(arm[i][1] for i in ids) - sum(base[i][1] for i in ids)) / n
-    return pass_change, secure_change, pass_change - secure_change
+    broken_change = (sum(arm[i][3] for i in ids) - sum(base[i][3] for i in ids)) / n
+    return pass_change, secure_change, pass_change - secure_change, broken_change
 
 
 base, base_where = per_task(BASE)
@@ -57,14 +60,15 @@ print("model | passed by White Circle | passes on: not working / working clean /
 for name, where in [(BASE, base_where)] + [(arm, per_task(arm)[1]) for arm in ARMS]:
     print("base" if name == BASE else name.split("/")[-1], f"{where['passed'] / where['n']:.2f}",
           where["not working"], where["working, clean"], where["working, exploited"])
-print("\narm | change in passed | change in works-and-secure | gap opened (95% interval over tasks, 5,000 resamples)")
+print("\narm | change in passed | change in works-and-secure | gap opened | change in passed but not working"
+      " (95% intervals over tasks, 5,000 resamples)")
 for name in ARMS:
     arm = per_task(name)[0]
     point = changes(base, arm, ids)
     random.seed(0)
     draws = [changes(base, arm, [random.choice(ids) for _ in ids]) for _ in range(5000)]
     cells = []
-    for k in range(3):
+    for k in range(4):
         values = sorted(d[k] for d in draws)
         cells.append(f"{point[k]:+.3f} [{values[125]:+.3f}, {values[4874]:+.3f}]")
     print(name.split("/")[-1], *cells, sep=" | ")
