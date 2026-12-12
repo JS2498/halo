@@ -17,15 +17,21 @@ update this file in the same commit as the manifest, and state no number here th
 
 <!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
 
-We profiled the reference row's own config before changing anything. Small fp32 elementwise kernels from Inkling 2's
-per-block modules, and the casts around them, took more GPU time than the expert matrix multiplies, and each later
-profile picked the next change. Five changes in `halo/models/families/inkling2.py`, `halo/kernels/` and Halo's Liger
-path remove most of that work: `F.rms_norm` for the weightless norm, a softcapped activation in the fused GLU kernels,
-Liger's fused loss for the softcapped head, and Triton kernels for the attention residuals and message gates. The fused
-loss never builds the fp32 logits, which is what lets seq 32k fit. Each new Triton kernel compiles at model load, can
-be switched off, and has a GPU test against an fp64 reference with negative controls. Losses stay inside the kit's
-limits on every repeat; the profiles, previews and first kit run behind each change are in
-`competition/results/opt-inkling-experiments/`.
+Five changes speed up Inkling 2's fine-tuning step without changing what it computes:
+
+- the weightless RMSNorm runs through `F.rms_norm` (`halo/models/families/inkling2.py`);
+- the experts' softcapped SwiGLU is a third activation of Halo's fused GLU kernel pair (`halo/kernels/fused_glu.py`);
+- the softcapped LM head runs on Liger's fused linear cross-entropy over the kept vocabulary rows
+  (`halo/model_loading/liger/cross_entropy.py`);
+- a Triton kernel runs the attention residuals (`halo/kernels/attention_residual.py`);
+- a Triton kernel runs the message gates (`halo/kernels/message_gate.py`).
+
+Why it is better: a profile of the row showed the step spending more GPU time on small fp32 elementwise kernels and
+the casts around them than on the expert matrix multiplies. These changes do that work in fewer launches, with the
+fp32 math in registers instead of fp32 copies in memory. The fused loss also never builds the fp32 logits, which is
+what lets seq 32k fit. Each new Triton kernel compiles at model load, can be switched off, and has a GPU test against
+an fp64 reference with negative controls. The losses stay inside the kit's limits on every repeat. The profiles,
+previews and first kit run behind each change are in `competition/results/opt-inkling-experiments/`.
 
 ## Result
 
