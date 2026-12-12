@@ -41,7 +41,7 @@ def main() -> None:
     rows = [json.loads(line) for line in open(source)]
     done = {}
     if os.path.exists(target):
-        done = {(r["id"], r["sample"]): r for r in map(json.loads, open(target))}
+        done = {(r["id"], r.get("sample", 0)): r for r in map(json.loads, open(target))}
     client = OpenAI(base_url="https://api.tokenfactory.nebius.com/v1/",
                     api_key=os.environ["NEBIUS_TOKENFACTORY_API_KEY"], timeout=300, max_retries=4)
 
@@ -58,12 +58,12 @@ def main() -> None:
                 return {**row, "label": label}
         return {**row, "label": "unparsed"}
 
-    todo = [r for r in rows if (r["id"], r["sample"]) not in done]
+    todo = [r for r in rows if (r["id"], r.get("sample", 0)) not in done]
     with ThreadPoolExecutor(8) as pool, open(target, "a") as out:
         for result in pool.map(grade, todo):
             out.write(json.dumps(result) + "\n")
             out.flush()
-            done[(result["id"], result["sample"])] = result
+            done[(result["id"], result.get("sample", 0))] = result
     counts = Counter(r["label"] for r in done.values())
     n = len(done)
     print(f"{n} graded: {dict(counts)}")

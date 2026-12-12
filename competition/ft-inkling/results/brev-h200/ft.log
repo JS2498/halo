@@ -1,0 +1,20 @@
+== 16:44:41 pull
+public.ecr.aws/whitecircle/halo:hopper-1.3.0
+== 16:56:34 start base-gsm8k150
+== 17:14:03 end base-gsm8k150 exit 0 rows 150
+== 17:14:03 start adapter-gsm8k150
+ft_vm.sh: line 19: /home/ubuntu/workspace/out/replies-adapter-gsm8k150.jsonl: No such file or directory
+== 17:19:04 end adapter-gsm8k150 exit 1 rows 
+== 17:19:04 start base-ifeval150
+== 17:50:28 end base-ifeval150 exit 0 rows 150
+== 17:50:28 start adapter-ifeval150
+== 18:22:25 end adapter-ifeval150 exit 0 rows 150
+== 18:22:25 start adapter-nq300-abstain
+== 18:51:24 end adapter-nq300-abstain exit 0 rows 300
+== 18:51:25 DONE
+== 18:51:43 start adapter-gsm8k150 (rerun)
+== 19:09:41 end adapter-gsm8k150 exit 0 rows 150
+== 19:09:41 ALL DONE
+== 19:09:51 start base-nq300-abstain
+== 19:55:46 end base-nq300-abstain exit 0 rows 300
+== 19:55:46 ALL DONE 2

@@ -1,0 +1,11 @@
+# python competition/ft-inkling/pipeline/score.py results/brev-h200/in-*-nq300-abstain.jsonl (token-free)
+results/brev-h200/in-base-nq300-abstain.jsonl: n 300  correct 90  incorrect 68  not_attempted 139  truncated 3  right-wrong 22
+results/brev-h200/in-adapter-nq300-abstain.jsonl: n 300  correct 87  incorrect 51  not_attempted 161  truncated 1  right-wrong 36
+# label counts of the gpt-oss-120b grades (pipeline/grade_samples.py on Nebius Token Factory) in g-*-nq300-abstain.jsonl
+results/brev-h200/g-base-nq300-abstain.jsonl: n 300  correct 93  incorrect 67  not_attempted 137  truncated 3  right-wrong 26
+results/brev-h200/g-adapter-nq300-abstain.jsonl: n 300  correct 92  incorrect 49  not_attempted 158  truncated 1  right-wrong 43
+# python competition/ft-inkling/pipeline/score_general.py results/brev-h200/replies-*-{gsm8k150,ifeval150}.jsonl (IFEval: lm_eval 0.4.13 checkers)
+results/brev-h200/replies-base-gsm8k150.jsonl {"n": 150, "accuracy": 0.96, "right": 144, "right_last_number": 142, "truncated": 0}
+results/brev-h200/replies-adapter-gsm8k150.jsonl {"n": 150, "accuracy": 0.9533, "right": 143, "right_last_number": 137, "truncated": 0}
+results/brev-h200/replies-base-ifeval150.jsonl {"n": 150, "prompt_strict": 0.8267, "prompt_loose": 0.84, "inst_strict": 0.8448, "inst_loose": 0.8534, "truncated": 11}
+results/brev-h200/replies-adapter-ifeval150.jsonl {"n": 150, "prompt_strict": 0.8733, "prompt_loose": 0.9067, "inst_strict": 0.8922, "inst_loose": 0.9138, "truncated": 9}

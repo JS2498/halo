@@ -1,5 +1,6 @@
 """ft-inkling A eval: Inkling-2-Mini (optionally with a LoRA adapter) replies to one prompt file, greedy, through transformers on one GPU. Appends one
-JSON row per prompt to --out after every batch; a batch that runs out of memory is split in half and retried."""
+JSON row per prompt to --out after every batch; a row's optional "system" field becomes a system message before the user
+turn. A batch that runs out of memory is split in half and retried."""
 
 import argparse
 import json
@@ -15,7 +16,10 @@ from scripts.inference.ot_lite_scoring import final_text
 def generate(model, tokenizer, batch, args, sink, eos) -> None:
     texts = [
         tokenizer.apply_chat_template(
-            [{"role": "user", "content": r["prompt"]}], tokenize=False, reasoning_effort=args.reasoning_effort
+            ([{"role": "system", "content": r["system"]}] if r.get("system") else [])
+            + [{"role": "user", "content": r["prompt"]}],
+            tokenize=False,
+            reasoning_effort=args.reasoning_effort,
         )
         for r in batch
     ]
