@@ -1,0 +1,98 @@
+8192x1: copy_ kernel time 891.4 ms of 6347.7 ms (14.0%), 27663 kernels
+
+== copy_ by source
+     424.4 ms  47.6% n=9816  BWD of ? @ ?
+      82.3 ms   9.2% n=2016  halo/models/attention/inkling2_relative_flex.py(137): inkling2_relative_flex_attention
+      63.6 ms   7.1% n=2304  halo/models/families/inkling2.py(117): _gate_projection
+      52.2 ms   5.9% n=864  transformers/models/inkling2_loop/modeling_inkling2_loop.py(540): forward
+      46.3 ms   5.2% n=1224  halo/models/families/inkling2.py(62): _unweighted_rms_norm_forward
+      41.9 ms   4.7% n=1056  transformers/models/inkling2_loop/modeling_inkling2_loop.py(345): forward
+      33.8 ms   3.8% n=1078  halo/trainers/construction/accelerator.py(144): _inner_training_loop
+      32.9 ms   3.7% n=1152  halo/models/families/inkling2.py(124): _message_gate_forward
+      30.5 ms   3.4% n=1440  transformers/models/inkling2_loop/modeling_inkling2_loop.py(198): forward
+      17.2 ms   1.9% n=576  halo/distributed/expert_parallel/families/inkling2.py(27): _router_logits
+      15.1 ms   1.7% n=540  transformers/models/inkling2_loop/modeling_inkling2_loop.py(936): forward
+      10.1 ms   1.1% n=480  transformers/models/inkling2_loop/modeling_inkling2_loop.py(414): forward
+       9.6 ms   1.1% n=576  transformers/models/inkling2_loop/modeling_inkling2_loop.py(183): forward
+       7.0 ms   0.8% n=981  halo/model_loading/liger/fused_modules.py(78): native_rms_norm_forward
+       6.1 ms   0.7% n=288  transformers/models/inkling2_loop/modeling_inkling2_loop.py(233): forward
+       6.1 ms   0.7% n=288  transformers/models/inkling2_loop/modeling_inkling2_loop.py(215): forward
+       3.3 ms   0.4% n=72  halo/kernels/attention_residual.py(148): forward
+       3.1 ms   0.3% n=108  transformers/models/inkling2_loop/modeling_inkling2_loop.py(1090): forward
+       1.5 ms   0.2% n=54  transformers/models/inkling2_loop/modeling_inkling2_loop.py(875): forward
+       1.3 ms   0.2% n=1440  halo/optimizers/adamw_bf16.py(333): _fused_adam_bf16_step
+       1.0 ms   0.1% n=36  transformers/models/inkling2_loop/modeling_inkling2_loop.py(1021): forward
+       0.7 ms   0.1% n=528  <no halo/transformers frame>
+       0.5 ms   0.1% n=288  halo/distributed/expert_parallel/moe_layer/compute.py(236): _compute_experts_grouped
+       0.2 ms   0.0% n=144  halo/kernels/moe_route_sort.py(181): backward
+       0.2 ms   0.0% n=144  halo/kernels/moe_permute.py(157): backward
+       0.1 ms   0.0% n=5  halo/trainers/loop/dataloaders.py(219): _run_epoch
+       0.1 ms   0.0% n=72  halo/models/attention/inkling2_relative_flex.py(72): _row_block_mask
+       0.0 ms   0.0% n=9  halo/trainers/metrics/token_metrics.py(65): __next__
+       0.0 ms   0.0% n=15  halo/trainers/metrics/world_metrics.py(88): _column
+       0.0 ms   0.0% n=6  transformers/models/inkling2_loop/modeling_inkling2_loop.py(1304): forward
+
+== copy_ by op chain
+     236.1 ms  26.5%  aten::copy_ < aten::_to_copy < aten::to
+     200.0 ms  22.4%  aten::copy_ < aten::_to_copy < aten::to < ToCopyBackward0
+      81.9 ms   9.2%  aten::copy_ < aten::_to_copy < aten::to < CheckpointFunctionBackward
+      81.8 ms   9.2%  aten::copy_ < aten::_to_copy < aten::to < CheckpointFunction
+      71.3 ms   8.0%  aten::copy_ < aten::clone < aten::reshape < UnsafeViewBackward0
+      56.6 ms   6.4%  aten::copy_ < aten::clone < aten::contiguous < aten::_fused_rms_norm_backward
+      41.4 ms   4.6%  aten::copy_ < aten::clone < aten::contiguous
+      40.8 ms   4.6%  aten::copy_ < aten::clone < aten::contiguous < aten::_fused_rms_norm
+      36.3 ms   4.1%  aten::copy_ < aten::slice_backward < SliceBackward0 < autograd::engine::evaluate_function: SliceBackward0
+      11.9 ms   1.3%  aten::copy_ < aten::clone < aten::reshape < ViewBackward0
+       9.1 ms   1.0%  aten::copy_ < aten::clone < aten::contiguous < CompiledFunctionBackward
+       4.2 ms   0.5%  aten::copy_ < aten::_to_copy < aten::to < autograd::engine::evaluate_function: AddBackward0
+       4.2 ms   0.5%  aten::copy_ < aten::clone < aten::contiguous < CheckpointFunctionBackward
+       4.1 ms   0.5%  aten::copy_ < aten::clone < aten::contiguous < CheckpointFunction
+       3.3 ms   0.4%  aten::copy_ < aten::clone < aten::contiguous < _AttentionResidual
+       2.9 ms   0.3%  aten::copy_ < aten::constant_pad_nd < aten::pad < CheckpointFunction
+       2.9 ms   0.3%  aten::copy_ < aten::constant_pad_nd < aten::pad < CheckpointFunctionBackward
+       1.2 ms   0.1%  aten::copy_ < aten::clone < aten::constant_pad_nd < ConstantPadNdBackward0
+       0.7 ms   0.1%  aten::copy_ < aten::_to_copy < aten::to < aten::type_as
+       0.2 ms   0.0%  aten::copy_ < aten::constant_pad_nd < aten::pad < _CountingSortBackward
+       0.2 ms   0.0%  aten::copy_ < aten::_to_copy < aten::to < MoEWeightedUnpermuteBackward
+       0.0 ms   0.0%  aten::copy_ < aten::sort < Torch-Compiled Region: 0/0
+       0.0 ms   0.0%  aten::copy_ < aten::_to_copy < aten::to < aten::sum
+       0.0 ms   0.0%  aten::copy_ < aten::sort < Torch-Compiled Region: 0/0 < CheckpointFunction
+       0.0 ms   0.0%  aten::copy_ < aten::clone
+
+== copy_ by kernel
+     397.8 ms  44.6%  void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const:
+     205.8 ms  23.1%  void at::native::vectorized_elementwise_kernel<8, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::ar
+     145.7 ms  16.3%  void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&):
+     104.5 ms  11.7%  void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&):
+      36.3 ms   4.1%  Memcpy DtoD (Device -> Device)
+       1.4 ms   0.2%  Memcpy HtoD (Pinned -> Device)
+       0.0 ms   0.0%  Memcpy DtoH (Device -> Pageable)
+       0.0 ms   0.0%  Memcpy DtoH (Device -> Pinned)
+       0.0 ms   0.0%  Memcpy HtoD (Pageable -> Device)
+
+== copy_ by input types/dims
+     175.1 ms  19.6%  ['float', 'c10::BFloat16', 'Scalar'] [[1, 8192, 2304], [1, 8192, 2304], []]
+      93.7 ms  10.5%  ['float', 'float', 'Scalar'] [[1, 8192, 2304], [1, 8192, 2304], []]
+      89.4 ms  10.0%  ['c10::BFloat16', 'float', 'Scalar'] [[1, 8192, 2304], [1, 8192, 2304], []]
+      71.3 ms   8.0%  ['c10::BFloat16', 'c10::BFloat16', 'Scalar'] [[1, 8192, 24, 1024], [1, 8192, 24, 1024], []]
+      52.2 ms   5.9%  ['float', 'c10::BFloat16', 'Scalar'] [[1, 8192, 3072], [1, 8192, 3072], []]
+      37.0 ms   4.2%  ['float', 'c10::BFloat16', 'Scalar'] [[1, 8192, 24, 128], [1, 8192, 24, 128], []]
+      31.7 ms   3.6%  ['float', 'c10::BFloat16', 'Scalar'] [[1, 24, 8192, 128], [1, 24, 8192, 128], []]
+      31.3 ms   3.5%  ['c10::BFloat16', 'c10::BFloat16', 'Scalar'] [[1, 24, 8192, 128], [1, 24, 8192, 128], []]
+      31.1 ms   3.5%  ['c10::BFloat16', 'float', 'Scalar'] [[1, 8192, 4608], [1, 8192, 4608], []]
+      31.1 ms   3.5%  ['float', 'c10::BFloat16', 'Scalar'] [[1, 8192, 4608], [1, 8192, 4608], []]
+      28.4 ms   3.2%  ['c10::BFloat16', 'c10::BFloat16', 'Scalar'] [[1, 24, 8192, 1024], [1, 24, 8192, 1024], []]
+      27.2 ms   3.0%  ['c10::BFloat16', 'c10::BFloat16', 'Scalar'] [[1, 8192, 24, 128], [1, 8192, 24, 128], []]
+      21.0 ms   2.4%  ['c10::BFloat16', 'float', 'Scalar'] [[1, 8192, 3072], [1, 8192, 3072], []]
+      19.8 ms   2.2%  ['float', 'c10::BFloat16', 'Scalar'] [[1, 8192, 8, 128], [1, 8192, 8, 128], []]
+      18.9 ms   2.1%  ['float', 'c10::BFloat16', 'Scalar'] [[1, 8192, 1024], [1, 8192, 1024], []]
+      18.1 ms   2.0%  ['c10::BFloat16', 'float', 'Scalar'] [[1, 8192, 24, 128], [1, 8192, 24, 128], []]
+      16.0 ms   1.8%  ['float', 'c10::BFloat16', 'Scalar'] [[8192, 2304], [8192, 2304], []]
+      16.0 ms   1.8%  ['c10::BFloat16', 'c10::BFloat16', 'Scalar'] [[1, 8, 8192, 128], [1, 8, 8192, 128], []]
+      15.1 ms   1.7%  ['c10::BFloat16', 'float', 'Scalar'] [[1, 24, 8192, 128], [1, 24, 8192, 128], []]
+      10.5 ms   1.2%  ['c10::BFloat16', 'float', 'Scalar'] [[1, 8192, 8, 128], [1, 8192, 8, 128], []]
+      10.2 ms   1.1%  ['c10::BFloat16', 'float', 'Scalar'] [[1, 8192, 1024], [1, 8192, 1024], []]
+       7.1 ms   0.8%  ['float', 'float', 'Scalar'] [[1, 1024, 8192], [1, 1024, 8192], []]
+       4.3 ms   0.5%  ['float', 'c10::BFloat16', 'Scalar'] [[1, 8192, 24, 16], [1, 8192, 24, 16], []]
+       3.9 ms   0.4%  ['c10::BFloat16', 'float', 'Scalar'] [[8192, 2304], [8192, 2304], []]
+       3.6 ms   0.4%  ['float', 'float', 'Scalar'] [[1, 8192, 8, 128], [1, 8192, 8, 128], []]

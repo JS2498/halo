@@ -1,0 +1,77 @@
+1024x1: 1 trace(s); kernel time 1173.3 ms over a GPU span of 5663.4 ms -> GPU busy 20.7% ; kernels 95808
+
+== kernel groups
+      532.1 ms  45.3%  gemm
+      335.0 ms  28.6%  elementwise/reduce
+      172.1 ms  14.7%  flash/flex attention
+       29.1 ms   2.5%  liger_cross_entropy_kernel
+       23.0 ms   2.0%  _bwd_kernel
+       14.6 ms   1.2%  _fwd_kernel
+       11.1 ms   0.9%  _adam_bf16_sr_kernel
+       11.1 ms   0.9%  _place_kernel
+        9.8 ms   0.8%  _glu_fwd_kernel
+        8.4 ms   0.7%  Memcpy DtoD (Device -> Device)
+        5.9 ms   0.5%  _glu_bwd_kernel
+        5.5 ms   0.5%  void causal_conv1d_channellast_fwd_kernel<Causal_c
+        4.9 ms   0.4%  void causal_conv1d_channellast_bwd_kernel<Causal_c
+        3.6 ms   0.3%  _weighted_unpermute_bwd_kernel
+        2.9 ms   0.2%  void at::native::sbtopk::gatherTopK<float, unsigne
+
+== aten ops
+      317.5 ms  27.1%  aten::_grouped_mm
+      217.3 ms  18.5%  aten::mm
+      134.4 ms  11.5%  aten::copy_
+       78.4 ms   6.7%  triton_tem_fused_flex_attention_0
+       69.3 ms   5.9%  triton_tem_fused_flex_attention_backward_mul_2
+       60.2 ms   5.1%  aten::mul
+       29.1 ms   2.5%  LigerFusedLinearCrossEntropyFunction
+       23.0 ms   2.0%  _AttentionResidualBackward
+       22.1 ms   1.9%  aten::add
+       19.5 ms   1.7%  triton_poi_fused_flex_attention_backward_mul_3
+       18.9 ms   1.6%  aten::add_
+       14.6 ms   1.2%  _AttentionResidual
+       14.2 ms   1.2%  aten::_fused_rms_norm
+       12.6 ms   1.1%  aten::cat
+       12.2 ms   1.0%  _CountingSort
+       11.1 ms   0.9%  <no op>
+        9.8 ms   0.8%  _FusedGLU
+        9.8 ms   0.8%  aten::div
+        9.2 ms   0.8%  aten::_fused_rms_norm_backward
+        8.6 ms   0.7%  aten::sum
+        7.1 ms   0.6%  aten::gather
+        5.9 ms   0.5%  _FusedGLUBackward
+        5.5 ms   0.5%  DaoAILab::_causal_conv1d_fwd_cpp
+        5.1 ms   0.4%  aten::tanh
+        4.9 ms   0.4%  DaoAILab::_causal_conv1d_bwd_cpp
+
+== python source
+      338.1 ms  28.8%  <no halo/transformers frame>
+      212.5 ms  18.1%  halo/kernels/grouped_mm.py(34): forward
+      144.2 ms  12.3%  halo/model_loading/liger/cross_entropy.py(122): _fused_causal_lm_loss
+      105.0 ms   9.0%  halo/kernels/grouped_mm.py(16): grouped_mm_grads
+       96.3 ms   8.2%  halo/models/attention/inkling2_relative_flex.py(137): inkling2_relative_flex_attention
+       35.3 ms   3.0%  halo/models/families/inkling2.py(124): _message_gate_forward
+       27.1 ms   2.3%  transformers/models/inkling2_loop/modeling_inkling2_loop.py(540): forward
+       16.2 ms   1.4%  halo/models/families/inkling2.py(62): _unweighted_rms_norm_forward
+       16.1 ms   1.4%  transformers/models/inkling2_loop/modeling_inkling2_loop.py(198): forward
+       14.6 ms   1.2%  halo/kernels/attention_residual.py(205): attention_residual
+       14.4 ms   1.2%  halo/trainers/loop/dataloaders.py(219): _run_epoch
+       13.7 ms   1.2%  halo/models/families/inkling2.py(117): _gate_projection
+       13.6 ms   1.2%  transformers/models/inkling2_loop/modeling_inkling2_loop.py(515): forward
+       12.2 ms   1.0%  halo/kernels/moe_route_sort.py(194): _counting_sort
+       11.9 ms   1.0%  transformers/models/inkling2_loop/modeling_inkling2_loop.py(414): forward
+       11.2 ms   1.0%  transformers/models/inkling2_loop/modeling_inkling2_loop.py(472): forward
+       11.1 ms   0.9%  <no op>
+       10.6 ms   0.9%  halo/models/families/inkling2.py(170): forward
+        9.8 ms   0.8%  halo/kernels/fused_glu.py(375): __call__
+        9.8 ms   0.8%  halo/distributed/expert_parallel/families/inkling2.py(27): _router_logits
+        8.8 ms   0.7%  halo/model_loading/liger/fused_modules.py(78): native_rms_norm_forward
+        6.8 ms   0.6%  transformers/models/inkling2_loop/modeling_inkling2_loop.py(183): forward
+        5.9 ms   0.5%  transformers/models/inkling2_loop/modeling_inkling2_loop.py(345): forward
+        4.7 ms   0.4%  halo/distributed/expert_parallel/moe_layer/shared_experts_layer.py(118): _group_limited_topk
+        4.6 ms   0.4%  halo/kernels/moe_permute.py(133): forward
+        4.2 ms   0.4%  halo/distributed/expert_parallel/moe_layer/compute.py(236): _compute_experts_grouped
+        2.2 ms   0.2%  transformers/models/inkling2_loop/modeling_inkling2_loop.py(936): forward
+        2.1 ms   0.2%  transformers/models/inkling2_loop/modeling_inkling2_loop.py(215): forward
+        1.6 ms   0.1%  transformers/models/inkling2_loop/modeling_inkling2_loop.py(233): forward
+        1.4 ms   0.1%  halo/distributed/expert_parallel/moe_layer/routing.py(125): _renormalize_topk_weights

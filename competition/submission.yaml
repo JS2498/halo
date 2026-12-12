@@ -210,7 +210,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/results/opt-inkling-fe5adbe0", "competition/results/opt-inkling-review-fixes"]       # paths with logs, traces or profiles
+artifacts: ["competition/results/opt-inkling-fe5adbe0", "competition/results/opt-inkling-review-fixes", "competition/results/opt-inkling-experiments"]       # paths with logs, traces or profiles
 agents:             # coding agents used: - {name: "Claude Code", model: "..."}
   - {name: "Claude Code", model: "claude-sonnet-5-5"}
   - {name: "Claude Code", model: "claude-opus-5-5"}

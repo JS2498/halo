@@ -1,0 +1,23 @@
+NCCL version 2.31.2+cuda13.3
+
+[2026-12-07 03:36:22] modal:22:22 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):52 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-07 03:36:22] modal:22:22 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-07 03:36:22] modal:22:22 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):52 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+12/07/2026 03:36:22 - INFO - halo.runtime.process_group - World process group already has a >= timeout (0:30:00); not shortening to 0:30:00.
+12/07/2026 03:36:22 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+12/07/2026 03:36:22 - INFO - halo.runtime.process_group - Initialized distributed: backend=nccl timeout=0:30:00 world_size=1
+[Rank 0]   1 queries, 8,192 tokens fwd+bwd: upstream 17.4 ms / 7.73 GiB peak, toolkit 4.5 ms / 2.11 GiB peak
+[Rank 0]   PASS: one_query
+[Rank 0]   3 queries, 8,192 tokens fwd+bwd: upstream 21.6 ms / 8.02 GiB peak, toolkit 13.7 ms / 2.67 GiB peak
+[Rank 0]   PASS: three_queries
+[Rank 0] 
+--- checks ---
+[Rank 0]   one_query: PASS
+[Rank 0]   three_queries: PASS
+[Rank 0] 
+RESULT: PASS
+__HALO_TEST_RESULT__ {"status": "pass", "checks": {"one_query": true, "three_queries": true}, "metrics": {}}
+
+__EXIT__ 0

@@ -1,0 +1,119 @@
+kernel GPU total 7112.4 ms over the 3 active steps
+
+== copy: 1022.9 ms
+     219.0 ms   3.1%  aten::copy_ < aten::_to_copy < aten::to < ToCopyBackward0 < autograd::engine::evaluate_function: ToCopyBackward0
+     124.3 ms   1.7%  aten::copy_ < aten::_to_copy < aten::to < <built-in method float of Tensor object at 0x2b4aece5eee0> < transformers/models/inkling2_loop/modeling_inkling2_loop.py(
+      72.7 ms   1.0%  aten::copy_ < aten::clone < aten::reshape < UnsafeViewBackward0 < autograd::engine::evaluate_function: UnsafeViewBackward0
+      62.3 ms   0.9%  aten::copy_ < aten::_to_copy < aten::to < <built-in method float of Tensor object at 0x2b4aece5eee0> < halo/models/families/inkling2.py(79): _gate_projection
+      57.7 ms   0.8%  aten::copy_ < aten::clone < aten::contiguous < aten::_fused_rms_norm_backward < FusedRmsNormBackward0
+      55.4 ms   0.8%  aten::copy_ < aten::_to_copy < aten::to < <built-in method float of Tensor object at 0x2b4aece5eee0> < halo/models/families/inkling2.py(65): _block_attention_resid
+      50.8 ms   0.7%  aten::copy_ < aten::clone < aten::contiguous < <built-in method contiguous of Tensor object at 0x2b4aecdea2 < halo/models/attention/inkling2_relative_flex.py(137): inklin
+      49.4 ms   0.7%  aten::copy_ < aten::_to_copy < aten::to < <built-in method to of Tensor object at 0x2b4b6c298d20> < transformers/models/inkling2_loop/modeling_inkling2_loop.py(
+      41.4 ms   0.6%  aten::copy_ < aten::clone < aten::contiguous < aten::_fused_rms_norm < aten::rms_norm
+      38.3 ms   0.5%  aten::copy_ < aten::_to_copy < aten::to < <built-in method to of Tensor object at 0x2b4b6c298d20> < <built-in method redispatch_boxed of pybind11_builtins.pybin
+      31.1 ms   0.4%  aten::copy_ < aten::_to_copy < aten::to < <built-in method to of Tensor object at 0x2b4b6c298d20> < halo/models/families/inkling2.py(86): _message_gate_forward
+      30.0 ms   0.4%  aten::copy_ < aten::_to_copy < aten::to < <built-in method float of Tensor object at 0x2b4aece5eee0> < <built-in method redispatch_boxed of pybind11_builtins.pybin
+      22.8 ms   0.3%  aten::copy_ < aten::_to_copy < aten::to < <built-in method float of Tensor object at 0x2b4aece5eee0> < halo/models/attention/inkling2_relative_flex.py(137): inklin
+      17.5 ms   0.2%  aten::copy_ < aten::_to_copy < aten::to < <built-in method float of Tensor object at 0x2b4aece5eee0> < halo/distributed/expert_parallel/families/inkling2.py(27): _
+      17.2 ms   0.2%  aten::copy_ < aten::_to_copy < aten::to < autograd::engine::evaluate_function: CatBackward0 < <built-in method call_boxed of pybind11_builtins.pybind11_de
+  -- by input type/dims
+     178.4 ms  ['float', 'c10::BFloat16', 'Scalar'] [[1, 8192, 2304], [1, 8192, 2304], []]
+      95.3 ms  ['float', 'float', 'Scalar'] [[1, 8192, 2304], [1, 8192, 2304], []]
+      89.3 ms  ['c10::BFloat16', 'float', 'Scalar'] [[1, 8192, 2304], [1, 8192, 2304], []]
+      72.7 ms  ['c10::BFloat16', 'c10::BFloat16', 'Scalar'] [[1, 8192, 24, 1024], [1, 8192, 24, 1024], []]
+      53.1 ms  ['float', 'c10::BFloat16', 'Scalar'] [[1, 8192, 3072], [1, 8192, 3072], []]
+      37.8 ms  ['float', 'c10::BFloat16', 'Scalar'] [[1, 8192, 24, 128], [1, 8192, 24, 128], []]
+      32.2 ms  ['float', 'c10::BFloat16', 'Scalar'] [[1, 24, 8192, 128], [1, 24, 8192, 128], []]
+      31.7 ms  ['float', 'c10::BFloat16', 'Scalar'] [[1, 8192, 4608], [1, 8192, 4608], []]
+      31.1 ms  ['c10::BFloat16', 'float', 'Scalar'] [[1, 8192, 4608], [1, 8192, 4608], []]
+      28.1 ms  ['c10::BFloat16', 'c10::BFloat16', 'Scalar'] [[1, 24, 8192, 128], [1, 24, 8192, 128], []]
+
+== f32gemm: 485.2 ms
+     217.7 ms   3.1%  aten::bmm < BmmBackward0 < autograd::engine::evaluate_function: BmmBackward0 < <built-in method call_boxed of pybind11_builtins.pybind11_de < <built-in method redispatch_boxed of pybind11_builtins.pybin
+      62.7 ms   0.9%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(97): _message_attention_res < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopMessageAttentionResidual_0
+      39.7 ms   0.6%  aten::mm < MmBackward0 < autograd::engine::evaluate_function: MmBackward0 < <built-in method call_boxed of pybind11_builtins.pybind11_de < <built-in method redispatch_boxed of pybind11_builtins.pybin
+      31.6 ms   0.4%  aten::bmm < BmmBackward0 < autograd::engine::evaluate_function: BmmBackward0 < <built-in method redispatch_boxed of pybind11_builtins.pybin < <built-in method  of pybind11_builtins.pybind11_detail_funct
+      30.3 ms   0.4%  aten::mm < aten::matmul < aten::linear < <built-in function linear> < halo/distributed/expert_parallel/families/inkling2.py(27): _
+      16.5 ms   0.2%  aten::bmm < BmmBackward0 < autograd::engine::evaluate_function: BmmBackward0 < <built-in method call_boxed of pybind11_builtins.pybind11_de < <built-in method  of pybind11_builtins.pybind11_detail_funct
+      15.7 ms   0.2%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(65): _block_attention_resid < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopBlockAttentionResidual_33
+      15.7 ms   0.2%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(65): _block_attention_resid < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopBlockAttentionResidual_21
+      10.0 ms   0.1%  aten::bmm < BmmBackward0 < autograd::engine::evaluate_function: BmmBackward0 < <built-in method call_boxed of pybind11_builtins.pybind11_de < <built-in method run_backward of torch._C._EngineBase object
+       6.4 ms   0.1%  aten::mm < aten::matmul < halo/models/families/inkling2.py(97): _message_attention_res < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopMessageAttentionResidual_0
+       5.3 ms   0.1%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(65): _block_attention_resid < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopBlockAttentionResidual_45
+       5.2 ms   0.1%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(65): _block_attention_resid < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopBlockAttentionResidual_9
+       5.0 ms   0.1%  aten::bmm < BmmBackward0 < autograd::engine::evaluate_function: BmmBackward0 < <built-in method redispatch_boxed of pybind11_builtins.pybin < <built-in method call_boxed of pybind11_builtins.pybind11_de
+       4.5 ms   0.1%  aten::mm < MmBackward0 < autograd::engine::evaluate_function: MmBackward0 < <built-in method call_boxed of pybind11_builtins.pybind11_de < <built-in method  of pybind11_builtins.pybind11_detail_funct
+       3.7 ms   0.1%  aten::mm < MmBackward0 < autograd::engine::evaluate_function: MmBackward0 < <built-in method redispatch_boxed of pybind11_builtins.pybin < <built-in method  of pybind11_builtins.pybind11_detail_funct
+  -- by input type/dims
+      86.0 ms  ['float', 'float'] [[8192, 3, 1], [8192, 1, 2304]]
+      80.9 ms  ['float', 'float'] [[8192, 4, 1], [8192, 1, 2304]]
+      62.7 ms  ['float', 'float'] [[8192, 4, 2], [8192, 2, 2304]]
+      40.0 ms  ['float', 'float'] [[8192, 2, 1], [8192, 1, 2304]]
+      37.5 ms  ['float', 'float'] [[8192, 2, 4], [8192, 4, 2304]]
+      30.3 ms  ['float', 'float'] [[8192, 2304], [2304, 128]]
+      28.7 ms  ['float', 'float'] [[8192, 5, 1], [8192, 1, 2304]]
+      20.2 ms  ['float', 'float'] [[8192, 3, 3], [8192, 3, 2304]]
+      18.5 ms  ['float', 'float'] [[8192, 128], [128, 2304]]
+      15.7 ms  ['float', 'float'] [[8192, 3, 4], [8192, 4, 2304]]
+
+== bmm: 552.4 ms
+     247.3 ms   3.5%  aten::bmm < BmmBackward0 < autograd::engine::evaluate_function: BmmBackward0 < <built-in method call_boxed of pybind11_builtins.pybind11_de < <built-in method redispatch_boxed of pybind11_builtins.pybin
+      62.7 ms   0.9%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(97): _message_attention_res < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopMessageAttentionResidual_0
+      42.3 ms   0.6%  aten::bmm < BmmBackward0 < autograd::engine::evaluate_function: BmmBackward0 < <built-in method redispatch_boxed of pybind11_builtins.pybin < <built-in method  of pybind11_builtins.pybind11_detail_funct
+      18.6 ms   0.3%  aten::bmm < BmmBackward0 < autograd::engine::evaluate_function: BmmBackward0 < <built-in method call_boxed of pybind11_builtins.pybind11_de < <built-in method  of pybind11_builtins.pybind11_detail_funct
+      15.7 ms   0.2%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(65): _block_attention_resid < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopBlockAttentionResidual_33
+      15.7 ms   0.2%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(65): _block_attention_resid < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopBlockAttentionResidual_21
+      11.2 ms   0.2%  aten::bmm < BmmBackward0 < autograd::engine::evaluate_function: BmmBackward0 < <built-in method call_boxed of pybind11_builtins.pybind11_de < <built-in method run_backward of torch._C._EngineBase object
+       6.6 ms   0.1%  aten::bmm < BmmBackward0 < autograd::engine::evaluate_function: BmmBackward0 < <built-in method redispatch_boxed of pybind11_builtins.pybin < <built-in method call_boxed of pybind11_builtins.pybind11_de
+       5.3 ms   0.1%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(65): _block_attention_resid < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopBlockAttentionResidual_45
+       5.2 ms   0.1%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(65): _block_attention_resid < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopBlockAttentionResidual_9
+       4.2 ms   0.1%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(65): _block_attention_resid < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopBlockAttentionResidual_15
+       4.2 ms   0.1%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(65): _block_attention_resid < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopBlockAttentionResidual_13
+       4.2 ms   0.1%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(65): _block_attention_resid < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopBlockAttentionResidual_20
+       4.2 ms   0.1%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(65): _block_attention_resid < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopBlockAttentionResidual_12
+       4.2 ms   0.1%  aten::bmm < aten::matmul < halo/models/families/inkling2.py(65): _block_attention_resid < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopBlockAttentionResidual_18
+  -- by input type/dims
+      86.0 ms  ['float', 'float'] [[8192, 3, 1], [8192, 1, 2304]]
+      80.9 ms  ['float', 'float'] [[8192, 4, 1], [8192, 1, 2304]]
+      62.7 ms  ['float', 'float'] [[8192, 4, 2], [8192, 2, 2304]]
+      46.3 ms  ['float', 'float'] [[8192, 1, 3], [8192, 3, 2304]]
+      40.0 ms  ['float', 'float'] [[8192, 2, 1], [8192, 1, 2304]]
+      37.5 ms  ['float', 'float'] [[8192, 2, 4], [8192, 4, 2304]]
+      37.0 ms  ['float', 'float'] [[8192, 1, 4], [8192, 4, 2304]]
+      28.7 ms  ['float', 'float'] [[8192, 5, 1], [8192, 1, 2304]]
+      20.2 ms  ['float', 'float'] [[8192, 3, 3], [8192, 3, 2304]]
+      17.3 ms  ['float', 'float'] [[8192, 1, 2], [8192, 2, 2304]]
+
+== mul: 425.5 ms
+     171.4 ms   2.4%  aten::mul < MulBackward0 < autograd::engine::evaluate_function: MulBackward0 < <built-in method call_boxed of pybind11_builtins.pybind11_de < <built-in method redispatch_boxed of pybind11_builtins.pybin
+      23.8 ms   0.3%  aten::mul < transformers/models/inkling2_loop/modeling_inkling2_loop.py( < transformers/utils/deprecation.py(126): wrapped_func < halo/models/families/inkling2.py(259): forward < halo/models/upstream/upstream_guard.py(15): with_legacy_cach
+      15.8 ms   0.2%  aten::mul < LinalgVectorNormBackward0 < autograd::engine::evaluate_function: LinalgVectorNormBackwar < <built-in method call_boxed of pybind11_builtins.pybind11_de < <built-in method redispatch_boxed of pybind11_builtins.pybin
+      11.7 ms   0.2%  aten::mul < MulBackward0 < autograd::engine::evaluate_function: MulBackward0 < <built-in method call_boxed of pybind11_builtins.pybind11_de < <built-in method  of pybind11_builtins.pybind11_detail_funct
+      10.5 ms   0.1%  aten::mul < halo/models/attention/inkling2_relative_flex.py(137): inklin < <built-in method redispatch_boxed of pybind11_builtins.pybin < <built-in method  of pybind11_builtins.pybind11_detail_funct < <built-in method apply of FunctionMeta object at 0x784f670>
+       3.8 ms   0.1%  aten::mul < halo/models/attention/inkling2_relative_flex.py(137): inklin < transformers/models/inkling2_loop/modeling_inkling2_loop.py( < transformers/utils/deprecation.py(126): wrapped_func < torch/nn/modules/module.py(1783): _call_impl
+       3.1 ms   0.0%  aten::mul < halo/models/attention/inkling2_relative_flex.py(137): inklin < <built-in method redispatch_boxed of pybind11_builtins.pybin < <built-in method  of pybind11_builtins.pybind11_detail_funct < <built-in method redispatch_boxed of pybind11_builtins.pybin
+       2.8 ms   0.0%  aten::mul < transformers/models/inkling2_loop/modeling_inkling2_loop.py( < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopScaledL2Clip_16 < transformers/models/inkling2_loop/modeling_inkling2_loop.py(
+       2.8 ms   0.0%  aten::mul < transformers/models/inkling2_loop/modeling_inkling2_loop.py( < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopScaledL2Clip_28 < transformers/models/inkling2_loop/modeling_inkling2_loop.py(
+       2.8 ms   0.0%  aten::mul < transformers/models/inkling2_loop/modeling_inkling2_loop.py( < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopScaledL2Clip_22 < transformers/models/inkling2_loop/modeling_inkling2_loop.py(
+       2.8 ms   0.0%  aten::mul < transformers/models/inkling2_loop/modeling_inkling2_loop.py( < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopScaledL2Clip_26 < transformers/models/inkling2_loop/modeling_inkling2_loop.py(
+       2.8 ms   0.0%  aten::mul < transformers/models/inkling2_loop/modeling_inkling2_loop.py( < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopScaledL2Clip_20 < transformers/models/inkling2_loop/modeling_inkling2_loop.py(
+       2.8 ms   0.0%  aten::mul < transformers/models/inkling2_loop/modeling_inkling2_loop.py( < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopScaledL2Clip_18 < transformers/models/inkling2_loop/modeling_inkling2_loop.py(
+       2.8 ms   0.0%  aten::mul < transformers/models/inkling2_loop/modeling_inkling2_loop.py( < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopScaledL2Clip_12 < transformers/models/inkling2_loop/modeling_inkling2_loop.py(
+       2.8 ms   0.0%  aten::mul < transformers/models/inkling2_loop/modeling_inkling2_loop.py( < torch/nn/modules/module.py(1783): _call_impl < nn.Module: Inkling2LoopScaledL2Clip_24 < transformers/models/inkling2_loop/modeling_inkling2_loop.py(
+
+== all_ops: 7112.4 ms
+    1007.6 ms  14.2%  triton_tem_fused_flex_attention_backward_mul_2
+     960.3 ms  13.5%  aten::copy_
+     919.7 ms  12.9%  triton_tem_fused_flex_attention_0
+     766.7 ms  10.8%  aten::_grouped_mm
+     721.8 ms  10.1%  aten::mm
+     552.4 ms   7.8%  aten::bmm
+     425.5 ms   6.0%  aten::mul
+     229.1 ms   3.2%  aten::add
+     188.2 ms   2.6%  aten::_fused_rms_norm
+     177.6 ms   2.5%  aten::_fused_rms_norm_backward
+     175.2 ms   2.5%  aten::cat
+     154.5 ms   2.2%  aten::add_
+      65.7 ms   0.9%  triton_poi_fused_flex_attention_backward_mul_3
+      64.9 ms   0.9%  _FusedGLU
+      64.2 ms   0.9%  aten::div

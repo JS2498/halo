@@ -1,0 +1,259 @@
+$ python -m pytest -q -p ... exit 1
+Running 212 items in this shard
+.............uuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu... [  8%]
+.............................................................ss......... [ 41%]
+........................................................................ [ 75%]
+............F......................................                      [100%]
+=================================== FAILURES ===================================
+________________ test_lfm2_without_native_slot_materializes_it _________________
+
+    def test_lfm2_without_native_slot_materializes_it():
+        """The slot is config-gated, so enable creates the zero buffer instead of training a bias no export carries."""
+        layer = _bare_layer(EPLfm2MoELayer, _Gate(None))
+        layer.use_expert_bias = False
+    
+        assert layer.can_adopt_native_balancing() is True
+        assert layer.enable_bias_balancing() is True
+        assert layer.use_expert_bias, "wrapper routing must now apply the created slot"
+        assert layer.balancing_biases is layer.expert_bias
+        assert layer.balancing_biases.dtype == torch.float32
+>       assert torch.equal(layer.expert_bias, torch.zeros(NUM_EXPERTS)), "materialization must not shift routing"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeError: Expected all tensors to be on the same device, but got other is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA__equal)
+
+tests/cpu/parallelism/test_native_bias_balancing_adoption.py:147: RuntimeError
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/cpu/parallelism/test_native_bias_balancing_adoption.py::test_a_large_balancing_bias_pulls_its_expert_into_every_selection[bailing_moe]
+  /usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py:726: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/common/tokenizers.py:47: config inclusionAI/Ling-mini-2.0 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: config inclusionAI/Ring-mini-linear-2.0 is not in the local HF cache
+FAILED tests/cpu/parallelism/test_native_bias_balancing_adoption.py::test_lfm2_without_native_slot_materializes_it
+1 failed, 209 passed, 2 skipped, 10 deselected, 18 warnings, 55 subtests passed in 128.88s (0:02:08)
+
+
+$ torchrun --nproc_per_node=1 tests/gpu/kernels/test_liger_family_kernels.py ... exit 0
+ - INFO - halo.distributed.expert_parallel.config -   - EP group ranks (rank 0): [0]
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.config -   - Expert replica ranks (rank 0): [0]
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.config -   - Needs expert grad sync: False
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.config - EP Config (node-local): ep_size=1, ep_group_size=1, world_size=1
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.config -   NVLink domains=1, GPUs/domain=1
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.config -   Gradient sync: 1 ranks
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.config - EP and DP work orthogonally - experts can receive tokens from any batch
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=1)
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.config - EP Config finalized: ep_size=1 distribution, ep_group_size=1, 8 experts
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.config -   - Global rank 0, EP rank 0: 8 experts (indices 0-7)
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.config - Expert and Data Parallelism work orthogonally:
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.config -   - 1 ranks total, 1 EP groups
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.config -   - Each EP group has 1 ranks, 1-way expert distribution
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.config -   - All 1 ranks participate in gradient sync (DP)
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.0.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.1.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.2.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.3.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/06/2026 19:53:15 - INFO - halo.distributed.expert_parallel.parallelize - Patched 4 MoE layers for EP with DeepEP
+12/06/2026 19:53:20 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to qwen3_5_moe: apply_liger_kernel_to_qwen3_5_moe(), GLU(Qwen3_5MoeMLP)
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=1)
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.0.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.1.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.2.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.3.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/06/2026 19:53:20 - INFO - halo.distributed.expert_parallel.parallelize - Patched 4 MoE layers for EP with DeepEP
+[Rank 0]   qwen3_5_moe_text: 4 EP layers, loss 6.94085 vs 6.94068 (rel 2.4e-05), shared-expert grads: worst ratio 1.0036 (model.layers.3.mlp.shared_expert.gate_proj.weight), worst cosine 0.99902
+[Rank 0]   PASS: ep_shared_expert[qwen3_5_moe_text]
+[Rank 0] 
+--- fused GLU MLP ---
+12/06/2026 19:53:20 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to mistral4: GLU(Mistral4MLP)
+[Rank 0]   Mistral4MLP: fwd=3.7e-03 dx=9.3e-03 dw0=6.0e-03 dw1=1.3e-02 dw2=1.0e-02
+[Rank 0]   PASS: swiglu[mistral4]
+12/06/2026 19:53:20 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to glm4_moe_lite: GLU(Glm4MoeLiteMLP)
+[Rank 0]   Glm4MoeLiteMLP: fwd=3.7e-03 dx=9.3e-03 dw0=6.0e-03 dw1=1.3e-02 dw2=1.0e-02
+[Rank 0]   PASS: swiglu[glm4_moe_lite]
+12/06/2026 19:53:20 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to laguna: GLU(LagunaMLP), armed for the remote module defining LagunaRMSNorm
+[Rank 0]   LagunaMLP: fwd=3.7e-03 dx=9.3e-03 dw0=6.0e-03 dw1=1.3e-02 dw2=1.0e-02
+[Rank 0]   PASS: swiglu[laguna]
+12/06/2026 19:53:20 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to qwen3_5_moe: apply_liger_kernel_to_qwen3_5_moe(), GLU(Qwen3_5MoeMLP)
+[Rank 0]   Qwen3_5MoeMLP: fwd=3.8e-03 dx=8.4e-03 dw0=1.0e-02 dw1=1.1e-02 dw2=7.2e-03
+[Rank 0]   PASS: swiglu[qwen3_5_moe]
+12/06/2026 19:53:20 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to qwen3_next: apply_liger_kernel_to_qwen3_next(), GLU(Qwen3NextMLP)
+[Rank 0]   Qwen3NextMLP: fwd=3.7e-03 dx=9.3e-03 dw0=6.0e-03 dw1=1.3e-02 dw2=1.0e-02
+[Rank 0]   PASS: swiglu[qwen3_next]
+12/06/2026 19:53:20 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to gemma4_text: apply_liger_kernel_to_gemma4_text(), GLU(Gemma4TextMLP)
+[Rank 0]   Gemma4TextMLP: fwd=7.5e-03 dx=7.6e-03 dw0=9.8e-03 dw1=7.7e-03 dw2=4.3e-03
+[Rank 0]   PASS: swiglu[gemma4_text]
+12/06/2026 19:53:21 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to cohere2: GLU(Cohere2MLP)
+[Rank 0]   Cohere2MLP: fwd=3.7e-03 dx=9.3e-03 dw0=6.0e-03 dw1=1.3e-02 dw2=1.0e-02
+[Rank 0]   PASS: swiglu[cohere2]
+12/06/2026 19:53:21 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to cohere2_moe: GLU(Cohere2MoeMLP)
+[Rank 0]   Cohere2MoeMLP: fwd=3.7e-03 dx=9.3e-03 dw0=6.0e-03 dw1=1.3e-02 dw2=1.0e-02
+[Rank 0]   PASS: swiglu[cohere2_moe]
+[Rank 0] 
+--- RoPE ---
+12/06/2026 19:53:21 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to lfm2: RoPE
+12/06/2026 19:53:22 - WARNING - liger_kernel.backends.registry - Backend impl 'liger_kernel.ops.backends._ascend.rope' for op 'rope' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.12/dist-packages/triton/language/math.py)
+[Rank 0]   lfm2 rope: q=3.8e-03 k=3.4e-03 dq=7.6e-03 dk=7.4e-03
+[Rank 0]   PASS: rope[lfm2]
+12/06/2026 19:53:22 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to lfm2_moe: RoPE
+[Rank 0]   lfm2_moe rope: q=3.8e-03 k=3.4e-03 dq=7.6e-03 dk=7.4e-03
+[Rank 0]   PASS: rope[lfm2_moe]
+[Rank 0] 
+--- checks ---
+[Rank 0]   fused_head[cohere2_moe]: PASS
+[Rank 0]   fused_head[glm4_moe_lite]: PASS
+[Rank 0]   fused_head[nemotron_h]: PASS
+[Rank 0]   fused_head[inkling2_loop_text]: PASS
+[Rank 0]   rms_norm[mistral4]: PASS
+[Rank 0]   rms_norm[zaya]: PASS
+[Rank 0]   rms_norm[glm4_moe_lite]: PASS
+[Rank 0]   rms_norm[laguna]: PASS
+[Rank 0]   rms_norm[glm5_next]: PASS
+[Rank 0]   rms_norm[nemotron_h]: PASS
+[Rank 0]   rms_norm[qwen3_moe]: PASS
+[Rank 0]   rms_norm[gpt_oss]: PASS
+[Rank 0]   rms_norm[gemma4_text]: PASS
+[Rank 0]   rms_norm[inkling_text]: PASS
+[Rank 0]   rms_norm[inkling2_text]: PASS
+[Rank 0]   rms_norm[inkling2_loop_text]: PASS
+[Rank 0]   rms_norm[lfm2]: PASS
+[Rank 0]   rms_norm[lfm2_moe]: PASS
+[Rank 0]   rms_norm[cohere2_moe]: PASS
+[Rank 0]   rms_norm[step3p7]: PASS
+[Rank 0]   rms_norm[muse_spark]: PASS
+[Rank 0]   gated_rms_norm[glm5_next]: PASS
+[Rank 0]   gated_rms_norm[qwen3_5]: PASS
+[Rank 0]   gated_rms_norm[qwen3_5_moe]: PASS
+[Rank 0]   gated_rms_norm[qwen3_next]: PASS
+[Rank 0]   ep_shared_expert[qwen3_5_moe_text]: PASS
+[Rank 0]   swiglu[mistral4]: PASS
+[Rank 0]   swiglu[glm4_moe_lite]: PASS
+[Rank 0]   swiglu[laguna]: PASS
+[Rank 0]   swiglu[qwen3_5_moe]: PASS
+[Rank 0]   swiglu[qwen3_next]: PASS
+[Rank 0]   swiglu[gemma4_text]: PASS
+[Rank 0]   swiglu[cohere2]: PASS
+[Rank 0]   swiglu[cohere2_moe]: PASS
+[Rank 0]   rope[lfm2]: PASS
+[Rank 0]   rope[lfm2_moe]: PASS
+[Rank 0] 
+RESULT: PASS
+__HALO_TEST_RESULT__ {"status": "pass", "checks": {"fused_head[cohere2_moe]": true, "fused_head[glm4_moe_lite]": true, "fused_head[nemotron_h]": true, "fused_head[inkling2_loop_text]": true, "rms_norm[mistral4]": true, "rms_norm[zaya]": true, "rms_norm[glm4_moe_lite]": true, "rms_norm[laguna]": true, "rms_norm[glm5_next]": true, "rms_norm[nemotron_h]": true, "rms_norm[qwen3_moe]": true, "rms_norm[gpt_oss]": true, "rms_norm[gemma4_text]": true, "rms_norm[inkling_text]": true, "rms_norm[inkling2_text]": true, "rms_norm[inkling2_loop_text]": true, "rms_norm[lfm2]": true, "rms_norm[lfm2_moe]": true, "rms_norm[cohere2_moe]": true, "rms_norm[step3p7]": true, "rms_norm[muse_spark]": true, "gated_rms_norm[glm5_next]": true, "gated_rms_norm[qwen3_5]": true, "gated_rms_norm[qwen3_5_moe]": true, "gated_rms_norm[qwen3_next]": true, "ep_shared_expert[qwen3_5_moe_text]": true, "swiglu[mistral4]": true, "swiglu[glm4_moe_lite]": true, "swiglu[laguna]": true, "swiglu[qwen3_5_moe]": true, "swiglu[qwen3_next]": true, "swiglu[gemma4_text]": true, "swiglu[cohere2]": true, "swiglu[cohere2_moe]": true, "rope[lfm2]": true, "rope[lfm2_moe]": true}, "metrics": {}}
+
+[WARNING|logging.py:340] 2026-12-06 19:52:45,117 >> Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 255001. This may result in unexpected behavior.
+[INFO|configuration_utils.py:1154] 2026-12-06 19:52:45,120 >> Generate config GenerationConfig {
+  "bos_token_id": 5,
+  "eos_token_id": 255001,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 0,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1154] 2026-12-06 19:52:45,733 >> Generate config GenerationConfig {
+  "bos_token_id": 5,
+  "eos_token_id": 255001,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 0,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1154] 2026-12-06 19:52:47,010 >> Generate config GenerationConfig {
+  "bos_token_id": 0,
+  "eos_token_id": 1,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1154] 2026-12-06 19:52:47,168 >> Generate config GenerationConfig {
+  "bos_token_id": 0,
+  "eos_token_id": 1,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1154] 2026-12-06 19:52:47,735 >> Generate config GenerationConfig {
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 0,
+  "use_cache": true
+}
+
+[WARNING|logging.py:340] 2026-12-06 19:52:47,773 >> `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.
+[INFO|configuration_utils.py:1154] 2026-12-06 19:52:48,077 >> Generate config GenerationConfig {
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 0,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1154] 2026-12-06 19:52:48,273 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1154] 2026-12-06 19:52:48,615 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1154] 2026-12-06 19:53:15,326 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1154] 2026-12-06 19:53:20,862 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:264] 2026-12-06 19:53:20,953 >> `vision_config` is None, initializing Qwen3_5MoeVisionConfig with default values.
+[INFO|configuration_utils.py:264] 2026-12-06 19:53:20,954 >> `text_config` is None, initializing Qwen3_5MoeTextConfig with default values.
+[WARNING|configuration_gemma4.py:196] 2026-12-06 19:53:20,997 >> Last layer must use `full_attention`, but got `sliding_attention`. Forcing last layer to `full_attention`.
+[WARNING|logging.py:340] 2026-12-06 19:53:21,542 >> Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 127), got 255001. This may result in unexpected behavior.

@@ -1,0 +1,55 @@
+exit 1
+pointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [3] tests/common/tokenizers.py:47: tokenizer unsloth/gpt-oss-20b-BF16 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+SKIPPED [2] tests/cpu/parallelism/test_lazy_load_inkling2_frozen.py:292: Muse Spark only
+SKIPPED [2] tests/cpu/parallelism/test_lazy_load_inkling2_frozen.py:303: Inkling-2-Mini only
+ERROR tests/cpu/conventions/test_first_step_capture.py::test_the_layout_holds_plain_replicas_and_plain_routed_params[qwen3_moe]
+ERROR tests/cpu/conventions/test_first_step_capture.py::test_the_layout_holds_plain_replicas_and_plain_routed_params[gpt_oss]
+ERROR tests/cpu/conventions/test_first_step_capture.py::test_every_dense_parameter_is_captured_whole_and_no_plain_routed_one[qwen3_moe]
+ERROR tests/cpu/conventions/test_first_step_capture.py::test_every_dense_parameter_is_captured_whole_and_no_plain_routed_one[gpt_oss]
+ERROR tests/cpu/conventions/test_first_step_capture.py::test_the_captured_gradient_is_the_references[qwen3_moe]
+ERROR tests/cpu/conventions/test_first_step_capture.py::test_the_captured_gradient_is_the_references[gpt_oss]
+ERROR tests/cpu/conventions/test_first_step_capture.py::test_a_hand_sliced_parameter_is_gathered_over_the_tp_group
+ERROR tests/cpu/conventions/test_first_step_capture.py::test_a_parameter_left_out_of_the_capture_fails_dense_coverage[qwen3_moe]
+ERROR tests/cpu/conventions/test_first_step_capture.py::test_a_parameter_left_out_of_the_capture_fails_dense_coverage[gpt_oss]
+ERROR tests/cpu/conventions/test_first_step_capture.py::test_a_parameter_without_its_gradient_raises[qwen3_moe]
+ERROR tests/cpu/conventions/test_first_step_capture.py::test_a_parameter_without_its_gradient_raises[gpt_oss]
+ERROR tests/cpu/conventions/test_routed_first_step.py::test_a_dropped_expert_tp_reduce_fails_the_outputs_a_clear_factor_past
+ERROR tests/cpu/conventions/test_routed_first_step.py::test_an_uncompared_router_or_an_expert_zero_on_one_side_fails
+ERROR tests/cpu/conventions/test_routed_first_step.py::test_a_token_naming_one_expert_twice_fails_by_name
+ERROR tests/cpu/conventions/test_routed_first_step.py::test_a_step_with_nothing_recorded_or_pinned_fails_by_name
+ERROR tests/cpu/conventions/test_weight_update_checks.py::test_a_healthy_run_steps_every_tensor_and_moves_the_movable_ones
+ERROR tests/cpu/conventions/test_weight_update_checks.py::test_norms_the_optimizer_never_steps_fail[no_decay_group_unstepped]
+ERROR tests/cpu/conventions/test_weight_update_checks.py::test_norms_the_optimizer_never_steps_fail[norm_gradients_dropped]
+ERROR tests/cpu/conventions/test_weight_update_checks.py::test_a_zero_learning_rate_fails_the_movable_tensors
+FAILED tests/cpu/conventions/test_first_step_checks.py::test_the_recorder_catches_a_backward_through_an_in_place_collective
+FAILED tests/cpu/conventions/test_gloo_harness.py::test_the_store_outlives_the_first_rank_to_exit
+FAILED tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[torchrun_default-one_rank]
+FAILED tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[torchrun_default-two_ranks]
+FAILED tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[caller_export-one_rank]
+FAILED tests/cpu/conventions/test_gloo_harness.py::test_each_rank_starts_with_torchrun_omp_threads_and_partial_state_keeps_them[caller_export-two_ranks]
+FAILED tests/cpu/conventions/test_gloo_harness.py::test_ranks_waiting_on_a_peer_that_polls_without_end_are_killed_at_the_stall_bound
+FAILED tests/cpu/conventions/test_group_max_abs_diff.py::test_group_max_abs_diff_reads_identity_difference_and_nan
+FAILED tests/cpu/conventions/test_harness_family_rosters.py::test_a_family_one_tree_lacks_never_reaches_its_families[cp_equivalence-checkout]
+FAILED tests/cpu/conventions/test_harness_family_rosters.py::test_a_family_one_tree_lacks_never_reaches_its_families[cp_equivalence-head]
+FAILED tests/cpu/conventions/test_host_peak_rss.py::test_the_peak_follows_an_allocation_and_restarts_on_a_reset
+FAILED tests/cpu/conventions/test_offline_grpo_oracles.py::test_every_rank_collates_rank_zeros_kl_rows
+FAILED tests/cpu/conventions/test_offline_grpo_oracles.py::test_a_scan_that_raises_on_rank_zero_raises_on_every_rank
+FAILED tests/cpu/conventions/test_offline_grpo_oracles.py::test_kl_rows_of_a_tied_moe_clear_on_the_doubled_head_the_check_compares
+FAILED tests/cpu/conventions/test_port_allocation.py::test_ports_lie_below_the_ephemeral_range
+FAILED tests/cpu/conventions/test_port_allocation.py::test_concurrent_xdist_workers_never_share_a_port
+FAILED tests/cpu/conventions/test_port_allocation.py::test_sessions_that_share_a_pid_draw_apart
+FAILED tests/cpu/conventions/test_port_allocation.py::test_a_listening_port_is_never_handed_out
+FAILED tests/cpu/conventions/test_port_allocation.py::test_a_port_in_time_wait_is_never_handed_out
+FAILED tests/cpu/conventions/test_registry_order.py::test_every_registry_holds_the_golden_order
+FAILED tests/cpu/conventions/test_routed_first_step.py::test_the_clean_path_passes_every_routed_check_a_clear_factor_inside[ep1]
+FAILED tests/cpu/conventions/test_routed_first_step.py::test_the_clean_path_passes_every_routed_check_a_clear_factor_inside[etp2]
+FAILED tests/cpu/conventions/test_routed_first_step.py::test_a_halved_combine_fails_the_outputs_and_the_gradients_a_clear_factor_past[ep1]
+FAILED tests/cpu/conventions/test_routed_first_step.py::test_a_halved_combine_fails_the_outputs_and_the_gradients_a_clear_factor_past[etp2]
+24 failed, 923 passed, 8 skipped, 41 warnings, 19 errors, 4184 subtests passed in 555.63s (0:09:15)
+

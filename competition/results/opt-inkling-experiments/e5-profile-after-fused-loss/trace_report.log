@@ -1,0 +1,5 @@
+usage: trace_report.py [-h] [--label LABEL] [--no_collective] [--keep_going]
+                       [trace_dir]
+trace_report.py: error: no traces matching '<label>-rankNN.trace.json[.gz]' found in /mnt/halo/preview/torch
+
+__EXIT__ 2

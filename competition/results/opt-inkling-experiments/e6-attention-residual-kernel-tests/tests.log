@@ -1,0 +1,224 @@
+$ torchrun --nproc_per_node=1 tests/gpu/kernels/test_attention_residual_kernels.py ... exit 0
+NCCL version 2.31.2+cuda13.3
+
+[2026-12-07 03:28:12] modal:61:61 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):52 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-07 03:28:12] modal:61:61 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-07 03:28:12] modal:61:61 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):52 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+12/07/2026 03:28:13 - INFO - halo.runtime.process_group - World process group already has a >= timeout (0:30:00); not shortening to 0:30:00.
+12/07/2026 03:28:13 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+12/07/2026 03:28:13 - INFO - halo.runtime.process_group - Initialized distributed: backend=nccl timeout=0:30:00 world_size=1
+[Rank 0]   PASS: matches_fp64[bfloat16/bfloat16]
+[Rank 0]   PASS: matches_fp64[bfloat16/float32]
+[Rank 0]   PASS: matches_fp64[float32/float32]
+[Rank 0]   PASS: frozen_query
+[Rank 0]   PASS: negative_controls
+[Rank 0]   PASS: repeatable
+[Rank 0]   PASS: no_compile_after_warm_up
+[Rank 0]   PASS: no_warm_up_compiles_in_a_step
+[Rank 0]   PASS: tiny_mini[checkpointing=False]
+[Rank 0]   PASS: tiny_mini[checkpointing=True]
+[Rank 0]   PASS: model_warm_up
+[Rank 0] 
+--- checks ---
+[Rank 0]   matches_fp64[bfloat16/bfloat16]: PASS
+[Rank 0]   matches_fp64[bfloat16/float32]: PASS
+[Rank 0]   matches_fp64[float32/float32]: PASS
+[Rank 0]   frozen_query: PASS
+[Rank 0]   negative_controls: PASS
+[Rank 0]   repeatable: PASS
+[Rank 0]   no_compile_after_warm_up: PASS
+[Rank 0]   no_warm_up_compiles_in_a_step: PASS
+[Rank 0]   tiny_mini[checkpointing=False]: PASS
+[Rank 0]   tiny_mini[checkpointing=True]: PASS
+[Rank 0]   model_warm_up: PASS
+[Rank 0] 
+RESULT: PASS
+__HALO_TEST_RESULT__ {"status": "pass", "checks": {"matches_fp64[bfloat16/bfloat16]": true, "matches_fp64[bfloat16/float32]": true, "matches_fp64[float32/float32]": true, "frozen_query": true, "negative_controls": true, "repeatable": true, "no_compile_after_warm_up": true, "no_warm_up_compiles_in_a_step": true, "tiny_mini[checkpointing=False]": true, "tiny_mini[checkpointing=True]": true, "model_warm_up": true}, "metrics": {}}
+
+[INFO|configuration_utils.py:1154] 2026-12-07 03:29:03,235 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[INFO|configuration_utils.py:1154] 2026-12-07 03:29:04,877 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[WARNING|logging.py:340] 2026-12-07 03:29:04,946 >> `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[INFO|configuration_utils.py:1154] 2026-12-07 03:29:05,359 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+
+$ python -m pytest -q ... exit 1
+rmat = family.formats[layer]
+            for slot in family.slots:
+                expected = release.reference[_EXPERTS_KEY.format(layer=layer, weight=slot.weight)][rows]
+                if quant_format == "bf16":
+                    assert slot.scale not in experts._buffers
+                    assert torch.equal(getattr(experts, slot.weight).data, expected), f"layer {layer} {slot.weight}"
+                    continue
+                assert slot.weight not in experts._parameters
+                names = (slot.weight, slot.scale, slot.global_scale)
+                for name, dtype in zip(names, _BUFFER_DTYPES[quant_format], strict=True):
+                    if dtype is not None:
+                        assert experts._buffers[name].dtype == dtype, f"layer {layer} {name}"
+                        assert experts._buffers[name].shape[0] == local, f"layer {layer} {name}"
+            if quant_format == "bf16":
+                continue
+            banks = build_frozen_banks(experts, family.slots, 0, local, already_sharded=True)
+            for slot in family.slots:
+                bank = banks[slot.weight]
+                assert bank.quant_format == quant_format
+                assert bank.num_experts == local
+                expected = release.reference[_EXPERTS_KEY.format(layer=layer, weight=slot.weight)][rows]
+>               assert torch.equal(bank.dequantize_linear(), expected), f"layer {layer} {slot.weight}"
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               RuntimeError: Expected all tensors to be on the same device, but got other is on cpu, different from other tensors on cuda:0 (when checking argument in method wrapper_CUDA__equal)
+
+tests/cpu/parallelism/test_lazy_load_inkling2_frozen.py:180: RuntimeError
+----------------------------- Captured stderr call -----------------------------
+[INFO|configuration_utils.py:1035] 2026-12-07 03:30:34,345 >> loading configuration file /tmp/pytest-of-root/pytest-0/inkling2_frozen0/release/config.json
+[INFO|configuration_utils.py:1109] 2026-12-07 03:30:34,347 >> Model config Inkling2Config {
+  "architectures": [
+    "Inkling2ForConditionalGeneration"
+  ],
+  "dtype": "bfloat16",
+  "image_token_id": 200054,
+  "model_type": "inkling2",
+  "quantization_config": {
+    "quant_algo": "NVFP4",
+    "quant_method": "modelopt"
+  },
+  "text_config": {
+    "attention_dropout": 0.0,
+    "bos_token_id": null,
+    "conv_kernel_size": 4,
+    "d_rel": 4,
+    "eos_token_id": 2,
+    "final_logit_softcapping": 30.0,
+    "head_dim": 32,
+    "hidden_act": "silu",
+    "hidden_size": 128,
+    "initializer_range": 0.02,
+    "layer_types": [
+      "hybrid_sliding",
+      "hybrid_sliding",
+      "hybrid_sliding",
+      "hybrid_sliding",
+      "hybrid_sliding",
+      "hybrid"
+    ],
+    "log_scaling_alpha": 0.1,
+    "log_scaling_n_floor": 128000,
+    "max_position_embeddings": 1048576,
+    "mlp_gate_softcap": 4.0,
+    "mlp_up_softcap": 25.0,
+    "model_type": "inkling2_text",
+    "moe_intermediate_size": 64,
+    "n_layers_per_attn_res_block": 3,
+    "n_routed_experts": 8,
+    "num_attention_heads": 4,
+    "num_experts_per_tok": 2,
+    "num_hidden_layers": 6,
+    "num_key_value_heads": 2,
+    "pad_token_id": null,
+    "qk_l2_clip_threshold": 22.627416997969522,
+    "rel_extent": 16,
+    "rel_l2_clip_threshold": 8.0,
+    "rms_norm_eps": 1e-06,
+    "route_scale": 8.0,
+    "scoring_func": "sigmoid",
+    "sliding_window_size": 16,
+    "swa_head_dim": 32,
+    "swa_num_attention_heads": 4,
+    "swa_num_key_value_heads": 2,
+    "unpadded_vocab_size": 500,
+    "use_cache": true,
+    "vocab_size": 512
+  },
+  "transformers_version": "5.24.1",
+  "vision_config": {
+    "attention_dropout": 0.0,
+    "hidden_act": "gelu",
+    "hidden_size": 32,
+    "initializer_range": 0.02,
+    "intermediate_size": 128,
+    "layer_norm_eps": 1e-05,
+    "layer_scale_init_value": 0.1,
+    "mlp_ratio": 4.0,
+    "model_type": "inkling2_vision",
+    "num_attention_heads": 2,
+    "num_channels": 3,
+    "num_hidden_layers": 1,
+    "patch_size": 20,
+    "posemb_grid_size": 32,
+    "projection_hidden_dim": 32,
+    "projector_bias": false,
+    "rope_parameters": {
+      "rope_theta": 10000.0,
+      "rope_type": "axial"
+    },
+    "spatial_merge_size": 2,
+    "text_hidden_size": 128
+  }
+}
+
+[INFO|configuration_utils.py:1154] 2026-12-07 03:30:34,349 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false
+}
+
+[INFO|configuration_utils.py:1108] 2026-12-07 03:30:34,390 >> loading configuration file /tmp/pytest-of-root/pytest-0/inkling2_frozen0/release/generation_config.json
+[INFO|configuration_utils.py:1154] 2026-12-07 03:30:34,390 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+------------------------------ Captured log call -------------------------------
+WARNING  halo.distributed.expert_parallel.config:config.py:190 Distributed not initialized - using single process mode
+WARNING  halo.kernels.lowp.frozen_bank:log.py:78 A CUDA nvfp4 frozen expert bank of K=128 dequantizes on the eager path: the fused kernel takes K a multiple of 256.
+=============================== warnings summary ===============================
+../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/cpu/models/test_inkling2_loop.py::test_a_checkpointed_backward_recomputes_each_pass_once[True]
+tests/cpu/models/test_inkling2_loop.py::test_a_checkpointed_backward_recomputes_each_pass_once[False]
+tests/cpu/models/test_inkling2_loop.py::test_the_counts_record_names_each_layers_passes[True]
+  /usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/cpu/parallelism/test_lazy_load_inkling2_frozen.py::test_each_container_holds_this_ranks_slice[inkling2-ep1]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 123 passed, 20 warnings in 86.67s (0:01:26)
+
+

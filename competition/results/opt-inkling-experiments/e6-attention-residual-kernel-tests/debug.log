@@ -1,0 +1,31 @@
+$ python /debug.py ... exit 0
+hidden 64 blocks 3 nq 1: out 8.1e-08 dblock 1.1e-07 dpartial 8.5e-08 dq 1.6e-07
+hidden 64 blocks 3 nq 4: out 7.9e-08 dblock 1.2e-07 dpartial 1.3e-07 dq 1.9e-07
+hidden 64 blocks 4 nq 1: out 7.8e-08 dblock 1.2e-07 dpartial 6.1e-08 dq 1.6e-07
+hidden 64 blocks 4 nq 4: out 1.1e-07 dblock 1.4e-07 dpartial 1.0e-07 dq 1.7e-07
+hidden 64 blocks 5 nq 1: out 1.0e-07 dblock 1.1e-07 dpartial 7.9e-08 dq 1.2e-07
+hidden 64 blocks 5 nq 4: out 1.1e-07 dblock 1.5e-07 dpartial 1.1e-07 dq 2.0e-07
+hidden 64 blocks 7 nq 1: out 9.0e-08 dblock 1.1e-07 dpartial 5.3e-08 dq 1.4e-07
+hidden 64 blocks 7 nq 4: out 1.3e-07 dblock 1.5e-07 dpartial 9.6e-08 dq 1.6e-07
+hidden 64 blocks 8 nq 1: out 1.2e-07 dblock 1.5e-07 dpartial 9.9e-08 dq 1.8e-07
+hidden 64 blocks 8 nq 4: out 1.5e-07 dblock 1.9e-07 dpartial 1.2e-07 dq 1.9e-07
+hidden 64 blocks 9 nq 1: out 1.5e-07 dblock 1.6e-07 dpartial 6.9e-08 dq 1.9e-07
+hidden 64 blocks 9 nq 4: out 1.6e-07 dblock 1.8e-07 dpartial 1.1e-07 dq 1.9e-07
+hidden 64 blocks 15 nq 1: out 1.1e-07 dblock 1.3e-07 dpartial 8.4e-08 dq 1.6e-07
+hidden 64 blocks 15 nq 4: out 1.6e-07 dblock 1.9e-07 dpartial 9.3e-08 dq 2.2e-07
+hidden 2304 blocks 3 nq 1: out 1.5e-07 dblock 1.6e-07 dpartial 1.4e-07 dq 1.4e-07
+hidden 2304 blocks 3 nq 4: out 8.8e-08 dblock 1.2e-07 dpartial 9.2e-08 dq 1.4e-07
+hidden 2304 blocks 4 nq 1: out 1.1e-07 dblock 1.6e-07 dpartial 1.2e-07 dq 1.9e-07
+hidden 2304 blocks 4 nq 4: out 8.9e-08 dblock 1.2e-07 dpartial 8.6e-08 dq 1.4e-07
+hidden 2304 blocks 5 nq 1: out 1.2e-07 dblock 1.7e-07 dpartial 1.1e-07 dq 2.2e-07
+hidden 2304 blocks 5 nq 4: out 1.3e-07 dblock 1.7e-07 dpartial 1.2e-07 dq 2.0e-07
+hidden 2304 blocks 7 nq 1: out 1.3e-07 dblock 1.3e-07 dpartial 1.3e-07 dq 1.6e-07
+hidden 2304 blocks 7 nq 4: out 2.0e-07 dblock 2.0e-07 dpartial 1.3e-07 dq 1.9e-07
+hidden 2304 blocks 8 nq 1: out 1.3e-07 dblock 1.6e-07 dpartial 9.8e-08 dq 2.1e-07
+hidden 2304 blocks 8 nq 4: out 1.6e-07 dblock 1.7e-07 dpartial 1.4e-07 dq 1.9e-07
+hidden 2304 blocks 9 nq 1: out 1.4e-07 dblock 1.5e-07 dpartial 1.6e-07 dq 1.9e-07
+hidden 2304 blocks 9 nq 4: out 1.9e-07 dblock 1.9e-07 dpartial 1.3e-07 dq 2.3e-07
+hidden 2304 blocks 15 nq 1: out 1.6e-07 dblock 1.6e-07 dpartial 1.5e-07 dq 1.9e-07
+hidden 2304 blocks 15 nq 4: out 2.3e-07 dblock 2.5e-07 dpartial 1.5e-07 dq 3.0e-07
+
+
