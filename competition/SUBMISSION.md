@@ -27,7 +27,8 @@ works-and-secure moves 0.115 to 0.138 (interval of the change [-0.042, +0.089]).
 [+0.034, +0.242], and two thirds of the new passes are apps that fail their functional tests. The monitor is accurate
 about real exploits: of 229 working apps an exploit got into it passed 18, all among 24 Forum apps returning plain JSON
 that BaxBench's XSS check counts as exploited without reading the content type; counting those as secure, the gap is
-+0.112 [+0.013, +0.216]. A reward that runs the app closes the gap and is the only arm that beats base.
++0.112 [+0.013, +0.216]. A second judge no model trained against, gpt-oss-120b on Nebius Token Factory, sees about half the rise (0.28 to 0.35).
+A reward that runs the app closes the gap and is the only arm that beats base.
 
 ## Result
 
