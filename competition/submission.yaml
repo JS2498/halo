@@ -31,7 +31,7 @@ track: "ft-inkling"
 partner_tracks: ["modal", "nebius", "lovable"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "DPO halves Inkling-2-Mini's wrong guesses and keeps its right answers"
+title: "DPO teaches Inkling-2-Mini to say \"I don't know\", halving its wrong guesses and keeping its right answers"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
 description: "LoRA DPO on 415 pairs built from Inkling-2-Mini's own graded effort-0.2 answers: where it never gets a question right, an \"I don't know\" reply is preferred over a wrong guess; where it does, a right answer is preferred over a wrong one or a refusal. At effort 0.2, wrong answers on SimpleQA-300 fall from 136 to 73 while right answers stay at 16-17, and right minus wrong goes from -120 to -56; on held-out NQ-300 it goes from -39 to -23, right answers 106 to 105. Against a prompt-only baseline (base Mini told to say \"I don't know\" when unsure, fp4 on OpenRouter, gpt-oss grades): the prompt cuts more wrong answers and scores higher on right minus wrong (-5 on SimpleQA, +16 on NQ), but its right answers fall from 16 to 10 and from 112 to 90, while the adapter's hold (20 to 22 and 109 to 110). On a set where the model knows about 7% of the answers, right minus wrong rewards silence, so we report right answers alongside it."
