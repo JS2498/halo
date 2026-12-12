@@ -31,10 +31,10 @@ track: "opt-inkling"
 partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Inkling-2-Mini LoRA SFT 1.36x faster on one H200: fused norms, SwiGLU, head loss, attention residuals and message gates"
+title: "Inkling-2-Mini LoRA SFT 1.359x faster on one H200: fused norms, SwiGLU, head loss, attention residuals and message gates"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Inkling 2 builds its step from many small fp32 elementwise kernels and casts. Five changes in halo/models/families/inkling2.py and halo/kernels/ remove most of them: the weightless RMSNorm runs through F.rms_norm, the softcapped SwiGLU is a third activation of the fused GLU kernel pair, the softcapped LM head runs on Liger's fused loss over the kept vocabulary, and new Triton kernels run the block and message attention residuals and the message gates, one program per row with fp32 math in registers. Each kernel path has a knob to turn it off, compiles at model load, and has a GPU test against an fp64 reference with negative controls. Fewer launches and no fp32 copies of [rows, hidden] tensors raise throughput 1.39x to 1.51x at 4k tokens and above and cut peak memory, so seq 32k now fits on one H200."
+description: "Inkling 2 builds its step from many small fp32 elementwise kernels and casts. Five changes in halo/models/families/inkling2.py and halo/kernels/ remove most of them: the weightless RMSNorm runs through F.rms_norm, the softcapped SwiGLU is a third activation of the fused GLU kernel pair, the softcapped LM head runs on Liger's fused loss over the kept vocabulary, and new Triton kernels run the block and message attention residuals and the message gates, one program per row with fp32 math in registers. Each new Triton kernel has a knob to turn it off, compiles at model load, and has a GPU test against an fp64 reference with negative controls. Fewer launches and no fp32 copies of [rows, hidden] tensors raise throughput 1.39x to 1.51x at 4k tokens and above and cut peak memory, so seq 32k now fits on one H200."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it

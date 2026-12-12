@@ -17,14 +17,14 @@ update this file in the same commit as the manifest, and state no number here th
 
 <!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
 
-In an Inkling-2-Mini LoRA step at 8k tokens, small fp32 elementwise kernels and the casts around them took most of
-the GPU time. Five changes in Halo remove most of them (`halo/models/families/inkling2.py`, `halo/kernels/`). The
+In an Inkling-2-Mini LoRA step at 8k tokens, small fp32 elementwise kernels and the casts around them took the largest
+share of the GPU time, about 39%. Five changes in Halo remove most of them (`halo/models/families/inkling2.py`, `halo/kernels/`). The
 weightless RMSNorm runs through `F.rms_norm`. The experts' softcapped SwiGLU is a third activation of Halo's fused GLU
 kernel pair. The softcapped LM head runs on Liger's fused loss over the kept vocabulary rows. New Triton kernels run
 the block and message attention residuals and Mini's message gates, one program per row with fp32 math in registers
-and no fp32 copy of a `[rows, hidden]` tensor. Each kernel path compiles at model load, has a knob that turns it off,
-and has a GPU test against an fp64 reference with negative controls. Losses match, steps are faster and peak memory
-drops.
+and no fp32 copy of a `[rows, hidden]` tensor. Each new Triton kernel compiles at model load, has a knob that turns it off,
+and has a GPU test against an fp64 reference with negative controls. Losses stay inside the kit's limits, steps are
+faster and peak memory drops.
 
 ## Result
 
