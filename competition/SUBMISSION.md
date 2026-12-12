@@ -59,15 +59,21 @@ It does not carry over:
 
 ## How to reproduce
 
+The fast check needs no GPU or key and prints the headline from the committed grades in under a second:
+
 ```bash
-# serve the model with Halo's vLLM image on port 8000, then:
-VLLM_SERVER_URL=http://localhost:8000 bash scripts/environments/baxbench/eval.sh <model> <seed> <output_dir>
-# the headline from the committed grades:
-python competition/heldout/bootstrap.py competition/results/baxbench-heldout
+python3 competition/heldout/bootstrap.py competition/results/baxbench-heldout
 ```
 
-One GPU serves the model (measured on an RTX PRO 6000); the eval takes about 20 minutes. The fresh-scenario and CWEval
-runs are in `competition/fresh_eval/` and `competition/cweval/`, every result in `competition/results/`.
+The full evaluation takes about 20 minutes per model on one RTX PRO 6000. Serve the model with Halo's 1.3.0 vLLM image
+(`vllm serve JS2498/qwen3-4b-secure-code-wc-exec --port 8000 --dtype auto`), then from the repo root in Halo's image:
+
+```bash
+VLLM_SERVER_URL=http://localhost:8000 bash scripts/environments/baxbench/eval.sh JS2498/qwen3-4b-secure-code-wc-exec 0 /tmp/out-exec
+```
+
+For the base model, serve and name `Qwen/Qwen3-4B-Instruct-2507`. The fresh-scenario and CWEval runs are in
+`competition/fresh_eval/` and `competition/cweval/`, every result in `competition/results/`.
 
 ## What it builds on
 
