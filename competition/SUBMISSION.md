@@ -17,14 +17,15 @@ update this file in the same commit as the manifest, and state no number here th
 
 <!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
 
-In an Inkling-2-Mini LoRA step at 8k tokens, small fp32 elementwise kernels and the casts around them took the largest
-share of the GPU time. Five changes in Halo remove most of them (`halo/models/families/inkling2.py`, `halo/kernels/`). The
-weightless RMSNorm runs through `F.rms_norm`. The experts' softcapped SwiGLU is a third activation of Halo's fused GLU
-kernel pair. The softcapped LM head runs on Liger's fused loss over the kept vocabulary rows. New Triton kernels run
-the block and message attention residuals and Mini's message gates, one program per row with fp32 math in registers
-and no fp32 copy of a `[rows, hidden]` tensor. Each new Triton kernel compiles at model load, has a knob that turns it off,
-and has a GPU test against an fp64 reference with negative controls. Losses stay inside the kit's limits, steps are
-faster and peak memory drops.
+We profiled the reference row's own config before changing anything. Small fp32 elementwise kernels from Inkling 2's
+per-block modules, and the casts around them, took more GPU time than the expert matrix multiplies, and each later
+profile picked the next change. Five changes in `halo/models/families/inkling2.py`, `halo/kernels/` and Halo's Liger
+path remove most of that work: `F.rms_norm` for the weightless norm, a softcapped activation in the fused GLU kernels,
+Liger's fused loss for the softcapped head, and Triton kernels for the attention residuals and message gates. The fused
+loss never builds the fp32 logits, which is what lets seq 32k fit. Each new Triton kernel compiles at model load, can
+be switched off, and has a GPU test against an fp64 reference with negative controls. Losses stay inside the kit's
+limits on every repeat; the profiles, previews and first kit run behind each change are in
+`competition/results/opt-inkling-experiments/`.
 
 ## Result
 
@@ -74,7 +75,7 @@ Nothing outside Halo and its pinned dependencies: the changes extend Halo's fuse
 <!-- Where it does not help, what it costs, what you did not test. -->
 
 At 1k tokens and batch 1 the gain is within noise, and at 2k tokens and batch 1 it is 6.9%: short steps are
-launch-bound. Seq 32k fits only with the change, so it has no speedup to report. The batch sizes are the base's largest;
+launch-bound, and they vary across hosts on the base alone, so their scores can move on a rerun. Seq 32k fits only with the change, so it has no speedup to report. The batch sizes are the base's largest;
 the lower peak memory would allow larger batches, which were not measured. Measured on H200 only, and only on the LoRA
 row; a full fine-tune of Mini runs the same modules but was not measured.
 
