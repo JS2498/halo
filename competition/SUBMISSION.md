@@ -13,6 +13,11 @@ update this file in the same commit as the manifest, and state no number here th
 - Team lead: @JS2498
 - Branch of the public fork that holds the final code: opt-inkling
 
+## Links
+
+- Writeup: https://fasterlorapost-trainingforinkling-2-mini.lovable.app
+- Code: https://github.com/JS2498/halo/tree/opt-inkling
+- Post: https://x.com/JS_2498/status/2131871526026870946
 ## What changed and why
 
 <!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
