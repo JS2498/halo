@@ -176,7 +176,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Modal: one H200 for the full reference-row comparison of the base and head commits (scripts/cloud/modal_reference_compare.py). Lovable: the visual version of the writeup, with the profiles, the per-point results and the checks as charts."          # which partner platforms you used, and for what
-  url: "https://fusion-field-notes.lovable.app"           # where to look at what you built, for example a demo
+  url: "https://fasterlorapost-trainingforinkling-2-mini.lovable.app"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -205,7 +205,7 @@ final_review: true
 #      for example trajectories.tar.gz.
 trajectories: ["https://huggingface.co/datasets/JS2498/halo-competition-trajectories"]
 builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: "https://fusion-field-notes.lovable.app"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://fasterlorapost-trainingforinkling-2-mini.lovable.app"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
