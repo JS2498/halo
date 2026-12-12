@@ -150,7 +150,7 @@ optimization:
   dataset: "HuggingFaceH4/ultrachat_200k"
   subset: "train_sft"
   dataset_reason: "The reference row inkling2-mini-sft-lora-1gpu fixes its data to UltraChat 200k (rows.yaml); the kit measured both commits on it."
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
+  post: "https://x.com/JS_2498/status/2131871526026870946"          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
                     # optimization, with a link to your writeup. Recommended for your final submission.
 
 # ------------------------------------------------------------------------------------------------------------
