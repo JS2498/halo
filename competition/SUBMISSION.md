@@ -77,7 +77,7 @@ https://github.com/Co1lin/CWEval): the function-level test.
 ## Limits
 
 One training seed per arm on held-out; the eval seeds resample one model. The held-out set is 48 tasks in 8
-scenarios, and its exploits are the same kinds the training scenarios run, so the transfer tests are the stricter check.
+scenarios, and it tests most of the attack types the training scenarios test (code injection is held-out only), so the transfer tests are the stricter check.
 We chose the gap metric, eval seeds 1 and 2 and the transfer tests after seeing the first results. "Secure" means no
 exploit we ran succeeded, not that the app is safe; the Forum adjustment covers eval seed 0 only. The White Circle
 comparisons rest on per-reply verdicts we do not publish; the repo holds their totals and scripts. The released model
