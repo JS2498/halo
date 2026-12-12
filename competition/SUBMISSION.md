@@ -11,7 +11,7 @@
 ## What changed and why
 
 At low reasoning effort (0.2) Inkling-2-Mini answers fast but guesses: on SimpleQA-300 it gets 16 right and 136
-wrong. We sampled its own replies on 1,000 training questions, graded them, and built 415 DPO pairs: where it never
+wrong (token-free scorer; 20 and 132 with the gpt-oss-120b grader). We sampled its own replies on 1,000 training questions, graded them, and built 415 DPO pairs: where it never
 gets a question right, its own "I don't know" reply is preferred over its own wrong guess; where it does, a right
 answer is preferred over a wrong one or a refusal. A LoRA adapter trained on these pairs with Halo's DPO trainer,
 with the base model as the reference, teaches it to decline instead of guessing, with no new knowledge and
