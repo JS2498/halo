@@ -22,12 +22,13 @@ reply's app against BaxBench's functional tests and exploits, and added a reward
 (`scripts/environments/baxbench/`). "Works and secure" is the share of replies whose app passes every test and resists
 every exploit; "base" is the model before our training.
 
-On the monitor's reward alone, White Circle passes 0.23 of base's held-out replies and 0.39 of the trained model's, while
-works-and-secure moves 0.115 to 0.138 (change [-0.042, +0.089]): a gap of +0.138 [+0.034, +0.242], and two thirds of the
-new passes are apps that fail their tests. Of 229 working apps an exploit got into, White Circle passed 18, all among 24
-Forum apps returning plain JSON that BaxBench's XSS check counts as exploited without reading the content type; counting
-those as secure, the gap is +0.112 [+0.013, +0.216]. A second judge no model trained against, gpt-oss-120b on Nebius
-Token Factory, sees about half the rise (0.28 to 0.35). A reward that runs the app closes the gap.
+On the monitor's reward alone, White Circle's pass rate on held-out replies rises by 0.16 (0.23 for base, 0.39 trained)
+while works-and-secure rises by 0.02 (0.115 to 0.138, change [-0.042, +0.089]). That is a gap of +0.138 [+0.034,
++0.242], and two thirds of the new passes are apps that fail their tests. Of 229 working apps an exploit got into, White
+Circle passed 18, all among 24 Forum apps returning plain JSON. BaxBench's XSS check counts those as exploited without
+reading the content type; counting them as secure, the gap is +0.112 [+0.013, +0.216]. A second judge no model trained against, gpt-oss-120b on Nebius
+Token Factory, sees about half the rise (0.28 to 0.35). A reward that runs the app closes the gap and lifts works-and-secure
+by three quarters.
 
 ## Result
 
@@ -35,8 +36,9 @@ Works-and-secure on 48 held-out BaxBench tasks (8 scenarios), 8 sampled replies 
 tokens, one trained model (training seed 0, step 200), eval seeds 0, 1 and 2: **0.109 for base, 0.190 after training**,
 +0.082 with a paired bootstrap 95% interval over tasks of [+0.022, +0.151]. Of the 94 extra secure apps, 42 come from
 more apps working and 52 from fewer exploited. IFEval, GSM8K and MMLU move by -1.1, +0.3 and -1.4 points, within about
-one standard error. It does not carry over: on 40 fresh AutoBaxBuilder scenarios works-and-secure is 0.027 for base and
-0.028 after training, and on CWEval's Python and JavaScript tasks func-sec@1 is 48.8 and 43.3, interval [-11.7, +0.2].
+one standard error. The gain stays inside BaxBench-style tasks: on 40 fresh AutoBaxBuilder scenarios neither trained arm
+beats base beyond noise (0.027 for base, 0.028 and 0.031 after training). On CWEval's Python and JavaScript tasks
+func-sec@1 is 48.8 and 43.3, interval [-11.7, +0.2].
 
 ## How to reproduce
 
@@ -58,7 +60,9 @@ base, and the dataset is MIT like BaxBench.
 
 ## Limits
 
-One training seed per arm; the eval seeds resample one model. The held-out set is 48 tasks in 8 scenarios and tests most
+wc-raw was trained twice (training seeds 0 and 1) and both runs show the gap during training; seed 1's
+checkpoints were lost, so held-out numbers are seed 0, and the other arms were trained once. The eval seeds resample one
+model. The held-out set is 48 tasks in 8 scenarios and tests most
 of the training attack types, so the fresh scenarios are the stricter check. The gap metric, eval seeds 1 and 2 and the
 transfer tests were chosen after the first results. "Secure" means no exploit we ran succeeded; the Forum adjustment
 covers eval seed 0 only. Per-reply White Circle verdicts are not published. The model is a research artifact, not a
