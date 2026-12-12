@@ -35,10 +35,10 @@ adapter**. Wrong answers fall from 136 to 73 and right answers stay at 16-17.
 ## How to reproduce
 
 ```bash
-bash competition/ft-inkling/pipeline/eval.sh simpleqa300 /tmp/ft-inkling-eval <adapter>
+bash competition/ft-inkling/pipeline/eval.sh simpleqa300 /tmp/ft-inkling-eval JS2498/inkling-2-mini-abstain-dpo-lora
 ```
 
-One H200, 50-56 minutes. Without `<adapter>` it scores the base model. Run from a clean tree of this branch on the
+One H200, 50-56 minutes. Leave out the adapter argument and it scores the base model. Run from a clean tree of this branch on the
 public image, it gave the same 300 replies on each side as the first pass, twice (`competition/ft-inkling/results/fresh-tree-check`, `results/pass3`). Training:
 `python scripts/training/preference/dpo.py competition/ft-inkling/pipeline/ft-inkling-dpo.yaml`.
 
