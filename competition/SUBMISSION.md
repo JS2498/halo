@@ -52,7 +52,9 @@ The second needs a vLLM server for the model from Halo's 1.3.0 vLLM image and ta
 ## What it builds on
 
 BaxBench (MIT, https://github.com/logic-star-ai/baxbench), AutoBaxBuilder (MIT, https://github.com/eth-sri/AutoBaxBuilder)
-and CWEval (Apache-2.0, https://github.com/Co1lin/CWEval).
+and CWEval (Apache-2.0, https://github.com/Co1lin/CWEval). Licences follow section 6.2 of the Terms. The change to
+`prepare_baxbench_prompts.py` is under the Halo License and our new code is Apache-2.0. The model is Apache-2.0 like its
+base, and the dataset is MIT like BaxBench.
 
 ## Limits
 
