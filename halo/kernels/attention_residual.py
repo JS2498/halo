@@ -5,6 +5,8 @@ query count and input dtypes serves every row count."""
 
 from __future__ import annotations
 
+import itertools
+
 import torch
 import triton
 import triton.language as tl
@@ -218,12 +220,12 @@ def warm_attention_residual_kernels(
     max_blocks: int,
     hidden: int,
     eps: float,
-    query_grad: bool,
 ) -> None:
     """Compile the forward and backward for every padded block count up to ``max_blocks`` finished blocks, each query
-    count, and each pair of block and partial dtypes from ``state_dtypes``. Rank-local."""
+    count, each pair of block and partial dtypes from ``state_dtypes``, and a trained and a frozen query: PEFT freezes
+    the queries after the load-time warm-up. Rank-local."""
     block_counts = sorted({triton.next_power_of_2(n + 1) - 1 for n in range(max_blocks + 1)})
-    for queries in query_counts:
+    for queries, query_grad in itertools.product(query_counts, (False, True)):
         query = torch.zeros(queries, hidden, device=device, dtype=torch.float32, requires_grad=query_grad)
         for blocks in block_counts:
             for block_dtype in state_dtypes:

@@ -1,0 +1,67 @@
+NCCL version 2.31.2+cuda13.3
+
+[2026-12-12 07:19:14] modal:261:261 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):52 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-12 07:19:14] modal:261:261 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-12 07:19:14] modal:261:261 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):52 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+12/12/2026 07:19:14 - INFO - halo.runtime.process_group - World process group already has a >= timeout (0:30:00); not shortening to 0:30:00.
+12/12/2026 07:19:14 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+12/12/2026 07:19:14 - INFO - halo.runtime.process_group - Initialized distributed: backend=nccl timeout=0:30:00 world_size=1
+[Rank 0]   PASS: matches_fp64[float32/float32/float32]
+[Rank 0]   PASS: matches_fp64[float32/float32/bfloat16]
+[Rank 0]   PASS: matches_fp64[bfloat16/float32/float32]
+[Rank 0]   PASS: matches_fp64[bfloat16/float32/bfloat16]
+[Rank 0]   PASS: matches_fp64[bfloat16/bfloat16/float32]
+[Rank 0]   PASS: matches_fp64[bfloat16/bfloat16/bfloat16]
+[Rank 0]   PASS: negative_controls
+[Rank 0]   PASS: repeatable
+[Rank 0]   PASS: no_compile_after_warm_up
+[Rank 0]   PASS: no_warm_up_compiles_in_a_step
+[INFO|configuration_utils.py:1154] 2026-12-12 07:19:26,620 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[Rank 0]   PASS: tiny_mini[checkpointing=False]
+[INFO|configuration_utils.py:1154] 2026-12-12 07:19:27,612 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[WARNING|logging.py:340] 2026-12-12 07:19:27,689 >> `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[Rank 0]   PASS: tiny_mini[checkpointing=True]
+[INFO|configuration_utils.py:1154] 2026-12-12 07:19:28,215 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[Rank 0]   PASS: model_warm_up
+[Rank 0] 
+--- checks ---
+[Rank 0]   matches_fp64[float32/float32/float32]: PASS
+[Rank 0]   matches_fp64[float32/float32/bfloat16]: PASS
+[Rank 0]   matches_fp64[bfloat16/float32/float32]: PASS
+[Rank 0]   matches_fp64[bfloat16/float32/bfloat16]: PASS
+[Rank 0]   matches_fp64[bfloat16/bfloat16/float32]: PASS
+[Rank 0]   matches_fp64[bfloat16/bfloat16/bfloat16]: PASS
+[Rank 0]   negative_controls: PASS
+[Rank 0]   repeatable: PASS
+[Rank 0]   no_compile_after_warm_up: PASS
+[Rank 0]   no_warm_up_compiles_in_a_step: PASS
+[Rank 0]   tiny_mini[checkpointing=False]: PASS
+[Rank 0]   tiny_mini[checkpointing=True]: PASS
+[Rank 0]   model_warm_up: PASS
+[Rank 0] 
+RESULT: PASS
+__HALO_TEST_RESULT__ {"status": "pass", "checks": {"matches_fp64[float32/float32/float32]": true, "matches_fp64[float32/float32/bfloat16]": true, "matches_fp64[bfloat16/float32/float32]": true, "matches_fp64[bfloat16/float32/bfloat16]": true, "matches_fp64[bfloat16/bfloat16/float32]": true, "matches_fp64[bfloat16/bfloat16/bfloat16]": true, "negative_controls": true, "repeatable": true, "no_compile_after_warm_up": true, "no_warm_up_compiles_in_a_step": true, "tiny_mini[checkpointing=False]": true, "tiny_mini[checkpointing=True]": true, "model_warm_up": true}, "metrics": {}}
+
+__EXIT__ 0

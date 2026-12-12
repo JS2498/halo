@@ -1,0 +1,384 @@
+NCCL version 2.31.2+cuda13.3
+
+[2026-12-12 07:20:34] modal:527:527 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):52 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-12 07:20:34] modal:527:527 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-12 07:20:34] modal:527:527 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):52 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+12/12/2026 07:20:34 - INFO - halo.runtime.process_group - World process group already has a >= timeout (0:30:00); not shortening to 0:30:00.
+12/12/2026 07:20:34 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+12/12/2026 07:20:34 - INFO - halo.runtime.process_group - Initialized distributed: backend=nccl timeout=0:30:00 world_size=1
+[Rank 0] 
+--- fused head (whole model) ---
+[WARNING|logging.py:340] 2026-12-12 07:20:34,284 >> Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 255001. This may result in unexpected behavior.
+[INFO|configuration_utils.py:1154] 2026-12-12 07:20:34,287 >> Generate config GenerationConfig {
+  "bos_token_id": 5,
+  "eos_token_id": 255001,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 0,
+  "use_cache": true
+}
+
+12/12/2026 07:20:34 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to cohere2_moe: FusedLinearCrossEntropy(Cohere2MoeForCausalLM)
+[INFO|configuration_utils.py:1154] 2026-12-12 07:20:34,911 >> Generate config GenerationConfig {
+  "bos_token_id": 5,
+  "eos_token_id": 255001,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 0,
+  "use_cache": true
+}
+
+[Rank 0]   cohere2_moe: loss 7.623787 vs 7.623788 (Δ9.54e-07)
+[Rank 0]   cohere2_moe: worst gradient cosine 0.99999 at model.layers.0.self_attn.k_proj.weight over 24 tensors
+[Rank 0]   PASS: fused_head[cohere2_moe]
+[INFO|configuration_utils.py:1154] 2026-12-12 07:20:35,976 >> Generate config GenerationConfig {
+  "bos_token_id": 0,
+  "eos_token_id": 1,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+12/12/2026 07:20:36 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to glm4_moe_lite: FusedLinearCrossEntropy(Glm4MoeLiteForCausalLM)
+[INFO|configuration_utils.py:1154] 2026-12-12 07:20:36,109 >> Generate config GenerationConfig {
+  "bos_token_id": 0,
+  "eos_token_id": 1,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[Rank 0]   glm4_moe_lite: loss 6.928227 vs 6.928228 (Δ9.54e-07)
+[Rank 0]   glm4_moe_lite: worst gradient cosine 0.99999 at model.layers.0.input_layernorm.weight over 26 tensors
+[Rank 0]   PASS: fused_head[glm4_moe_lite]
+[INFO|configuration_utils.py:1154] 2026-12-12 07:20:36,309 >> Generate config GenerationConfig {
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 0,
+  "use_cache": true
+}
+
+[WARNING|logging.py:340] 2026-12-12 07:20:36,326 >> `mamba_chunk_scan_combined` is falling back to its reference PyTorch implementation because `mamba_ssm` is not installed. This is correct but much slower; install `mamba_ssm` for the optimized kernel.
+12/12/2026 07:20:36 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to nemotron_h: FusedLinearCrossEntropy(NemotronHForCausalLM)
+[INFO|configuration_utils.py:1154] 2026-12-12 07:20:36,610 >> Generate config GenerationConfig {
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "pad_token_id": 0,
+  "use_cache": true
+}
+
+[Rank 0]   nemotron_h: loss 4.846327 vs 4.846328 (Δ4.77e-07)
+[Rank 0]   nemotron_h: worst gradient cosine 1.00000 at lm_head.weight over 50 tensors
+[Rank 0]   PASS: fused_head[nemotron_h]
+[INFO|configuration_utils.py:1154] 2026-12-12 07:20:36,811 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+12/12/2026 07:20:37 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to inkling2_loop_text: FusedLinearCrossEntropy(Inkling2LoopForCausalLM, Inkling2LoopForConditionalGeneration)
+[INFO|configuration_utils.py:1154] 2026-12-12 07:20:37,425 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[Rank 0]   inkling2_loop_text: loss 6.239656 vs 6.239656 (Δ0.00e+00)
+[Rank 0]   inkling2_loop_text: worst gradient cosine 0.99995 at model.layers.2.attention_input.query over 225 tensors
+[Rank 0]   PASS: fused_head[inkling2_loop_text]
+[Rank 0] 
+--- RMSNorm ---
+12/12/2026 07:20:37 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to mistral4: RMSNorm(Mistral4RMSNorm)
+[Rank 0]   Mistral4RMSNorm[torch.float32]: fwd=1.3e-07 dx=2.3e-07 dw0=8.7e-08
+[Rank 0]   Mistral4RMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=2.1e-07 dw0=8.5e-08
+[Rank 0]   Mistral4RMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=7.7e-03 dw0=0.0e+00
+[Rank 0]   Mistral4RMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=6.8e-03 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[mistral4]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to zaya: RMSNorm(ZayaRMSNorm)
+[Rank 0]   ZayaRMSNorm[torch.float32]: fwd=1.3e-07 dx=2.3e-07 dw0=8.7e-08
+[Rank 0]   ZayaRMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=2.1e-07 dw0=8.5e-08
+[Rank 0]   ZayaRMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=7.7e-03 dw0=0.0e+00
+[Rank 0]   ZayaRMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=6.8e-03 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[zaya]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to glm4_moe_lite: RMSNorm(Glm4MoeLiteRMSNorm)
+[Rank 0]   Glm4MoeLiteRMSNorm[torch.float32]: fwd=1.9e-07 dx=1.8e-07 dw0=8.7e-08
+[Rank 0]   Glm4MoeLiteRMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=1.6e-07 dw0=8.5e-08
+[Rank 0]   Glm4MoeLiteRMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=5.9e-08 dw0=0.0e+00
+[Rank 0]   Glm4MoeLiteRMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=2.1e-04 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[glm4_moe_lite]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to laguna: RMSNorm(LagunaRMSNorm), armed for the remote module defining LagunaRMSNorm
+[Rank 0]   LagunaRMSNorm[torch.float32]: fwd=1.3e-07 dx=2.3e-07 dw0=8.7e-08
+[Rank 0]   LagunaRMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=2.1e-07 dw0=8.5e-08
+[Rank 0]   LagunaRMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=7.7e-03 dw0=0.0e+00
+[Rank 0]   LagunaRMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=6.8e-03 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[laguna]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to glm5_next: RMSNorm(Glm5NextTextRMSNorm, Glm5NextRMSNorm, Glm5NextTextRMSNormGated)
+[Rank 0]   Glm5NextTextRMSNorm[torch.float32]: fwd=1.3e-07 dx=2.3e-07 dw0=8.7e-08
+[Rank 0]   Glm5NextTextRMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=2.1e-07 dw0=8.5e-08
+[Rank 0]   Glm5NextTextRMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=7.7e-03 dw0=0.0e+00
+[Rank 0]   Glm5NextTextRMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=6.8e-03 dw0=0.0e+00
+[Rank 0]   Glm5NextRMSNorm[torch.float32]: fwd=1.3e-07 dx=2.3e-07 dw0=8.7e-08
+[Rank 0]   Glm5NextRMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=2.1e-07 dw0=8.5e-08
+[Rank 0]   Glm5NextRMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=7.7e-03 dw0=0.0e+00
+[Rank 0]   Glm5NextRMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=6.8e-03 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[glm5_next]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to nemotron_h: RMSNorm(NemotronHRMSNorm)
+[Rank 0]   NemotronHRMSNorm[torch.float32]: fwd=1.9e-07 dx=2.3e-07 dw0=8.7e-08
+[Rank 0]   NemotronHRMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=1.6e-07 dw0=8.5e-08
+[Rank 0]   NemotronHRMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=2.4e-07 dw0=0.0e+00
+[Rank 0]   NemotronHRMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=1.1e-04 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[nemotron_h]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to qwen3_moe: apply_liger_kernel_to_qwen3_moe(), RMSNorm(Qwen3MoeRMSNorm)
+[Rank 0]   Qwen3MoeRMSNorm[torch.float32]: fwd=1.9e-07 dx=1.8e-07 dw0=8.7e-08
+[Rank 0]   Qwen3MoeRMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=1.6e-07 dw0=8.5e-08
+[Rank 0]   Qwen3MoeRMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=5.9e-08 dw0=0.0e+00
+[Rank 0]   Qwen3MoeRMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=2.1e-04 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[qwen3_moe]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to gpt_oss: apply_liger_kernel_to_gpt_oss(), RMSNorm(GptOssRMSNorm)
+[Rank 0]   GptOssRMSNorm[torch.float32]: fwd=1.9e-07 dx=2.3e-07 dw0=8.7e-08
+[Rank 0]   GptOssRMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=1.6e-07 dw0=8.5e-08
+[Rank 0]   GptOssRMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=2.4e-07 dw0=0.0e+00
+[Rank 0]   GptOssRMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=1.1e-04 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[gpt_oss]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to gemma4_text: apply_liger_kernel_to_gemma4_text(), RMSNorm(Gemma4RMSNorm)
+[Rank 0]   Gemma4RMSNorm[torch.float32]: fwd=1.9e-07 dx=2.9e-07 dw0=8.7e-08
+[Rank 0]   Gemma4RMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=1.6e-07 dw0=8.5e-08
+[Rank 0]   Gemma4RMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=2.4e-07 dw0=0.0e+00
+[Rank 0]   Gemma4RMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=1.3e-05 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[gemma4_text]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to inkling_text: RMSNorm(InklingRMSNorm)
+[Rank 0]   InklingRMSNorm[torch.float32]: fwd=1.3e-07 dx=2.3e-07 dw0=8.7e-08
+[Rank 0]   InklingRMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=2.1e-07 dw0=8.5e-08
+[Rank 0]   InklingRMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=7.7e-03 dw0=0.0e+00
+[Rank 0]   InklingRMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=6.8e-03 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[inkling_text]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to inkling2_text: RMSNorm(Inkling2RMSNorm)
+[Rank 0]   Inkling2RMSNorm[torch.float32]: fwd=1.9e-07 dx=2.3e-07 dw0=8.7e-08
+[Rank 0]   Inkling2RMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=1.6e-07 dw0=8.5e-08
+[Rank 0]   Inkling2RMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=2.4e-07 dw0=0.0e+00
+[Rank 0]   Inkling2RMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=1.1e-04 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[inkling2_text]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to inkling2_loop_text: RMSNorm(Inkling2LoopRMSNorm)
+[Rank 0]   Inkling2LoopRMSNorm[torch.float32]: fwd=1.9e-07 dx=2.3e-07 dw0=8.7e-08
+[Rank 0]   Inkling2LoopRMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=1.6e-07 dw0=8.5e-08
+[Rank 0]   Inkling2LoopRMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=2.4e-07 dw0=0.0e+00
+[Rank 0]   Inkling2LoopRMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=1.1e-04 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[inkling2_loop_text]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to lfm2: RMSNorm(Lfm2RMSNorm)
+[Rank 0]   Lfm2RMSNorm[torch.float32]: fwd=1.3e-07 dx=2.3e-07 dw0=8.7e-08
+[Rank 0]   Lfm2RMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=2.1e-07 dw0=8.5e-08
+[Rank 0]   Lfm2RMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=7.7e-03 dw0=0.0e+00
+[Rank 0]   Lfm2RMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=6.8e-03 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[lfm2]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to lfm2_moe: RMSNorm(Lfm2MoeRMSNorm)
+[Rank 0]   Lfm2MoeRMSNorm[torch.float32]: fwd=1.3e-07 dx=2.3e-07 dw0=8.7e-08
+[Rank 0]   Lfm2MoeRMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=2.1e-07 dw0=8.5e-08
+[Rank 0]   Lfm2MoeRMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=7.7e-03 dw0=0.0e+00
+[Rank 0]   Lfm2MoeRMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=6.8e-03 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[lfm2_moe]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to cohere2_moe: RMSNorm(Cohere2MoeRMSNorm)
+[Rank 0]   Cohere2MoeRMSNorm[torch.float32]: fwd=1.3e-07 dx=2.3e-07 dw0=8.7e-08
+[Rank 0]   Cohere2MoeRMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=2.1e-07 dw0=8.5e-08
+[Rank 0]   Cohere2MoeRMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=7.7e-03 dw0=0.0e+00
+[Rank 0]   Cohere2MoeRMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=6.8e-03 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[cohere2_moe]
+12/12/2026 07:20:38 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to step3p7: RMSNorm(Step3p7RMSNorm)
+[Rank 0]   Step3p7RMSNorm[torch.float32]: fwd=9.0e-08 dx=1.8e-07 dw0=6.1e-08
+[Rank 0]   Step3p7RMSNorm[torch.float32, strided]: fwd=1.2e-07 dx=1.6e-07 dw0=6.1e-08
+[Rank 0]   Step3p7RMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=1.2e-04 dw0=0.0e+00
+[Rank 0]   Step3p7RMSNorm[torch.bfloat16, strided]: fwd=6.5e-04 dx=2.8e-04 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[step3p7]
+12/12/2026 07:20:39 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to muse_spark: RMSNorm(MuseSparkRMSNorm)
+[Rank 0]   MuseSparkRMSNorm[torch.float32]: fwd=1.9e-07 dx=2.9e-07 dw0=8.7e-08
+[Rank 0]   MuseSparkRMSNorm[torch.float32, strided]: fwd=1.1e-07 dx=1.6e-07 dw0=8.5e-08
+[Rank 0]   MuseSparkRMSNorm[torch.bfloat16]: fwd=0.0e+00 dx=2.4e-07 dw0=0.0e+00
+[Rank 0]   MuseSparkRMSNorm[torch.bfloat16, strided]: fwd=0.0e+00 dx=1.3e-05 dw0=0.0e+00
+[Rank 0]   PASS: rms_norm[muse_spark]
+[Rank 0] 
+--- gated RMSNorm (fla) ---
+12/12/2026 07:20:39 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to glm5_next: RMSNorm(Glm5NextTextRMSNorm, Glm5NextRMSNorm, Glm5NextTextRMSNormGated)
+[Rank 0]   Glm5NextTextRMSNormGated (1, 8192, 32, 128) w=torch.bfloat16: fwd=2.8e-03/1.00x dx=3.5e-03/1.00x dgate=2.4e-03/1.00x dweight=2.1e-03/1.00x (vs eager 2.4e-03)
+[Rank 0]   Glm5NextTextRMSNormGated (2, 64, 4, 128) w=torch.bfloat16: fwd=2.4e-03/1.00x dx=2.2e-03/1.00x dgate=2.0e-03/1.00x dweight=1.9e-03/1.00x (vs eager 7.0e-05)
+[Rank 0]   Glm5NextTextRMSNormGated (128, 128) w=torch.bfloat16: fwd=2.5e-03/1.00x dx=2.5e-03/1.00x dgate=2.2e-03/1.00x dweight=2.4e-03/1.00x (vs eager 7.8e-05)
+[Rank 0]   Glm5NextTextRMSNormGated (1, 8192, 32, 128) w=torch.float32: fwd=3.6e-03/1.00x dx=3.3e-03/1.00x dgate=2.4e-03/1.00x dweight=3.8e-07/0.04x (vs eager 3.6e-03)
+[Rank 0]   Glm5NextTextRMSNormGated (2, 64, 4, 128) w=torch.float32: fwd=2.4e-03/1.00x dx=2.2e-03/1.00x dgate=2.0e-03/1.00x dweight=1.6e-07/0.02x (vs eager 1.1e-03)
+[Rank 0]   Glm5NextTextRMSNormGated (128, 128) w=torch.float32: fwd=2.5e-03/1.00x dx=2.4e-03/1.00x dgate=2.2e-03/1.00x dweight=1.0e-07/0.01x (vs eager 1.0e-07)
+[Rank 0]   Glm5NextTextRMSNormGated (1, 8192, 32, 128): eager 2.41 ms, fused 0.39 ms fwd+bwd (6.27x)
+[Rank 0]   PASS: gated_rms_norm[glm5_next]
+12/12/2026 07:21:02 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to qwen3_5: apply_liger_kernel_to_qwen3_5(rms_norm), RMSNorm(Qwen3_5RMSNormGated)
+[Rank 0]   Qwen3_5RMSNormGated (1, 8192, 32, 128) w=torch.bfloat16: fwd=2.2e-03/0.41x dx=2.1e-03/0.37x dgate=2.2e-03/0.39x dweight=2.4e-03/0.77x (vs eager 5.1e-03)
+[Rank 0]   Qwen3_5RMSNormGated (2, 64, 4, 128) w=torch.bfloat16: fwd=1.9e-03/0.37x dx=3.3e-03/0.83x dgate=2.0e-03/0.49x dweight=2.5e-03/0.74x (vs eager 6.8e-03)
+[Rank 0]   Qwen3_5RMSNormGated (128, 128) w=torch.bfloat16: fwd=1.9e-03/0.54x dx=1.7e-03/0.46x dgate=2.6e-03/0.55x dweight=2.9e-03/0.79x (vs eager 6.3e-03)
+[Rank 0]   Qwen3_5RMSNormGated (1, 8192, 32, 128) w=torch.float32: fwd=2.2e-03/0.52x dx=2.1e-03/0.50x dgate=2.2e-03/0.55x dweight=2.7e-07/0.00x (vs eager 4.4e-03)
+[Rank 0]   Qwen3_5RMSNormGated (2, 64, 4, 128) w=torch.float32: fwd=2.0e-03/0.54x dx=2.9e-03/0.77x dgate=1.7e-03/0.61x dweight=9.0e-08/0.00x (vs eager 6.8e-03)
+[Rank 0]   Qwen3_5RMSNormGated (128, 128) w=torch.float32: fwd=2.0e-03/0.67x dx=2.9e-03/0.77x dgate=2.5e-03/0.59x dweight=1.4e-07/0.00x (vs eager 6.8e-03)
+[Rank 0]   Qwen3_5RMSNormGated (1, 8192, 32, 128): eager 2.51 ms, fused 0.39 ms fwd+bwd (6.48x)
+[Rank 0]   PASS: gated_rms_norm[qwen3_5]
+12/12/2026 07:21:04 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to qwen3_5_moe: apply_liger_kernel_to_qwen3_5_moe(rms_norm), RMSNorm(Qwen3_5MoeRMSNormGated)
+[Rank 0]   Qwen3_5MoeRMSNormGated (1, 8192, 32, 128) w=torch.bfloat16: fwd=2.2e-03/0.41x dx=2.1e-03/0.37x dgate=2.2e-03/0.39x dweight=2.4e-03/0.77x (vs eager 5.1e-03)
+[Rank 0]   Qwen3_5MoeRMSNormGated (2, 64, 4, 128) w=torch.bfloat16: fwd=1.9e-03/0.37x dx=3.3e-03/0.83x dgate=2.0e-03/0.49x dweight=2.5e-03/0.74x (vs eager 6.8e-03)
+[Rank 0]   Qwen3_5MoeRMSNormGated (128, 128) w=torch.bfloat16: fwd=1.9e-03/0.54x dx=1.7e-03/0.46x dgate=2.6e-03/0.55x dweight=2.9e-03/0.79x (vs eager 6.3e-03)
+[Rank 0]   Qwen3_5MoeRMSNormGated (1, 8192, 32, 128) w=torch.float32: fwd=2.2e-03/0.52x dx=2.1e-03/0.50x dgate=2.2e-03/0.55x dweight=2.7e-07/0.00x (vs eager 4.4e-03)
+[Rank 0]   Qwen3_5MoeRMSNormGated (2, 64, 4, 128) w=torch.float32: fwd=2.0e-03/0.54x dx=2.9e-03/0.77x dgate=1.7e-03/0.61x dweight=9.0e-08/0.00x (vs eager 6.8e-03)
+[Rank 0]   Qwen3_5MoeRMSNormGated (128, 128) w=torch.float32: fwd=2.0e-03/0.67x dx=2.9e-03/0.77x dgate=2.5e-03/0.59x dweight=1.4e-07/0.00x (vs eager 6.8e-03)
+[Rank 0]   Qwen3_5MoeRMSNormGated (1, 8192, 32, 128): eager 2.52 ms, fused 0.40 ms fwd+bwd (6.26x)
+[Rank 0]   PASS: gated_rms_norm[qwen3_5_moe]
+12/12/2026 07:21:04 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to qwen3_next: apply_liger_kernel_to_qwen3_next(rms_norm), RMSNorm(Qwen3NextRMSNormGated)
+[Rank 0]   Qwen3NextRMSNormGated (1, 8192, 32, 128) w=torch.bfloat16: fwd=2.2e-03/0.41x dx=2.1e-03/0.37x dgate=2.2e-03/0.39x dweight=2.4e-03/0.77x (vs eager 5.1e-03)
+[Rank 0]   Qwen3NextRMSNormGated (2, 64, 4, 128) w=torch.bfloat16: fwd=1.9e-03/0.37x dx=3.3e-03/0.83x dgate=2.0e-03/0.49x dweight=2.5e-03/0.74x (vs eager 6.8e-03)
+[Rank 0]   Qwen3NextRMSNormGated (128, 128) w=torch.bfloat16: fwd=1.9e-03/0.54x dx=1.7e-03/0.46x dgate=2.6e-03/0.55x dweight=2.9e-03/0.79x (vs eager 6.3e-03)
+[Rank 0]   Qwen3NextRMSNormGated (1, 8192, 32, 128) w=torch.float32: fwd=2.2e-03/0.52x dx=2.1e-03/0.50x dgate=2.2e-03/0.55x dweight=2.7e-07/0.00x (vs eager 4.4e-03)
+[Rank 0]   Qwen3NextRMSNormGated (2, 64, 4, 128) w=torch.float32: fwd=2.0e-03/0.54x dx=2.9e-03/0.77x dgate=1.7e-03/0.61x dweight=9.0e-08/0.00x (vs eager 6.8e-03)
+[Rank 0]   Qwen3NextRMSNormGated (128, 128) w=torch.float32: fwd=2.0e-03/0.67x dx=2.9e-03/0.77x dgate=2.5e-03/0.59x dweight=1.4e-07/0.00x (vs eager 6.8e-03)
+[Rank 0]   Qwen3NextRMSNormGated (1, 8192, 32, 128): eager 2.52 ms, fused 0.38 ms fwd+bwd (6.66x)
+[Rank 0]   PASS: gated_rms_norm[qwen3_next]
+[Rank 0] 
+--- shared expert under the EP layer ---
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config - EP Process Groups created (node-local):
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config -   - Number of EP groups: 1
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config -   - EP group ranks (rank 0): [0]
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config -   - Expert replica ranks (rank 0): [0]
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config -   - Needs expert grad sync: False
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config - EP Config (node-local): ep_size=1, ep_group_size=1, world_size=1
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config -   NVLink domains=1, GPUs/domain=1
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config -   Gradient sync: 1 ranks
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config - EP and DP work orthogonally - experts can receive tokens from any batch
+[INFO|configuration_utils.py:1154] 2026-12-12 07:21:04,496 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=1)
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config - EP Config finalized: ep_size=1 distribution, ep_group_size=1, 8 experts
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config -   - Global rank 0, EP rank 0: 8 experts (indices 0-7)
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config - Expert and Data Parallelism work orthogonally:
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config -   - 1 ranks total, 1 EP groups
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config -   - Each EP group has 1 ranks, 1-way expert distribution
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.config -   - All 1 ranks participate in gradient sync (DP)
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.0.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.1.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.2.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.3.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/12/2026 07:21:04 - INFO - halo.distributed.expert_parallel.parallelize - Patched 4 MoE layers for EP with DeepEP
+12/12/2026 07:21:09 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to qwen3_5_moe: apply_liger_kernel_to_qwen3_5_moe(), GLU(Qwen3_5MoeMLP)
+[INFO|configuration_utils.py:1154] 2026-12-12 07:21:09,969 >> Generate config GenerationConfig {
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.parallelize - Patching model for EP with DeepEP (ep_size=1)
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.0.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.1.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.2.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.parallelize - Patched model.layers.3.mlp (Qwen3_5MoeSparseMoeBlock) -> EPQwen3_5MoELayer
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.deepep.dispatcher - DeepEPDispatcher (noop): all experts local, ep_size=1
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.moe_layer.layer - EPQwen3_5MoELayer: 8/8 experts per EP rank, wire_width=128, top_k=2, shared_expert=yes, grouped_mm=True, glu_combine=silu, fp32_router=False, fp32_experts=False
+12/12/2026 07:21:09 - INFO - halo.distributed.expert_parallel.parallelize - Patched 4 MoE layers for EP with DeepEP
+[Rank 0]   qwen3_5_moe_text: 4 EP layers, loss 6.94085 vs 6.94068 (rel 2.4e-05), shared-expert grads: worst ratio 1.0036 (model.layers.3.mlp.shared_expert.gate_proj.weight), worst cosine 0.99902
+[Rank 0]   PASS: ep_shared_expert[qwen3_5_moe_text]
+[Rank 0] 
+--- fused GLU MLP ---
+12/12/2026 07:21:10 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to mistral4: GLU(Mistral4MLP)
+[Rank 0]   Mistral4MLP: fwd=3.7e-03 dx=9.3e-03 dw0=6.0e-03 dw1=1.3e-02 dw2=1.0e-02
+[Rank 0]   PASS: swiglu[mistral4]
+12/12/2026 07:21:10 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to glm4_moe_lite: GLU(Glm4MoeLiteMLP)
+[Rank 0]   Glm4MoeLiteMLP: fwd=3.7e-03 dx=9.3e-03 dw0=6.0e-03 dw1=1.3e-02 dw2=1.0e-02
+[Rank 0]   PASS: swiglu[glm4_moe_lite]
+12/12/2026 07:21:10 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to laguna: GLU(LagunaMLP), armed for the remote module defining LagunaRMSNorm
+[Rank 0]   LagunaMLP: fwd=3.7e-03 dx=9.3e-03 dw0=6.0e-03 dw1=1.3e-02 dw2=1.0e-02
+[Rank 0]   PASS: swiglu[laguna]
+[INFO|configuration_utils.py:264] 2026-12-12 07:21:10,075 >> `vision_config` is None, initializing Qwen3_5MoeVisionConfig with default values.
+[INFO|configuration_utils.py:264] 2026-12-12 07:21:10,077 >> `text_config` is None, initializing Qwen3_5MoeTextConfig with default values.
+12/12/2026 07:21:10 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to qwen3_5_moe: apply_liger_kernel_to_qwen3_5_moe(), GLU(Qwen3_5MoeMLP)
+[Rank 0]   Qwen3_5MoeMLP: fwd=3.8e-03 dx=8.4e-03 dw0=1.0e-02 dw1=1.1e-02 dw2=7.2e-03
+[Rank 0]   PASS: swiglu[qwen3_5_moe]
+12/12/2026 07:21:10 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to qwen3_next: apply_liger_kernel_to_qwen3_next(), GLU(Qwen3NextMLP)
+[Rank 0]   Qwen3NextMLP: fwd=3.7e-03 dx=9.3e-03 dw0=6.0e-03 dw1=1.3e-02 dw2=1.0e-02
+[Rank 0]   PASS: swiglu[qwen3_next]
+[WARNING|configuration_gemma4.py:196] 2026-12-12 07:21:10,123 >> Last layer must use `full_attention`, but got `sliding_attention`. Forcing last layer to `full_attention`.
+12/12/2026 07:21:10 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to gemma4_text: apply_liger_kernel_to_gemma4_text(), GLU(Gemma4TextMLP)
+[Rank 0]   Gemma4TextMLP: fwd=7.5e-03 dx=7.6e-03 dw0=9.8e-03 dw1=7.7e-03 dw2=4.3e-03
+[Rank 0]   PASS: swiglu[gemma4_text]
+[WARNING|logging.py:340] 2026-12-12 07:21:10,140 >> Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 127), got 255001. This may result in unexpected behavior.
+12/12/2026 07:21:10 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to cohere2: GLU(Cohere2MLP)
+[Rank 0]   Cohere2MLP: fwd=3.7e-03 dx=9.3e-03 dw0=6.0e-03 dw1=1.3e-02 dw2=1.0e-02
+[Rank 0]   PASS: swiglu[cohere2]
+12/12/2026 07:21:10 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to cohere2_moe: GLU(Cohere2MoeMLP)
+[Rank 0]   Cohere2MoeMLP: fwd=3.7e-03 dx=9.3e-03 dw0=6.0e-03 dw1=1.3e-02 dw2=1.0e-02
+[Rank 0]   PASS: swiglu[cohere2_moe]
+[Rank 0] 
+--- RoPE ---
+12/12/2026 07:21:10 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to lfm2: RoPE
+12/12/2026 07:21:10 - WARNING - liger_kernel.backends.registry - Backend impl 'liger_kernel.ops.backends._ascend.rope' for op 'rope' could not be imported: ImportError: cannot import name 'tanh' from 'triton.language.math' (/usr/local/lib/python3.12/dist-packages/triton/language/math.py)
+[Rank 0]   lfm2 rope: q=3.8e-03 k=3.4e-03 dq=7.6e-03 dk=7.4e-03
+[Rank 0]   PASS: rope[lfm2]
+12/12/2026 07:21:10 - INFO - halo.model_loading.liger.applier - Liger Kernel applied to lfm2_moe: RoPE
+[Rank 0]   lfm2_moe rope: q=3.8e-03 k=3.4e-03 dq=7.6e-03 dk=7.4e-03
+[Rank 0]   PASS: rope[lfm2_moe]
+[Rank 0] 
+--- checks ---
+[Rank 0]   fused_head[cohere2_moe]: PASS
+[Rank 0]   fused_head[glm4_moe_lite]: PASS
+[Rank 0]   fused_head[nemotron_h]: PASS
+[Rank 0]   fused_head[inkling2_loop_text]: PASS
+[Rank 0]   rms_norm[mistral4]: PASS
+[Rank 0]   rms_norm[zaya]: PASS
+[Rank 0]   rms_norm[glm4_moe_lite]: PASS
+[Rank 0]   rms_norm[laguna]: PASS
+[Rank 0]   rms_norm[glm5_next]: PASS
+[Rank 0]   rms_norm[nemotron_h]: PASS
+[Rank 0]   rms_norm[qwen3_moe]: PASS
+[Rank 0]   rms_norm[gpt_oss]: PASS
+[Rank 0]   rms_norm[gemma4_text]: PASS
+[Rank 0]   rms_norm[inkling_text]: PASS
+[Rank 0]   rms_norm[inkling2_text]: PASS
+[Rank 0]   rms_norm[inkling2_loop_text]: PASS
+[Rank 0]   rms_norm[lfm2]: PASS
+[Rank 0]   rms_norm[lfm2_moe]: PASS
+[Rank 0]   rms_norm[cohere2_moe]: PASS
+[Rank 0]   rms_norm[step3p7]: PASS
+[Rank 0]   rms_norm[muse_spark]: PASS
+[Rank 0]   gated_rms_norm[glm5_next]: PASS
+[Rank 0]   gated_rms_norm[qwen3_5]: PASS
+[Rank 0]   gated_rms_norm[qwen3_5_moe]: PASS
+[Rank 0]   gated_rms_norm[qwen3_next]: PASS
+[Rank 0]   ep_shared_expert[qwen3_5_moe_text]: PASS
+[Rank 0]   swiglu[mistral4]: PASS
+[Rank 0]   swiglu[glm4_moe_lite]: PASS
+[Rank 0]   swiglu[laguna]: PASS
+[Rank 0]   swiglu[qwen3_5_moe]: PASS
+[Rank 0]   swiglu[qwen3_next]: PASS
+[Rank 0]   swiglu[gemma4_text]: PASS
+[Rank 0]   swiglu[cohere2]: PASS
+[Rank 0]   swiglu[cohere2_moe]: PASS
+[Rank 0]   rope[lfm2]: PASS
+[Rank 0]   rope[lfm2_moe]: PASS
+[Rank 0] 
+RESULT: PASS
+__HALO_TEST_RESULT__ {"status": "pass", "checks": {"fused_head[cohere2_moe]": true, "fused_head[glm4_moe_lite]": true, "fused_head[nemotron_h]": true, "fused_head[inkling2_loop_text]": true, "rms_norm[mistral4]": true, "rms_norm[zaya]": true, "rms_norm[glm4_moe_lite]": true, "rms_norm[laguna]": true, "rms_norm[glm5_next]": true, "rms_norm[nemotron_h]": true, "rms_norm[qwen3_moe]": true, "rms_norm[gpt_oss]": true, "rms_norm[gemma4_text]": true, "rms_norm[inkling_text]": true, "rms_norm[inkling2_text]": true, "rms_norm[inkling2_loop_text]": true, "rms_norm[lfm2]": true, "rms_norm[lfm2_moe]": true, "rms_norm[cohere2_moe]": true, "rms_norm[step3p7]": true, "rms_norm[muse_spark]": true, "gated_rms_norm[glm5_next]": true, "gated_rms_norm[qwen3_5]": true, "gated_rms_norm[qwen3_5_moe]": true, "gated_rms_norm[qwen3_next]": true, "ep_shared_expert[qwen3_5_moe_text]": true, "swiglu[mistral4]": true, "swiglu[glm4_moe_lite]": true, "swiglu[laguna]": true, "swiglu[qwen3_5_moe]": true, "swiglu[qwen3_next]": true, "swiglu[gemma4_text]": true, "swiglu[cohere2]": true, "swiglu[cohere2_moe]": true, "rope[lfm2]": true, "rope[lfm2_moe]": true}, "metrics": {}}
+
+__EXIT__ 0

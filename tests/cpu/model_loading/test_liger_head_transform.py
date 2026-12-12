@@ -10,12 +10,16 @@ from transformers import Cohere2Config, Cohere2ForCausalLM, NemotronHConfig, Nem
 from transformers.loss.loss_utils import ForCausalLMLoss
 from transformers.models.cohere2_moe import Cohere2MoeConfig, Cohere2MoeForCausalLM
 from transformers.models.glm4_moe_lite import Glm4MoeLiteConfig, Glm4MoeLiteForCausalLM
+from transformers.models.inkling2_loop.configuration_inkling2_loop import Inkling2LoopTextConfig
+from transformers.models.inkling2_loop.modeling_inkling2_loop import Inkling2LoopForCausalLM
 
 from halo.model_loading.liger import cross_entropy
 from halo.model_loading.liger.family_specs import LIGER_FAMILY_SPECS
 from halo.model_loading.liger.fused_modules import apply_fused_modules_to_model
+from halo.models.families.inkling2 import apply_inkling2_patches
 from halo.models.families.nemotron_h import apply_nemotron_h_patches
 from halo.models.head_transform import HeadTransform
+from tests.common.inkling2 import TINY_INKLING2_LOOP_TEXT
 from tests.common.models import (
     TINY_ALTERNATING_SLIDING_CONFIG,
     TINY_COHERE2_MOE_CONFIG,
@@ -127,6 +131,34 @@ def test_nemotrons_unfused_logits_stay_in_the_dtype_its_head_returns(monkeypatch
     assert native.logits.dtype == unfused.logits.dtype == torch.float32
     assert torch.equal(unfused.logits, native.logits)
     assert uncast.logits.dtype == torch.bfloat16, "the cast is not what keeps them in fp32"
+
+
+def test_inklings_unfused_logits_are_capped_in_fp32_as_its_head_caps_them(monkeypatch):
+    """Inkling 2's head upcasts its logits before the softcap; a cap taken in bf16 and cast after rounds every logit."""
+    apply_inkling2_patches()
+    torch.manual_seed(0)
+    # A cap of 0.5 binds on the tiny model's logits, so the two orders round differently.
+    config = Inkling2LoopTextConfig(**{**TINY_INKLING2_LOOP_TEXT, "final_logit_softcapping": 0.5})
+    config._attn_implementation = "eager"
+    model = Inkling2LoopForCausalLM(config).to(torch.bfloat16).eval()
+    spec = next(spec for spec in LIGER_FAMILY_SPECS if "inkling2_loop_text" in spec.model_types)
+    apply_fused_modules_to_model(model, spec, {"fused_linear_cross_entropy": True})
+    input_ids = torch.randint(0, config.unpadded_vocab_size, (2, 12), generator=torch.Generator().manual_seed(1))
+    upstream_project = HeadTransform.project
+    with torch.no_grad():
+        native = type(model).forward(model, input_ids=input_ids)
+        unfused = model(input_ids=input_ids)
+        monkeypatch.setattr(
+            HeadTransform,
+            "project",
+            lambda self, head, hidden, dtype=None: upstream_project(self, head, hidden).float(),
+        )
+        capped_in_bf16 = model(input_ids=input_ids)
+    assert native.logits.dtype == unfused.logits.dtype == torch.float32
+    assert torch.equal(unfused.logits, native.logits)
+    assert not torch.equal(capped_in_bf16.logits, native.logits), (
+        "the cap rounds alike in bf16: the test proves nothing"
+    )
 
 
 if __name__ == "__main__":

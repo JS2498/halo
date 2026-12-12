@@ -460,7 +460,6 @@ def warm_attention_residuals(model: nn.Module) -> None:
         math.ceil(config.num_hidden_layers / config.n_layers_per_attn_res_block),
         hidden,
         residuals[0].norm.eps,
-        any(module.query.requires_grad for module in residuals),
     )
 
 

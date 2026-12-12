@@ -78,6 +78,13 @@ launch-bound. Seq 32k fits only with the change, so it has no speedup to report.
 the lower peak memory would allow larger batches, which were not measured. Measured on H200 only, and only on the LoRA
 row; a full fine-tune of Mini runs the same modules but was not measured.
 
+The kit measured `fe5adbe0`. A review after it found two faults, fixed on this branch: a forward that returns
+Inkling 2's logits softcapped them in bf16 before the cast to fp32, where upstream casts first, and the
+attention-residual warm-up left the frozen-query backward to compile in the LoRA row's first step. The timed step
+takes the fused loss, which builds no logits, and the first step falls before the timed window, so neither touches
+what the kit measured. The kernel tests' logs on the fixed tree, and the new warm-up test failing on the old one, are in
+`competition/results/opt-inkling-review-fixes/`.
+
 ## Acknowledgment
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->

@@ -158,7 +158,8 @@ def build_lce_forward(router_aux_loss_in_head: bool = False, fp32_logits: bool =
     (``(s·h) @ Wᵀ == s·(h @ Wᵀ)``), bit-exact in bf16 for power-of-two scales; a vocabulary cut contracts the kept rows
     only and a softcap runs in the cross-entropy kernel.
     ``router_aux_loss_in_head`` refuses ``output_router_logits``, since nothing would add that term to the
-    objective. ``fp32_logits`` casts the logits of a forward that returns them, as the family's own head does. The
+    objective. ``fp32_logits`` casts the logits of a forward that returns them before the logit scale and softcap, as the family's
+    own head does. The
     backbone takes and returns the cache under the name its forward declares, since remote code keeps the legacy one."""
 
     @takes_legacy_cache_names
@@ -205,9 +206,7 @@ def build_lce_forward(router_aux_loss_in_head: bool = False, fp32_logits: bool =
                 self, transform, kept_hidden_states, labels, shift_labels, kwargs
             )
         else:
-            logits = transform.project(self.lm_head, kept_hidden_states)
-            if fp32_logits:
-                logits = logits.float()
+            logits = transform.project(self.lm_head, kept_hidden_states, torch.float32 if fp32_logits else None)
             if labels is not None or shift_labels is not None:
                 loss = self.loss_function(
                     logits=logits, labels=labels, shift_labels=shift_labels, vocab_size=logits.shape[-1], **kwargs

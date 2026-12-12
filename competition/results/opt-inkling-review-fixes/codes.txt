@@ -1,0 +1,6 @@
+fixed-attention-residual 0
+fixed-message-gate 0
+fixed-fused-glu 0
+fixed-liger-family 0
+fixed-block-residual 0
+old-attention-residual 1

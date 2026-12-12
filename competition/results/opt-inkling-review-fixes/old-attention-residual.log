@@ -1,0 +1,121 @@
+NCCL version 2.31.2+cuda13.3
+
+[2026-12-12 07:21:46] modal:767:767 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):52 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+
+[2026-12-12 07:21:46] modal:767:767 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):45 NCCL WARN NET/OFI gin: OFI NET plugin has not been initialized. GIN requires the OFI NET plugin to be active.
+
+[2026-12-12 07:21:46] modal:767:767 [0] ncclResult_t nccl_ofi_gin_init(void**, uint64_t, ncclDebugLogger_t):52 NCCL WARN NET/OFI GIN only supports RDMA transport protocol.
+12/12/2026 07:21:46 - INFO - halo.runtime.process_group - World process group already has a >= timeout (0:30:00); not shortening to 0:30:00.
+12/12/2026 07:21:46 - INFO - halo.runtime.filesystem - Shared-filesystem scope: {'DIST_SHARED_FILESYSTEM': 'shared', 'DIST_INPUT_SHARED_FILESYSTEM': 'shared', 'DIST_OUTPUT_SHARED_FILESYSTEM': 'shared'} (set DIST_SHARED_FILESYSTEM=0 for per-node local storage).
+12/12/2026 07:21:46 - INFO - halo.runtime.process_group - Initialized distributed: backend=nccl timeout=0:30:00 world_size=1
+[Rank 0]   PASS: matches_fp64[bfloat16/bfloat16]
+[Rank 0]   PASS: matches_fp64[bfloat16/float32]
+[Rank 0]   PASS: matches_fp64[float32/float32]
+[Rank 0]   PASS: frozen_query
+[Rank 0]   PASS: negative_controls
+[Rank 0]   PASS: repeatable
+[Rank 0]   FAIL: no_compile_after_warm_up: warm_attention_residual_kernels() missing 1 required positional argument: 'query_grad'
+Traceback (most recent call last):
+  File "/halo-old/tests/common/harness.py", line 110, in record_check
+    fn()
+  File "/halo-old/tests/gpu/kernels/test_attention_residual_kernels.py", line 185, in test_no_compile_after_the_warm_up_for_any_row_or_block_count
+    warm_attention_residual_kernels(
+TypeError: warm_attention_residual_kernels() missing 1 required positional argument: 'query_grad'
+[Rank 0]   PASS: no_warm_up_compiles_in_a_step
+[INFO|configuration_utils.py:1154] 2026-12-12 07:22:40,131 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[Rank 0]   PASS: tiny_mini[checkpointing=False]
+[INFO|configuration_utils.py:1154] 2026-12-12 07:22:41,537 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[WARNING|logging.py:340] 2026-12-12 07:22:41,617 >> `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+[Rank 0]   PASS: tiny_mini[checkpointing=True]
+[INFO|configuration_utils.py:1154] 2026-12-12 07:22:42,154 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[Rank 0]   PASS: model_warm_up[freeze_queries=False]
+[INFO|configuration_utils.py:1154] 2026-12-12 07:22:42,498 >> Generate config GenerationConfig {
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+[Rank 0]   FAIL: model_warm_up[freeze_queries=True]: 5 binaries compiled in the step
+Traceback (most recent call last):
+  File "/halo-old/tests/common/harness.py", line 110, in record_check
+    fn()
+  File "/halo-old/tests/gpu/kernels/test_attention_residual_kernels.py", line 287, in <lambda>
+    lambda: test_the_model_warm_up_covers_a_step(freeze_queries),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/halo-old/tests/gpu/kernels/test_attention_residual_kernels.py", line 263, in test_the_model_warm_up_covers_a_step
+    assert _compiled_binaries() == warm, f"{_compiled_binaries() - warm} binaries compiled in the step"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 5 binaries compiled in the step
+[Rank 0] 
+--- checks ---
+[Rank 0]   matches_fp64[bfloat16/bfloat16]: PASS
+[Rank 0]   matches_fp64[bfloat16/float32]: PASS
+[Rank 0]   matches_fp64[float32/float32]: PASS
+[Rank 0]   frozen_query: PASS
+[Rank 0]   negative_controls: PASS
+[Rank 0]   repeatable: PASS
+[Rank 0]   no_compile_after_warm_up: FAIL
+[Rank 0]   no_warm_up_compiles_in_a_step: PASS
+[Rank 0]   tiny_mini[checkpointing=False]: PASS
+[Rank 0]   tiny_mini[checkpointing=True]: PASS
+[Rank 0]   model_warm_up[freeze_queries=False]: PASS
+[Rank 0]   model_warm_up[freeze_queries=True]: FAIL
+[Rank 0] 
+RESULT: FAIL (failed: ['no_compile_after_warm_up', 'model_warm_up[freeze_queries=True]'])
+__HALO_TEST_RESULT__ {"status": "fail", "checks": {"matches_fp64[bfloat16/bfloat16]": true, "matches_fp64[bfloat16/float32]": true, "matches_fp64[float32/float32]": true, "frozen_query": true, "negative_controls": true, "repeatable": true, "no_compile_after_warm_up": false, "no_warm_up_compiles_in_a_step": true, "tiny_mini[checkpointing=False]": true, "tiny_mini[checkpointing=True]": true, "model_warm_up[freeze_queries=False]": true, "model_warm_up[freeze_queries=True]": false}, "metrics": {}}
+E1212 07:22:46.761000 757 torch/distributed/elastic/multiprocessing/api.py:986] failed (exitcode: 1) local_rank: 0 (pid: 767) of binary: /usr/bin/python3
+Traceback (most recent call last):
+  File "/usr/local/bin/torchrun", line 6, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 362, in wrapper
+    return f(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 990, in main
+    run(args)
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/run.py", line 981, in run
+    elastic_launch(
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 170, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/torch/distributed/launcher/api.py", line 317, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+tests/gpu/kernels/test_attention_residual_kernels.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2026-12-12_07:22:46
+  host      : localhost
+  rank      : 0 (local_rank: 0)
+  exitcode  : 1 (pid: 767)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================
+
+__EXIT__ 1

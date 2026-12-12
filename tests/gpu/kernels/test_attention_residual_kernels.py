@@ -5,6 +5,7 @@ and off, plain and under reentrant checkpointing, and the kernels' compile count
 
 import contextlib
 import copy
+import itertools
 import os
 from types import SimpleNamespace
 from unittest import mock
@@ -182,12 +183,12 @@ ROW_COUNTS = ((1, 1), (1, 16), (1, 37), (3, 513), (1, 4096))
 def test_no_compile_after_the_warm_up_for_any_row_or_block_count():
     _clear_kernel_caches()
     warm_attention_residual_kernels(
-        torch.device("cuda"), (torch.bfloat16, torch.float32), (1, 3, 4), max(BLOCK_COUNTS), 2304, EPS, True
+        torch.device("cuda"), (torch.bfloat16, torch.float32), (1, 3, 4), max(BLOCK_COUNTS), 2304, EPS
     )
     warm = _compiled_binaries()
     assert warm > 0, "the warm-up compiled nothing"
-    for kind in KINDS:
-        module = _module(kind, 2304)
+    for kind, trained in itertools.product(KINDS, (True, False)):
+        module = _module(kind, 2304).requires_grad_(trained)
         for blocks in range(max(BLOCK_COUNTS) + 1):
             for rows in ROW_COUNTS:
                 _vjp(module, *_inputs(rows, blocks, 2304, (torch.bfloat16, torch.float32)), "1")
@@ -246,10 +247,15 @@ def test_tiny_mini_matches_with_the_kernels_off(checkpointing):
             assert err <= MODEL_FP32_TOL, f"{name}: relative error {err}"
 
 
-def test_the_model_warm_up_covers_a_step():
+def test_the_model_warm_up_covers_a_step(freeze_queries):
+    """``freeze_queries`` freezes them after the warm-up, as PEFT does after the load."""
     model = _tiny_mini()
     _clear_kernel_caches()
     warm_attention_residuals(model)
+    if freeze_queries:
+        for name, param in model.named_parameters():
+            if name.endswith(".query"):
+                param.requires_grad_(False)
     warm = _compiled_binaries()
     assert warm > 0, "the model warm-up compiled nothing"
     input_ids = torch.randint(0, 512, (1, 37), generator=torch.Generator().manual_seed(3)).cuda()
@@ -274,7 +280,12 @@ def run(ctx) -> dict:
             f"tiny_mini[checkpointing={checkpointing}]",
             lambda: test_tiny_mini_matches_with_the_kernels_off(checkpointing),
         )
-    record_check(checks, "model_warm_up", test_the_model_warm_up_covers_a_step)
+    for freeze_queries in (False, True):
+        record_check(
+            checks,
+            f"model_warm_up[freeze_queries={freeze_queries}]",
+            lambda: test_the_model_warm_up_covers_a_step(freeze_queries),
+        )
     return {"checks": checks}
 
 
