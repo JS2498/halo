@@ -10,14 +10,15 @@
 
 ## What changed and why
 
-At low reasoning effort (0.2), Inkling-2-Mini answers fast but guesses: on SimpleQA-300 it gets 16 right and 136
-wrong. We sampled its own replies to 1,000 training questions, graded them, and built 415 DPO pairs that prefer its
-own "I don't know" over its own wrong guess, and a right answer over a wrong one or a refusal. A LoRA adapter trained
-on them with Halo's DPO trainer (`scripts/training/preference/dpo.py`, config
+At low reasoning effort (0.2), Inkling-2-Mini answers fast but guesses: on SimpleQA-300 it gets 20 right and 132 wrong
+(gpt-oss-120b grader). We sampled its own replies to 1,000 training questions, graded them, and built 415 DPO pairs
+that prefer its own "I don't know" over its own wrong guess, and a right answer over a wrong one or a refusal. A LoRA
+adapter trained on them with Halo's DPO trainer (`scripts/training/preference/dpo.py`, config
 `competition/ft-inkling/pipeline/ft-inkling-dpo.yaml`) teaches it to decline instead of guessing, with no new data
-source and no change to the effort setting. Wrong answers fall by about half while right answers hold, on SimpleQA and
-on a held-out NQ set. A one-line "say I don't know" prompt cuts more wrong answers, but loses a fifth to over a third
-of the right ones; the adapter keeps them. The pipeline, eval and results are in `competition/ft-inkling/`.
+source and no change to the effort setting. Wrong answers fall by about half while the count of right answers holds,
+on SimpleQA and on a held-out NQ set. A one-line "say I don't know" prompt scores higher on right minus wrong only by
+declining almost everything: on SimpleQA it answers 25 of 300 questions, and on NQ it loses 22 right answers. The
+pipeline, eval and results are in `competition/ft-inkling/`.
 
 ## Result
 
@@ -52,7 +53,8 @@ One training seed; three greedy eval passes per side gave identical replies. Rig
 fewer wrong guesses. Base at effort 0.9 still scores higher on SimpleQA (-37 token-free, -34 with gpt-oss-120b),
 though half its replies run out of tokens. A one-line prompt asking base Mini to say "I don't know" when unsure scores
 higher still: -5 on SimpleQA and +16 on NQ, with fp4 weights on OpenRouter. Its right answers fall from 16 to 10 and
-from 112 to 90, while the adapter's hold. Math, instruction following and tool use were not re-tested.
+from 112 to 90, while the adapter's count holds. The adapter and the prompt together were not tested; that is the next
+step, about $10 of H200 time on SimpleQA-300. Math, instruction following and tool use were not re-tested.
 
 ## Acknowledgment
 
