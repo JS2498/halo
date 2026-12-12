@@ -31,7 +31,7 @@ track: "opt-inkling"
 partner_tracks: ["modal", "lovable"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Inkling-2-Mini LoRA SFT 1.359x faster on one H200: fused norms, SwiGLU, head loss, attention residuals and message gates"
+title: "Inkling-2-Mini LoRA SFT 1.36x faster on one H200: fused norms, SwiGLU, head loss, attention residuals and message gates"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
 description: "A profile of the row showed Inkling 2's step spending more GPU time on small fp32 elementwise kernels and casts than on the expert matrix multiplies; each later profile picked the next change. Five changes in halo/models/families/inkling2.py and halo/kernels/ remove most of them: the weightless RMSNorm runs through F.rms_norm, the softcapped SwiGLU is a third activation of the fused GLU kernel pair, the softcapped LM head runs on Liger's fused loss over the kept vocabulary, and new Triton kernels run the block and message attention residuals and the message gates, one program per row with fp32 math in registers. Each new Triton kernel has a knob to turn it off, compiles at model load, and has a GPU test against an fp64 reference with negative controls. Fewer launches and no fp32 copies of [rows, hidden] tensors raise throughput 1.39x to 1.51x at 4k tokens and above and cut peak memory, so seq 32k now fits on one H200."
