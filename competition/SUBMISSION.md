@@ -8,6 +8,13 @@
 - Team lead: @JS2498
 - Branch of the public fork that holds the final code: ft-inkling
 
+## Links
+
+- Writeup: https://dpo-teaches-inkling-2-mini-to-say-i-dont-know.lovable.app
+- Code: https://github.com/JS2498/halo/tree/ft-inkling
+- Model (LoRA adapter): https://huggingface.co/JS2498/inkling-2-mini-abstain-dpo-lora
+- Data: https://huggingface.co/datasets/JS2498/inkling-2-mini-abstain-dpo
+- Post: https://x.com/JS_2498/status/2131873322053029955
 ## What changed and why
 
 At low reasoning effort (0.2), Inkling-2-Mini answers fast but guesses: on SimpleQA-300 it gets 20 right and 132 wrong
