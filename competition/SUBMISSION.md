@@ -20,6 +20,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Code: https://github.com/JS2498/halo/tree/secure-code-wc
 - Model: https://huggingface.co/JS2498/qwen3-4b-secure-code-wc-exec
 - Data: https://huggingface.co/datasets/JS2498/secure-code-baxbench-grpo
+- Post: https://x.com/JS_2498/status/2132167284693365048
 
 ## What changed and why
 
