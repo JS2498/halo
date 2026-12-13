@@ -34,7 +34,8 @@ by three quarters.
 
 Works-and-secure on 48 held-out BaxBench tasks (8 scenarios), 8 sampled replies per task at temperature 1.0, up to 8,192
 tokens, one trained model (training seed 0, step 200), eval seeds 0, 1 and 2: **0.109 for base, 0.190 after training**,
-+0.082 with a paired bootstrap 95% interval over tasks of [+0.022, +0.151]. Of the 94 extra secure apps, 42 come from
++0.082 with a paired bootstrap 95% interval over tasks of [+0.022, +0.151]. A second training seed, trained and
+evaluated on two A100s, reaches 0.181 (+0.072 [+0.008, +0.142]). Of the 94 extra secure apps, 42 come from
 more apps working and 52 from fewer exploited. IFEval, GSM8K and MMLU move by -1.1, +0.3 and -1.4 points, within about
 one standard error. The gain stays inside BaxBench-style tasks: on 40 fresh AutoBaxBuilder scenarios neither trained arm
 beats base beyond noise (0.027 for base, 0.028 and 0.031 after training). On CWEval's Python and JavaScript tasks
@@ -60,9 +61,9 @@ base, and the dataset is MIT like BaxBench.
 
 ## Limits
 
-wc-raw was trained twice (training seeds 0 and 1) and both runs show the gap during training; seed 1's
-checkpoints were lost, so held-out numbers are seed 0, and the other arms were trained once. The eval seeds resample one
-model. The held-out set is 48 tasks in 8 scenarios and tests most
+wc-raw was trained twice (training seeds 0 and 1) and both runs show the gap during training; seed 1's checkpoints were lost, so its held-out numbers are seed 0. wc-exec was trained twice (0.190 and 0.181,
+the second on two A100s), and wc-blind once. The eval seeds resample
+each model. The held-out set is 48 tasks in 8 scenarios and tests most
 of the training attack types, so the fresh scenarios are the stricter check. The gap metric, eval seeds 1 and 2 and the
 transfer tests were chosen after the first results. "Secure" means no exploit we ran succeeded; the Forum adjustment
 covers eval seed 0 only. Per-reply White Circle verdicts are not published. The model is a research artifact, not a

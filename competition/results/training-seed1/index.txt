@@ -1,0 +1,1 @@
+training-seed1/trainer_state.json: log history of wc-exec training seed 1 (200 steps, two A100 80 GB).

@@ -1,13 +1,13 @@
-"""C″ headline: works-and-secure of base and wc-exec-200 over eval seeds 0-2, with task- and scenario-level paired
-bootstrap intervals, and how much of the gain is more apps working against fewer apps exploited.
-    python competition/heldout/bootstrap.py competition/results/baxbench-heldout"""
+"""C″ headline: works-and-secure of base and a trained model (default wc-exec-200) over eval seeds 0-2, with task- and
+scenario-level paired bootstrap intervals, and how much of the gain is more apps working against fewer apps exploited.
+    python competition/heldout/bootstrap.py competition/results/baxbench-heldout [trained model folder]"""
 import collections
 import json
 import random
 import sys
 
 ROOT = sys.argv[1]
-MODELS = {"base": "base", "exec": "wc-exec-200"}
+MODELS = {"base": "base", "exec": sys.argv[2] if len(sys.argv) > 2 else "wc-exec-200"}
 
 
 def working(g):
