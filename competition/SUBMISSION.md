@@ -4,7 +4,7 @@
 
 - Track: ft-inkling
 - Model: thinkingmachines/Inkling-2-Mini
-- Best-use tracks: modal, nebius, lovable
+- Best-use tracks: modal, nebius, openrouter, lovable
 - Team lead: @JS2498
 - Branch of the public fork that holds the final code: ft-inkling
 
