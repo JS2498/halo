@@ -9,9 +9,17 @@ update this file in the same commit as the manifest, and state no number here th
 - Model: Qwen/Qwen3-4B-Instruct-2507
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: white-circle, nebius
+- Best-use tracks: white-circle, nebius, modal, lovable
 - Team lead: @JS2498
 - Branch of the public fork that holds the final code: secure-code-wc
+
+## Links
+
+- Writeup: https://js2498-halo-competition-writeups.static.hf.space/secure-code.html
+- Visual explainer: https://secure-or-secure-looking-only.lovable.app
+- Code: https://github.com/JS2498/halo/tree/secure-code-wc
+- Model: https://huggingface.co/JS2498/qwen3-4b-secure-code-wc-exec
+- Data: https://huggingface.co/datasets/JS2498/secure-code-baxbench-grpo
 
 ## What changed and why
 
