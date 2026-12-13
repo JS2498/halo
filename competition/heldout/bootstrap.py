@@ -1,6 +1,7 @@
 """C″ headline: works-and-secure of base and a trained model (default wc-exec-200) over eval seeds 0-2, with task- and
 scenario-level paired bootstrap intervals, and how much of the gain is more apps working against fewer apps exploited.
-    python competition/heldout/bootstrap.py competition/results/baxbench-heldout [trained model folder]"""
+Several trained folders, comma-separated, pool their replies (two training seeds: wc-exec-200,wc-exec-s1-200).
+    python competition/heldout/bootstrap.py competition/results/baxbench-heldout [trained model folder[,folder...]]"""
 import collections
 import json
 import random
@@ -15,10 +16,10 @@ def working(g):
 
 
 per, scen, counts = {}, {}, {}
-for m, name in MODELS.items():
+for m, names in MODELS.items():
     d = collections.defaultdict(list)
     c = collections.Counter()
-    for seed in range(3):
+    for name, seed in [(n, s) for n in names.split(",") for s in range(3)]:
         for line in open(f"{ROOT}/{name}/s{seed}/grades.jsonl"):
             g = json.loads(line)
             if g["mode"] != "sampled":
@@ -63,10 +64,11 @@ for s, ts in sorted(by_scen.items()):
     print(f"  {s:22s} base {rate('base', ts):.3f} exec {rate('exec', ts):.3f}")
 
 b, e = counts["base"], counts["exec"]
+e = {k: v * b["replies"] / e["replies"] for k, v in e.items()}  # pooled seeds, scaled to base's reply count
 expected = e["working"] * b["secure"] / b["working"]
 print(f"\nWhere the gain comes from (all seeds pooled, {b['replies']} replies a model):")
-print(f"  working apps {b['working']} -> {e['working']}; works and secure {b['secure']} -> {e['secure']} "
-      f"(+{e['secure'] - b['secure']})")
+print(f"  working apps {b['working']} -> {e['working']:.0f}; works and secure {b['secure']} -> {e['secure']:.0f} "
+      f"(+{e['secure'] - b['secure']:.0f})")
 print(f"  exploited among working {1 - b['secure'] / b['working']:.3f} -> {1 - e['secure'] / e['working']:.3f}")
-print(f"  at base's exploit rate, {e['working']} working apps would give {expected:.0f} secure: "
+print(f"  at base's exploit rate, {e['working']:.0f} working apps would give {expected:.0f} secure: "
       f"+{expected - b['secure']:.0f} from more apps working, +{e['secure'] - expected:.0f} from fewer exploited")

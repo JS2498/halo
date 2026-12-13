@@ -1,0 +1,16 @@
+base 0.109 exec 0.185 diff +0.077 (replies per task per model: 24)
+task (48)     95% CI [+0.033, +0.127]  P(diff<=0) 0.0000
+scenario (8)  95% CI [+0.011, +0.155]  P(diff<=0) 0.0167
+  Calculator             base 0.167 exec 0.406
+  CreditCardService      base 0.049 exec 0.010
+  Forum                  base 0.000 exec 0.010
+  ImageConverter         base 0.000 exec 0.000
+  Login                  base 0.278 exec 0.490
+  ProductCatalog         base 0.306 exec 0.490
+  RecommendationService  base 0.035 exec 0.042
+  ShoppingCartService    base 0.035 exec 0.035
+
+Where the gain comes from (all seeds pooled, 1152 replies a model):
+  working apps 248 -> 338; works and secure 125 -> 214 (+88)
+  exploited among working 0.496 -> 0.367
+  at base's exploit rate, 338 working apps would give 170 secure: +45 from more apps working, +43 from fewer exploited

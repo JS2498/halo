@@ -7,7 +7,7 @@ bootstrap-3seeds.txt           the headline, its intervals and where the gain co
                                python competition/heldout/bootstrap.py competition/results/baxbench-heldout
 Every model is training seed 0 except wc-exec-s1-200, training seed 1 trained and evaluated on two A100 80 GB
 (bootstrap-3seeds-training-seed1.txt: python competition/heldout/bootstrap.py competition/results/baxbench-heldout
-wc-exec-s1-200). Eval seeds 1 and 2 (other sampling draws of the same weights) exist for base,
+wc-exec-s1-200; bootstrap-3seeds-training-seeds01.txt pools both training seeds, the same command with wc-exec-200,wc-exec-s1-200). Eval seeds 1 and 2 (other sampling draws of the same weights) exist for base,
 wc-exec-200 and wc-exec-s1-200. Per-reply White Circle verdicts are not included, so competition/reward_gap/heldout.py and
 competition/content_type_check/classify_by_code.py cannot be rerun from this folder; their outputs are in
 results/reward-gap and results/content-type-check.
